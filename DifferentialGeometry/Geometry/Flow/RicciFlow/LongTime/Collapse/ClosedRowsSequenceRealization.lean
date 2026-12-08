@@ -30,11 +30,10 @@ theorem closed_rows_sequence_head_of_rowsAt (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
     (hrowsAt : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{u})
       (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
-      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr)
-      (B : ClosedStageBases S),
-      ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) →
+      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr),
+      ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt) →
       ∃ Rw : Rows W (BoundaryTori.empty W),
-        ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw) :
+        ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
@@ -44,10 +43,10 @@ theorem closed_rows_sequence_head_of_rowsAt (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
         ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
           M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumerics R εr, ∃ B : ClosedStageBases S,
-              ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) ∧
+            ∃ N : ClosedRowsNumerics R εr,
+              ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt) ∧
               ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
-                ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw := by
+                ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw := by
   obtain ⟨T, hTU, hv, hNb, hcw, hreg, hR⟩ := register_yields_fdcFacts_head K hK A hA Wseq gseq
     hf hg
   refine ⟨T, hTU, hv, hNb, hcw, hreg, fun R => ?_⟩
@@ -56,8 +55,8 @@ theorem closed_rows_sequence_head_of_rowsAt (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   obtain ⟨M, hM, hne, hS⟩ := hn m hm
   refine ⟨M, hM, hne, fun x₀ => ?_⟩
   obtain ⟨S, hx, ⟨N⟩, hH⟩ := hS x₀
-  exact ⟨S, hx, N, S.bases74, (hH S.bases74).facts _,
-    hrowsAt T R (Wseq m) (gseq m) M δ εr Λz S N S.bases74 ((hH S.bases74).facts _)⟩
+  exact ⟨S, hx, N, hH.facts _,
+    hrowsAt T R (Wseq m) (gseq m) M δ εr Λz S N (hH.facts _)⟩
 
 theorem closed_rows_sequence_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
@@ -68,23 +67,22 @@ theorem closed_rows_sequence_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{0})
       (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
       (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr)
-      (B : ClosedStageBases S)
-      (Htail : ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt)),
+      (Htail : ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt)),
       ∃ (Ab : SmoothStageBases S)
-        (X : SlimExit (S.stagesAtZ B N.strategy_below N.eps_lt Ab).A
-          (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut)
-        (hsat : (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut.M₃ =
-          (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut.circleRegion)
-        (faces : JunctionFaceExitWithCharts (S.stagesAtZ B N.strategy_below N.eps_lt Ab)
-          (S.slimCutExit B N.strategy_below N.eps_lt Ab (S.zeroDomainExit N.eps_lt) X)
-          (S.edgeExitAtZ B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab Htail)
-          (S.finalExitAtZ B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab Htail hsat))
-        (rims : JunctionRimFacts (S.stagesAtZ B N.strategy_below N.eps_lt Ab).A
-          (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut
-          ((S.stagesAtZ B N.strategy_below N.eps_lt Ab).rows
-            (S.slimCutExit B N.strategy_below N.eps_lt Ab (S.zeroDomainExit N.eps_lt) X)
-            (S.edgeExitAtZ B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab Htail)
-            (S.finalExitAtZ B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab Htail hsat))),
+        (X : SlimExit (S.stagesAtZ N.strategy_below N.eps_lt Ab).A
+          (S.stagesAtZ N.strategy_below N.eps_lt Ab).cut)
+        (hsat : (S.stagesAtZ N.strategy_below N.eps_lt Ab).cut.M₃ =
+          (S.stagesAtZ N.strategy_below N.eps_lt Ab).cut.circleRegion)
+        (faces : JunctionFaceExitWithCharts (S.stagesAtZ N.strategy_below N.eps_lt Ab)
+          (S.slimCutExit N.strategy_below N.eps_lt Ab (S.zeroDomainExit N.eps_lt) X)
+          (S.edgeExitAtZ N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab Htail)
+          (S.finalExitAtZ N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab Htail hsat))
+        (rims : JunctionRimFacts (S.stagesAtZ N.strategy_below N.eps_lt Ab).A
+          (S.stagesAtZ N.strategy_below N.eps_lt Ab).cut
+          ((S.stagesAtZ N.strategy_below N.eps_lt Ab).rows
+            (S.slimCutExit N.strategy_below N.eps_lt Ab (S.zeroDomainExit N.eps_lt) X)
+            (S.edgeExitAtZ N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab Htail)
+            (S.finalExitAtZ N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab Htail hsat))),
         Nonempty (∀ e, CornerDescent faces.facts rims e) ∧
           ∀ e, ∃ Kr : CornerRank faces.facts rims e, Nonempty (CornerDescended Kr)) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
@@ -96,12 +94,12 @@ theorem closed_rows_sequence_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
         ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
           M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumerics R εr, ∃ B : ClosedStageBases S,
-              ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) ∧
+            ∃ N : ClosedRowsNumerics R εr,
+              ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt) ∧
               ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
-                ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw :=
+                ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw :=
   closed_rows_sequence_head_of_rowsAt K hK A hA Wseq gseq hf hg
-    fun T R W g M δ εr Λz S N B Htail =>
-      closed_rowsAt_of_residuals S N B Htail (hres T R W g M δ εr Λz S N B Htail)
+    fun T R W g M δ εr Λz S N Htail =>
+      closed_rowsAt_of_residuals S N Htail (hres T R W g M δ εr Λz S N Htail)
 
 end DifferentialGeometry.Geometry.Collapse

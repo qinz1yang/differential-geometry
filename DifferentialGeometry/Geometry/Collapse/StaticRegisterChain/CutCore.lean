@@ -29,16 +29,16 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 structure ClosedCutChoice {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     extends StageChainCutChoice S.chain.toStageChainWithPlanes
 
 theorem exists_closedCutChoice {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S) (hεr : εr < 1 / 2)
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (hεr : εr < 1 / 2)
     (hσc : R.later.err.co.qe ≤ 1 / 2) (hγ : 0 ≤ R.later.circle.γ)
     (hγ1 : R.later.circle.γ ≤ 3 / 4) :
-    ∃ D : ClosedCutChoice S B,
+    ∃ D : ClosedCutChoice S,
       D.slimSet = (interior S.chain.zeroUnion)ᶜ ∩
         S.chain.slimMap ⁻¹' D.K₃.carrier ∧
       IsCompact D.slimSet ∧ S.chain.zeroUnion ∪ D.slimSet ∪ D.M₂ = univ ∧
@@ -142,8 +142,8 @@ def ClosedStaticRegister.edgeLevel {K : ℕ} {T : ClosedStaticThresholds (earlyD
 theorem ClosedCutChoice.edgeSet_W {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
-    (D : ClosedCutChoice S B) :
+    {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
+    (D : ClosedCutChoice S) :
     M.ψ '' D.edgeSet = M.ψ '' D.M₂ ∩ (S.stageProjW 1 ⁻¹'
       (S.chain.toChain.finalBase 1 ∩ edgeRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections) ∩
       {x | S.edgeHeightW x ≤ R.edgeLevel}) := by
@@ -174,7 +174,7 @@ theorem closed_link_values {K : ℕ} {T : ClosedStaticThresholds (earlyDataShare
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S) (hεr : εr < 1 / 2)
     (hσc : R.later.err.co.qe ≤ 1 / 2) (hγ : 0 ≤ R.later.circle.γ)
     (hγ1 : R.later.circle.γ ≤ 3 / 4) :
-    ∃ D : ClosedCutChoice S B,
+    ∃ D : ClosedCutChoice S,
       M.ψ '' D.edgeSet = M.ψ '' D.M₂ ∩ (S.stageProjW 1 ⁻¹'
         (S.chain.toChain.finalBase 1 ∩ edgeRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections) ∩
         {x | S.edgeHeightW x ≤ R.edgeLevel}) ∧
@@ -185,11 +185,11 @@ theorem closed_link_values {K : ℕ} {T : ClosedStaticThresholds (earlyDataShare
         S.chain.toChain.laterTransport j (S.chain.toChain.stageMap j (M.ψ.symm x)) := by
   obtain ⟨D, -, -, hcov, hM3⟩ := exists_closedCutChoice
     (K := K) (T := T) (R := R) (W := W) (g := g) (M := M)
-    (δ := δ) (εr := εr) (Λz := Λz) S B hεr hσc hγ hγ1
+    (δ := δ) (εr := εr) (Λz := Λz) S hεr hσc hγ hγ1
   refine ⟨D,
     ClosedCutChoice.edgeSet_W
       (K := K) (T := T) (R := R) (W := W) (g := g) (M := M)
-      (δ := δ) (εr := εr) (Λz := Λz) (S := S) (B := B) D,
+      (δ := δ) (εr := εr) (Λz := Λz) (S := S) D,
     ?_, ?_,
     ClosedChainOrientedRowsSource.stageProjW_ident
       (K := K) (T := T) (R := R) (W := W) (g := g) (M := M)
@@ -260,8 +260,8 @@ end ClosedChainOrientedRowsSource
 structure ClosedRowsLinkAtChoice {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
-    (D : ClosedCutChoice S B) (Rw : Rows W (BoundaryTori.empty W)) : Prop where
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    (D : ClosedCutChoice S) (Rw : Rows W (BoundaryTori.empty W)) : Prop where
   zero : ZeroLink M.ψ.toEquiv Rw.zero S.zeroDomain S.zeroInnerBall S.zeroOuterBall S.zero
   slim : SlimLink M.ψ.toEquiv Rw.slim
     (fun c : Component D.D₃.carrier => S.chain.slimMap ⁻¹' c.1) D.slimSet
@@ -274,9 +274,9 @@ structure ClosedRowsLinkAtChoice {K : ℕ} {T : ClosedStaticThresholds (earlyDat
 def ClosedRowsLink {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (Rw : Rows W (BoundaryTori.empty W)) : Prop :=
-  ∃ D : ClosedCutChoice S B, ClosedRowsLinkAtChoice S B D Rw
+  ∃ D : ClosedCutChoice S, ClosedRowsLinkAtChoice S D Rw
 
 namespace ClosedRowsLinkAtChoice
 
@@ -284,12 +284,12 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
   {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
-  {D : ClosedCutChoice S B} {Rw : Rows W (BoundaryTori.empty W)}
+  {D : ClosedCutChoice S} {Rw : Rows W (BoundaryTori.empty W)}
 
-theorem link (L : ClosedRowsLinkAtChoice S B D Rw) : ClosedRowsLink S B Rw :=
+theorem link (L : ClosedRowsLinkAtChoice S D Rw) : ClosedRowsLink S Rw :=
   ⟨D, L⟩
 
-theorem circle_region_subset (L : ClosedRowsLinkAtChoice S B D Rw)
+theorem circle_region_subset (L : ClosedRowsLinkAtChoice S D Rw)
     (hM3 : D.M₃ ⊆ {x : M.X | S.chain.toStageChainWithPlanes.cutQ 0 x ∈ S.chain.toChain.finalBase 0 ∩
       circleRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas}) :
     Rw.circle.region ⊆ S.stageProjW 0 ⁻¹' (S.chain.toChain.finalBase 0 ∩

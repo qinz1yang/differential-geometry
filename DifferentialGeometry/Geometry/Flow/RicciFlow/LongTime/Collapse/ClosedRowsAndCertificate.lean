@@ -32,14 +32,14 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 theorem stage_row_closed_rows_and_certificate (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-    (B : ClosedStageBases S) (N : ClosedRowsNumerics R εr) (hK : 5 ≤ K) (A : SmoothStageBases S)
-    (Htail : ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt)) :
-    type_of% (S.stage_row_and_cut_cover B N hK A Htail) ∧
+    (N : ClosedRowsNumerics R εr) (hK : 5 ≤ K) (A : SmoothStageBases S)
+    (Htail : ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt)) :
+    type_of% (S.stage_row_and_cut_cover N hK A Htail) ∧
       ∃ Rw : Rows W (BoundaryTori.empty W),
-        ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw ∧
+        ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw ∧
         Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  ⟨S.stage_row_and_cut_cover B N hK A Htail,
-    S.closed_rows_and_certificate B N.strategy_below N.eps_lt A hK N.nb_eq N.cw_eq Htail⟩
+  ⟨S.stage_row_and_cut_cover N hK A Htail,
+    S.closed_rows_and_certificate N.strategy_below N.eps_lt A hK N.nb_eq N.cw_eq Htail⟩
 
 end ClosedChainOrientedRowsSource
 
@@ -52,19 +52,19 @@ theorem exists_register_with_closed_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumerics R εr, ∃ Hm : ∀ B : ClosedStageBases S,
-              ClosedCutDecompositionFactsForAllChoices S B, ∀ (B : ClosedStageBases S) (Ab : SmoothStageBases S),
-              type_of% (S.stage_row_and_cut_cover B N (le_trans (by norm_num) hK) Ab
-                ((Hm B).facts _)) ∧
+            ∃ N : ClosedRowsNumerics R εr, ∃ Hm :
+              ClosedCutDecompositionFactsForAllChoices S, ∀ (Ab : SmoothStageBases S),
+              type_of% (S.stage_row_and_cut_cover N (le_trans (by norm_num) hK) Ab
+                (Hm.facts _)) ∧
               ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
-                ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw ∧
+                ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw ∧
                 Nonempty (StrongCertificate (Wseq m) (BoundaryTori.empty (Wseq m))) :=
   (register_yields_fdcFacts K hK A hA Wseq gseq hf hg).imp fun T hT R =>
     (hT.2.2.2 R).imp fun εr h1 => h1.imp fun δ h2 => h2.imp fun Λz h3 =>
       ⟨h3.1, h3.2.1, h3.2.2.imp fun n hn m hm => (hn m hm).imp fun M h4 =>
         ⟨h4.1, fun x₀ => (h4.2 x₀).imp fun S h5 =>
-          ⟨h5.1, h5.2.1.elim fun N => ⟨N, h5.2.2, fun B Ab =>
-            S.stage_row_closed_rows_and_certificate B N (le_trans (by norm_num) hK) Ab
-              ((h5.2.2 B).facts _)⟩⟩⟩⟩
+          ⟨h5.1, h5.2.1.elim fun N => ⟨N, h5.2.2, fun Ab =>
+            S.stage_row_closed_rows_and_certificate N (le_trans (by norm_num) hK) Ab
+              (h5.2.2.facts _)⟩⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

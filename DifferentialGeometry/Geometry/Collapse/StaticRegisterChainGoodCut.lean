@@ -102,33 +102,33 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
-def goodCut (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+def goodCut (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-    (hεr : εr < 1 / 2) : ClosedCutChoice S B :=
+    (hεr : εr < 1 / 2) : ClosedCutChoice S :=
   ⟨S.chain.goodCutOn hεr (R.cut_numerics hT).1 (R.cut_numerics hT).2.1
     (R.cut_numerics hT).2.2⟩
 
-theorem goodCut_facts (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+theorem goodCut_facts (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hεr : εr < 1 / 2) :
-    (S.goodCut B hT hεr).slimSet = (interior S.chain.zeroUnion)ᶜ ∩
-        S.chain.slimMap ⁻¹' (S.goodCut B hT hεr).K₃.carrier ∧
-      IsCompact (S.goodCut B hT hεr).slimSet ∧
-      S.chain.zeroUnion ∪ (S.goodCut B hT hεr).slimSet ∪
-        (S.goodCut B hT hεr).M₂ = univ ∧
-      (S.goodCut B hT hεr).M₃ ⊆ {x | S.chain.toStageChainWithPlanes.cutQ 0 x ∈
+    (S.goodCut hT hεr).slimSet = (interior S.chain.zeroUnion)ᶜ ∩
+        S.chain.slimMap ⁻¹' (S.goodCut hT hεr).K₃.carrier ∧
+      IsCompact (S.goodCut hT hεr).slimSet ∧
+      S.chain.zeroUnion ∪ (S.goodCut hT hεr).slimSet ∪
+        (S.goodCut hT hεr).M₂ = univ ∧
+      (S.goodCut hT hεr).M₃ ⊆ {x | S.chain.toStageChainWithPlanes.cutQ 0 x ∈
         S.chain.toChain.finalBase 0 ∩
           circleRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas} :=
   S.chain.goodCutOn_facts hεr (R.cut_numerics hT).1 (R.cut_numerics hT).2.1
     (R.cut_numerics hT).2.2
 
-theorem goodCut_bases (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+theorem goodCut_bases (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hεr : εr < 1 / 2) :
-    (S.goodCut B hT hεr).edgeBaseOpen ⊆ S.chain.toStageChainWithPlanes.edgeMarkedBase ∧
-      ((S.goodCut B hT hεr).C₂ ≠ ∅ →
-        (S.goodCut B hT hεr).edgeBaseOpen = S.chain.toStageChainWithPlanes.edgeMarkedBase) ∧
-      (S.goodCut B hT hεr).circleBaseOpen =
+    (S.goodCut hT hεr).edgeBaseOpen ⊆ S.chain.toStageChainWithPlanes.edgeMarkedBase ∧
+      ((S.goodCut hT hεr).C₂ ≠ ∅ →
+        (S.goodCut hT hεr).edgeBaseOpen = S.chain.toStageChainWithPlanes.edgeMarkedBase) ∧
+      (S.goodCut hT hεr).circleBaseOpen =
         circleRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas ∩
           S.chain.toChain.finalBase 0 :=
   ⟨S.chain.goodCutOn_edgeBaseOpen hεr (R.cut_numerics hT).1 (R.cut_numerics hT).2.1
@@ -144,12 +144,11 @@ theorem height_eq (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (x : M.X)
   rfl
 
 theorem goodCut_edge_disk (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-    (B : ClosedStageBases S)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2)
     {w : BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
       S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => ℝ²)}
-    (hw : w ∈ (S.goodCut B hT hεr).edgeBaseOpen) :
+    (hw : w ∈ (S.goodCut hT hεr).edgeBaseOpen) :
     ∃ φ : ClosedCell 2 → M.X, IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ ∧
       range φ = {x | S.chain.toStageChainWithPlanes.cutQ 1 x = w ∧
         S.toE.toRowsSource.height x ≤ R.edgeLevel} ∧
@@ -168,10 +167,9 @@ theorem goodCut_edge_disk (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     rw [mem_ofPred_eq, mem_ofPred_eq, S.height_eq, ClosedStaticRegister.edgeLevel]
 
 theorem goodCut_edge_local (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-    (B : ClosedStageBases S)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hεr : εr < 1 / 2) {x : M.X}
-    (hx : S.chain.toStageChainWithPlanes.cutQ 1 x ∈ (S.goodCut B hT hεr).edgeBaseOpen)
+    (hx : S.chain.toStageChainWithPlanes.cutQ 1 x ∈ (S.goodCut hT hεr).edgeBaseOpen)
     (hH : S.toE.toRowsSource.height x ≤ R.edgeLevel) :
     x ∈ gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas 1 :=
   have hn := R.cut_numerics hT
@@ -186,23 +184,21 @@ theorem goodCut_edge_local (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   S.chain.goodCutOn_edge_local (P := S.F.family) hεr hn.1 hn.2.1 hn.2.2 hΔ hx' hH'
 
 theorem goodCut_circleSource (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-    (B : ClosedStageBases S)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hεr : εr < 1 / 2) :
-    (S.goodCut B hT hεr).circleSource = (S.chain.circleDomain : Set M.X) ∧
-      (S.goodCut B hT hεr).circleSource ⊆
+    (S.goodCut hT hεr).circleSource = (S.chain.circleDomain : Set M.X) ∧
+      (S.goodCut hT hεr).circleSource ⊆
         gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas 0 :=
   S.chain.goodCutOn_circleSource hεr (R.cut_numerics hT).1 (R.cut_numerics hT).2.1
     (R.cut_numerics hT).2.2 (R.numerics hT).1
     (R.numerics hT).2
 
 theorem goodCut_circle_fibre (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-    (B : ClosedStageBases S)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hεr : εr < 1 / 2)
     {w : BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
       S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => ℝ²)}
-    (hw : w ∈ (S.goodCut B hT hεr).circleBaseOpen) :
+    (hw : w ∈ (S.goodCut hT hεr).circleBaseOpen) :
     ∃ f : Circle → M.X, IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, E3) ∞ f ∧
       range f = S.chain.toStageChainWithPlanes.cutQ 0 ⁻¹' {w} :=
   S.chain.goodCutOn_circle_fibre hεr (R.cut_numerics hT).1 (R.cut_numerics hT).2.1

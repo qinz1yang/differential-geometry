@@ -46,7 +46,7 @@ variable {g_fam : ℝ → SmoothRiemannianMetric I M}
 
 lemma per_chart_integrand_hasDerivAt
     {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t)
+    (hreg : MetricFamilyRegularAt (I := I) g_fam)
     (α : M) {x : M}
     (hxα : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (f : ℝ → M → ℝ) (ρ : M → ℝ)
@@ -125,7 +125,7 @@ lemma per_chart_integrand_hasDerivAt
 private lemma hasDerivAt_riemannianVolumeDensity_local
     [T2Space M] [SigmaCompactSpace M]
     (q : SmoothRiemannianMetric I M) {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t) (x : M) :
+    (hreg : MetricFamilyRegularAt (I := I) g_fam) (x : M) :
     HasDerivAt (fun s => riemannianVolumeDensity q (g_fam s) x)
       ((1 / 2) * traceTimeDerivMetric (I := I) g_fam t x *
         riemannianVolumeDensity q (g_fam t) x) t := by
@@ -231,8 +231,8 @@ theorem volume_variation_formula_of_chart_derivs
 section TraceTimeDerivMetricContinuous
 
 lemma continuousOn_traceTimeDerivMetric_on_base
-    {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t)
+    {g_fam : ℝ → SmoothRiemannianMetric I M}
+    (hreg : MetricFamilyRegularAt (I := I) g_fam)
     (α : M) :
     ContinuousOn
       (fun p : ℝ × M => Matrix.trace
@@ -265,7 +265,7 @@ lemma continuousOn_traceTimeDerivMetric_on_base
 
 lemma traceTimeDerivMetric_continuous
     {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t) :
+    (hreg : MetricFamilyRegularAt (I := I) g_fam) :
     Continuous (fun x : M => traceTimeDerivMetric (I := I) g_fam t x) := by
   classical
   refine continuous_iff_continuousAt.mpr (fun x₀ => ?_)
@@ -313,8 +313,8 @@ lemma traceTimeDerivMetric_continuous
   exact h_slice.continuousAt (hα_base_open.mem_nhds hx₀_base)
 
 lemma continuousOn_traceTimeDerivMetric_of_base
-    {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t) (α : M) :
+    {g_fam : ℝ → SmoothRiemannianMetric I M}
+    (hreg : MetricFamilyRegularAt (I := I) g_fam) (α : M) :
     ContinuousOn
       (fun p : ℝ × M => traceTimeDerivMetric (I := I) g_fam p.1 p.2)
       (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
@@ -329,12 +329,12 @@ lemma continuousOn_traceTimeDerivMetric_of_base
       (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
     intro p hp
     exact traceTimeDerivMetric_eq_trace_chartGramMatrix
-      (I := I) (M := M) (t := p.1) (hreg.at_any p.1) α hp.2
+      (I := I) (M := M) (t := p.1) hreg α hp.2
   exact h_base.congr h_eq
 
 lemma traceTimeDerivMetric_joint_continuous
-    {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t) :
+    {g_fam : ℝ → SmoothRiemannianMetric I M}
+    (hreg : MetricFamilyRegularAt (I := I) g_fam) :
     Continuous
       (fun p : ℝ × M => traceTimeDerivMetric (I := I) g_fam p.1 p.2) := by
   rw [continuous_iff_continuousAt]
@@ -350,8 +350,8 @@ lemma traceTimeDerivMetric_joint_continuous
       (hopen.mem_nhds hp)
 
 lemma continuousOn_chartDensity_family
-    {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t) (α : M) :
+    {g_fam : ℝ → SmoothRiemannianMetric I M}
+    (hreg : MetricFamilyRegularAt (I := I) g_fam) (α : M) :
     ContinuousOn
       (fun p : ℝ × M => chartDensity (I := I) (g_fam p.1) α p.2)
       (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
@@ -387,8 +387,8 @@ lemma continuousOn_chartDensity_family
   intro p _; rfl
 
 lemma continuousOn_chartTrace_form_of_base_pullback
-    {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t) (α : M)
+    {g_fam : ℝ → SmoothRiemannianMetric I M}
+    (hreg : MetricFamilyRegularAt (I := I) g_fam) (α : M)
     {S : Set (ℝ × E)} (sym : E → M)
     (hsym_cont : ContinuousOn (fun p : ℝ × E => (p.1, sym p.2)) S)
     (hsym_maps : Set.MapsTo (fun p : ℝ × E => ((p.1, sym p.2) : ℝ × M)) S
@@ -463,8 +463,8 @@ private lemma integrable_chartLocalMeasure_of_compactSupport_subset_chartSource
 lemma per_chart_hasDerivAt
     [T2Space M] [CompactSpace M]
     {g_fam : ℝ → SmoothRiemannianMetric I M} {f : ℝ → M → ℝ} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t)
-    (hf : FunctionRegularAt f t)
+    (hreg : MetricFamilyRegularAt (I := I) g_fam)
+    (hf : FunctionRegularAt f)
     (α : M) :
     HasDerivAt
       (fun s : ℝ => ∫ x, f s x
@@ -518,7 +518,7 @@ lemma per_chart_hasDerivAt
     exact h
   have hρ_deriv : ∀ x s, HasDerivAt (fun u => ρ u x) (deriv (fun u => ρ u x) s) s := by
     intro x s
-    have h := hasDerivAt_riemannianVolumeDensity_local (I := I) (M := M) (g_fam t) (hreg.at_any s) x
+    have h := hasDerivAt_riemannianVolumeDensity_local (I := I) (M := M) (g_fam t) (t := s) hreg x
     simpa only [ρ, h.deriv] using h
   have hF_deriv : ∀ x s, HasDerivAt (fun u => F u x) (deriv (fun u => F u x) s) s := by
     intro x s
@@ -557,7 +557,7 @@ lemma per_chart_hasDerivAt
   have hderivρ_s : ∀ x s, deriv (fun u => ρ u x) s =
       (1/2) * traceTimeDerivMetric (I := I) g_fam s x * ρ s x := by
     intro x s
-    have h := hasDerivAt_riemannianVolumeDensity_local (I := I) (M := M) (g_fam t) (hreg.at_any s) x
+    have h := hasDerivAt_riemannianVolumeDensity_local (I := I) (M := M) (g_fam t) (t := s) hreg x
     simpa only [ρ] using h.deriv
   have hderivρ_t : ∀ x, deriv (fun u => ρ u x) t = (1/2) * traceTimeDerivMetric (I := I) g_fam t x := by
     intro x
@@ -699,8 +699,8 @@ theorem first_variation_of_volume
     [T2Space M] [CompactSpace M]
     {g_fam : ℝ → SmoothRiemannianMetric I M}
     {f : ℝ → M → ℝ} {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g_fam t₀)
-    (hf : FunctionRegularAt f t₀) :
+    (hg : MetricFamilyRegularAt (I := I) g_fam)
+    (hf : FunctionRegularAt f) :
     HasDerivAt
       (fun s : ℝ => ∫ x, f s x ∂(riemannianMeasureFamily (I := I) (M := M) g_fam s))
       (∫ x, (deriv (fun s : ℝ => f s x) t₀

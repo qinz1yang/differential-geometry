@@ -77,8 +77,8 @@ theorem evolving_localized_parabolic_sobolev_time_le
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a b C S t₀ : ℝ} (hab : a ≤ b)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    {a b C S : ℝ} (hab : a ≤ b)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hC : 0 ≤ C)
     (hSobolev : ∀ t ∈ Icc a b,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -179,8 +179,8 @@ theorem evolving_localized_parabolic_sobolev_time_le_of_chartGramMatrix_smooth
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a b C S t₀ : ℝ} (hab : a ≤ b)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    {a b C S : ℝ} (hab : a ≤ b)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -219,8 +219,8 @@ theorem evolving_localized_parabolic_sobolev_of_energy_bound_le
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a b A C t₀ : ℝ} (hab : a ≤ b) (hA : 0 ≤ A)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    {a b A C : ℝ} (hab : a ≤ b) (hA : 0 ≤ A)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hC : 0 ≤ C)
     (hSobolev : ∀ t ∈ Icc a b,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -275,8 +275,8 @@ theorem evolving_localized_parabolic_sobolev_of_energy_bound_le_of_chartGramMatr
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a b A C t₀ : ℝ} (hab : a ≤ b) (hA : 0 ≤ A)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    {a b A C : ℝ} (hab : a ≤ b) (hA : 0 ≤ A)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -317,8 +317,8 @@ theorem evolving_localized_parabolic_sobolev_of_mass_and_dirichlet_bound_le
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a b A C t₀ : ℝ} (hab : a ≤ b) (hA : 0 ≤ A)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    {a b A C : ℝ} (hab : a ≤ b) (hA : 0 ≤ A)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hC : 0 ≤ C)
     (hSobolev : ∀ t ∈ Icc a b,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -405,8 +405,8 @@ theorem evolving_localized_parabolic_sobolev_of_mass_and_dirichlet_bound_le_of_c
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a b A C t₀ : ℝ} (hab : a ≤ b) (hA : 0 ≤ A)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    {a b A C : ℝ} (hab : a ≤ b) (hA : 0 ≤ A)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -450,9 +450,9 @@ theorem evolving_localized_parabolic_sobolev_of_nested_cutoffs_le
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a b A C K L t₀ : ℝ} (hab : a ≤ b)
+    {a b A C K L : ℝ} (hab : a ≤ b)
     (hA : 0 ≤ A) (hC : 0 ≤ C) (hK : 0 ≤ K)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -569,7 +569,7 @@ theorem caccioppoli_evolving_positive_rpow_of_supersolution
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
     {q : ℝ} (hq_pos : 0 < q) (hq_one : q < 1)
-    (t B : ℝ) (hg : MetricFamilyRegularAt (I := I) g t)
+    (t B : ℝ) (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (htrace : ∀ x : M,
       -traceTimeDerivMetric (I := I) g t x ≤ B)
@@ -706,7 +706,7 @@ theorem weighted_caccioppoli_evolving_positive_rpow_of_supersolution
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
     {q : ℝ} (hq_pos : 0 < q) (hq_one : q < 1)
-    {t₀ : ℝ} (hg : MetricFamilyRegularAt (I := I) g t₀)
+ (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -767,7 +767,7 @@ theorem weighted_caccioppoli_evolving_positive_rpow_of_supersolution
       HasDerivAt mass (deriv mass t) t := by
     intro t _
     have hraw := hasDerivAt_evolvingLocalizedL2Mass
-      (I := I) (M := M) g cutoff w t (hg.at_any t) hcutoff huHalf
+      (I := I) (M := M) g cutoff w t hg hcutoff huHalf
     simpa only [mass] using hraw.congr_deriv hraw.deriv.symm
   have hnegMass_deriv : ∀ t ∈ Icc a b,
       HasDerivAt negMass (deriv negMass t) t := by
@@ -778,7 +778,7 @@ theorem weighted_caccioppoli_evolving_positive_rpow_of_supersolution
     have heq : deriv negMass = fun t => -deriv mass t := by
       funext t
       have hraw := hasDerivAt_evolvingLocalizedL2Mass
-        (I := I) (M := M) g cutoff w t (hg.at_any t) hcutoff huHalf
+        (I := I) (M := M) g cutoff w t hg hcutoff huHalf
       have hmass_at : HasDerivAt mass (deriv mass t) t := by
         simpa only [mass] using hraw.congr_deriv hraw.deriv.symm
       have hneg_at : HasDerivAt (fun s => -mass s) (-deriv mass t) t :=
@@ -811,7 +811,7 @@ theorem weighted_caccioppoli_evolving_positive_rpow_of_supersolution
     intro t ht
     have hdiff := caccioppoli_evolving_positive_rpow_of_supersolution
       (I := I) (M := M) g cutoff u hu hpos hq_pos hq_one t B
-        (hg.at_any t) hcutoff (htrace t ht) (hpde t ht)
+        hg hcutoff (htrace t ht) (hpde t ht)
     have hneg_deriv : deriv negMass t = -deriv mass t := by
       have hneg_at : HasDerivAt (fun s => -mass s) (-deriv mass t) t :=
         (hmass_deriv t ht).neg.congr_of_eventuallyEq
@@ -846,7 +846,7 @@ theorem backward_caccioppoli_evolving_inner_energy_positive_rpow_of_supersolutio
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
     {q : ℝ} (hq_pos : 0 < q) (hq_one : q < 1)
-    {t₀ : ℝ} (hg : MetricFamilyRegularAt (I := I) g t₀)
+ (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -961,7 +961,7 @@ theorem caccioppoli_evolving_rpow_of_subsolution
       (fun p : ℝ × M => source p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
     {q : ℝ} (hq : 1 ≤ q)
-    {t₀ : ℝ} (hg : MetricFamilyRegularAt (I := I) g t₀)
+ (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1022,7 +1022,7 @@ theorem evolving_rpow_moser_step_le
       (fun p : ℝ × M => source p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
     {q : ℝ} (hq : 1 ≤ q)
-    {t : ℝ} (hg : MetricFamilyRegularAt (I := I) g t)
+ (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1110,7 +1110,7 @@ theorem evolving_rpow_moser_step_homogeneous_le
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
     {q : ℝ} (hq : 1 ≤ q)
-    {t : ℝ} (hg : MetricFamilyRegularAt (I := I) g t)
+ (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞

@@ -125,8 +125,8 @@ theorem evolvingCutoffGradientError_le_evolvingLocalizedL2Mass
 omit [I.Boundaryless] in
 theorem evolvingLocalizedDirichletEnergy_continuousOn
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K) {t : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (u : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -163,8 +163,8 @@ theorem evolvingLocalizedDirichletEnergy_continuousOn
 omit [I.Boundaryless] in
 theorem evolvingCutoffGradientError_continuousOn
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K) {t : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (u : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -205,8 +205,8 @@ theorem evolvingCutoffGradientError_continuousOn
 omit [I.Boundaryless] in
 theorem evolvingCutoffGradientError_continuous
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (u : ℝ → M → ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -236,8 +236,8 @@ theorem intervalIntegral_evolvingCutoffGradientError_le_evolvingLocalizedL2Mass
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a b K t₀ : ℝ} (hab : a ≤ b)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    {a b K : ℝ} (hab : a ≤ b)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -287,10 +287,10 @@ theorem timeCutoff_caccioppoli_evolving_rhs_le
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a t₀ t t₁ B D K L s₀ : ℝ}
+    {a t₀ t t₁ B D K L : ℝ}
     (hat₀ : a < t₀) (ht₀t : t₀ ≤ t) (htt₁ : t ≤ t₁)
     (hB : 0 ≤ B) (hD : 0 ≤ D) (hK : 0 ≤ K)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -385,7 +385,7 @@ theorem timeCutoff_caccioppoli_evolving_rhs_le
       (I := I) (M := M) g cutoff outer hcutoff houter u hu s
         (hgrad s hs')
     have hdistortion_le := evolvingLocalizedVolumeDistortion_le
-      (I := I) (M := M) g cutoff u s B (hg.at_any s)
+      (I := I) (M := M) g cutoff u s B hg
         hcutoff.continuous
         (hu.comp (contMDiff_const.prodMk contMDiff_id)).continuous
         (htrace s hs')
@@ -448,8 +448,8 @@ theorem timeCutoff_caccioppoli_evolving_rhs_le
 omit [I.Boundaryless] in
 theorem evolvingLocalizedForcing_continuousOn
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u source : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K) {t : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (u source : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff)
     (hu : Continuous (fun p : ℝ × M => u p.1 p.2))
     (hsource : Continuous (fun p : ℝ × M => source p.1 p.2)) :
@@ -466,7 +466,7 @@ omit [I.Boundaryless] in
 theorem deriv_evolvingLocalizedL2Mass_eq_deriv_localizedL2Mass_add_volume
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u : ℝ → M → ℝ) (t : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
@@ -520,7 +520,7 @@ theorem deriv_evolvingLocalizedL2Mass_eq_deriv_localizedL2Mass_add_volume
 theorem caccioppoli_differential_evolving
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u source : ℝ → M → ℝ) (t : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
@@ -566,7 +566,7 @@ theorem caccioppoli_differential_evolving
 theorem caccioppoli_differential_evolving_of_subsolution
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u source : ℝ → M → ℝ) (t : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
@@ -613,7 +613,7 @@ theorem caccioppoli_differential_evolving_of_subsolution
 theorem caccioppoli_differential_evolving_of_trace_le
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u source : ℝ → M → ℝ) (t B : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
@@ -658,7 +658,7 @@ theorem caccioppoli_differential_evolving_of_trace_le
 theorem caccioppoli_differential_evolving_of_subsolution_of_trace_le
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u source : ℝ → M → ℝ) (t B : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
@@ -712,7 +712,7 @@ private theorem caccioppoli_evolving_of_differential
     (hsource : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => source p.1 p.2))
-    {t₀ : ℝ} (hg : MetricFamilyRegularAt (I := I) g t₀)
+ (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -764,7 +764,7 @@ private theorem caccioppoli_evolving_of_differential
       HasDerivAt mass (deriv mass t) t := by
     intro t _
     have hraw := hasDerivAt_evolvingLocalizedL2Mass
-      (I := I) (M := M) g cutoff u t (hg.at_any t) hcutoff hu
+      (I := I) (M := M) g cutoff u t hg hcutoff hu
     simpa only [mass] using hraw.congr_deriv hraw.deriv.symm
   have hdirichlet : ContinuousOn dirichlet (Icc a b) := by
     simpa only [dirichlet] using evolvingLocalizedDirichletEnergy_continuousOn
@@ -815,7 +815,7 @@ theorem caccioppoli_evolving
     (hsource : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => source p.1 p.2))
-    {t₀ : ℝ} (hg : MetricFamilyRegularAt (I := I) g t₀)
+ (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -850,7 +850,7 @@ theorem caccioppoli_evolving
       hab hdweight hweight hweight_nonneg
   intro t ht
   have hraw := caccioppoli_differential_evolving
-    (I := I) (M := M) g cutoff u source t (hg.at_any t)
+    (I := I) (M := M) g cutoff u source t hg
       hcutoff hu hsource (hpde t ht)
   change deriv (evolvingLocalizedL2Mass (I := I) (M := M) g cutoff u) t +
       evolvingLocalizedDirichletEnergy (I := I) (M := M) g cutoff u t ≤
@@ -869,7 +869,7 @@ theorem caccioppoli_evolving_of_subsolution
     (hsource : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => source p.1 p.2))
-    {t₀ : ℝ} (hg : MetricFamilyRegularAt (I := I) g t₀)
+ (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -905,7 +905,7 @@ theorem caccioppoli_evolving_of_subsolution
       hab hdweight hweight hweight_nonneg
   intro t ht
   have hraw := caccioppoli_differential_evolving_of_subsolution
-    (I := I) (M := M) g cutoff u source t (hg.at_any t)
+    (I := I) (M := M) g cutoff u source t hg
       hcutoff hu hsource (hu_nonneg t ht) (hpde t ht)
   change deriv (evolvingLocalizedL2Mass (I := I) (M := M) g cutoff u) t +
       evolvingLocalizedDirichletEnergy (I := I) (M := M) g cutoff u t ≤
@@ -924,7 +924,7 @@ theorem caccioppoli_evolving_inner_energy_of_subsolution
     (hsource : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => source p.1 p.2))
-    {t : ℝ} (hg : MetricFamilyRegularAt (I := I) g t)
+ (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞

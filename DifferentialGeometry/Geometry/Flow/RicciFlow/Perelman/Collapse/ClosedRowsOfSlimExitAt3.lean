@@ -28,32 +28,32 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2)
-  (A : SmoothStageBases S) (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
+  (A : SmoothStageBases S) (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr))
 
 theorem closed_rows_of_slim_exit_three (hK : 5 ≤ K)
-    (faces : JunctionFaceExitWithCharts (S.stagesAtZ B hT hεr A)
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK))
-      (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
-      (S.finalExitAtZ B hT hNb hcw hεr A Htail
-        (S.cut_M₃_eq_circleRegion B hT hεr A (S.zeroDomainExit hεr) hNb hcw)))
-    (rims : JunctionRimFacts (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut
-      ((S.stagesAtZ B hT hεr A).rows
-        (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-          (S.slimExitAt3 B hT hεr A hK))
-        (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
-        (S.finalExitAtZ B hT hNb hcw hεr A Htail
-          (S.cut_M₃_eq_circleRegion B hT hεr A (S.zeroDomainExit hεr) hNb hcw))))
+    (faces : JunctionFaceExitWithCharts (S.stagesAtZ hT hεr A)
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK))
+      (S.edgeExitAtZ hT hNb hcw hεr A Htail)
+      (S.finalExitAtZ hT hNb hcw hεr A Htail
+        (S.cut_M₃_eq_circleRegion hT hεr A (S.zeroDomainExit hεr) hNb hcw)))
+    (rims : JunctionRimFacts (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut
+      ((S.stagesAtZ hT hεr A).rows
+        (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+          (S.slimExitAt3 hT hεr A hK))
+        (S.edgeExitAtZ hT hNb hcw hεr A Htail)
+        (S.finalExitAtZ hT hNb hcw hεr A Htail
+          (S.cut_M₃_eq_circleRegion hT hεr A (S.zeroDomainExit hεr) hNb hcw))))
     (hdesc : ∀ e, CornerDescent faces.facts rims e)
     (hrank : ∀ e, ∃ K : CornerRank faces.facts rims e, Nonempty (CornerDescended K)) :
     ∃ Rw : Rows W (BoundaryTori.empty W),
-      ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
+      ClosedRowsLinkAt S (S.goodCut hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_of_face_descent_and_junction_rims B hT hNb hcw hεr A Htail (S.slimExitAt3 B hT hεr A hK)
-    (S.cut_M₃_eq_circleRegion B hT hεr A (S.zeroDomainExit hεr) hNb hcw) faces rims
+  S.closed_rows_of_face_descent_and_junction_rims hT hNb hcw hεr A Htail (S.slimExitAt3 hT hεr A hK)
+    (S.cut_M₃_eq_circleRegion hT hεr A (S.zeroDomainExit hεr) hNb hcw) faces rims
     hdesc hrank
 
 end At

@@ -47,7 +47,7 @@ lemma riemannianMeasureFamily_def
       riemannianVolumeMeasure (I := I) (M := M) (g_fam t) := rfl
 
 structure MetricFamilyRegularAt
-    (g_fam : ℝ → SmoothRiemannianMetric I M) (t₀ : ℝ) : Prop where
+    (g_fam : ℝ → SmoothRiemannianMetric I M) : Prop where
   hasDerivAt_chartGramMatrix :
     ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)) {x : M},
       x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet →
@@ -66,7 +66,7 @@ structure MetricFamilyRegularAt
           deriv (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) x₀ p.2 i j) p.1)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)
 
-structure FunctionRegularAt (f : ℝ → M → ℝ) (t₀ : ℝ) : Prop where
+structure FunctionRegularAt (f : ℝ → M → ℝ) : Prop where
   hasDerivAt_time :
     ∀ (x : M) (t : ℝ), HasDerivAt (fun s : ℝ => f s x) (deriv (fun s : ℝ => f s x) t) t
   continuous_joint : Continuous (fun p : ℝ × M => f p.1 p.2)

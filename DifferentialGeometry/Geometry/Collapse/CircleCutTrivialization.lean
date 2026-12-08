@@ -77,83 +77,83 @@ theorem continuous_circleCutProjection (S : ClosedChainOrientedRowsSource K R M 
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
 
 theorem circle_proper
-    (Kc : Set (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen) (hK : IsCompact Kc) :
-    IsCompact (Subtype.val '' ((S.closedStagesAt B hT hεr A zero).A.circle.restrictProj
-      (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen ⁻¹' Kc)) := by
-  have hset : Subtype.val '' ((S.closedStagesAt B hT hεr A zero).A.circle.restrictProj
-      (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen ⁻¹' Kc) =
-      {x | ∃ hx : x ∈ (S.closedStagesAt B hT hεr A zero).A.circle.parent,
-        (S.closedStagesAt B hT hεr A zero).A.circle.proj ⟨x, hx⟩ ∈ Subtype.val '' Kc} := by
+    (Kc : Set (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen) (hK : IsCompact Kc) :
+    IsCompact (Subtype.val '' ((S.closedStagesAt hT hεr A zero).A.circle.restrictProj
+      (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen ⁻¹' Kc)) := by
+  have hset : Subtype.val '' ((S.closedStagesAt hT hεr A zero).A.circle.restrictProj
+      (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen ⁻¹' Kc) =
+      {x | ∃ hx : x ∈ (S.closedStagesAt hT hεr A zero).A.circle.parent,
+        (S.closedStagesAt hT hεr A zero).A.circle.proj ⟨x, hx⟩ ∈ Subtype.val '' Kc} := by
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
-      obtain ⟨hx, -⟩ := (S.closedStagesAt B hT hεr A zero).A.circle.exists_of_mem_restrictParent
+      obtain ⟨hx, -⟩ := (S.closedStagesAt hT hεr A zero).A.circle.exists_of_mem_restrictParent
         y.2
       exact ⟨hx, _, hy, rfl⟩
     · rintro ⟨hx, c, hc, hcx⟩
-      have hsrc : x ∈ (S.closedStagesAt B hT hεr A zero).A.circle.restrictParent
-          (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen := by
-        refine (S.closedStagesAt B hT hεr A zero).A.circle.mem_restrictParent_of hx ?_
+      have hsrc : x ∈ (S.closedStagesAt hT hεr A zero).A.circle.restrictParent
+          (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen := by
+        refine (S.closedStagesAt hT hεr A zero).A.circle.mem_restrictParent_of hx ?_
         rw [← hcx]
         exact c.2
       refine ⟨⟨x, hsrc⟩, ?_, rfl⟩
-      have he : (S.closedStagesAt B hT hεr A zero).A.circle.restrictProj
-          (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen ⟨x, hsrc⟩ = c :=
+      have he : (S.closedStagesAt hT hεr A zero).A.circle.restrictProj
+          (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen ⟨x, hsrc⟩ = c :=
         Subtype.ext hcx.symm
       rw [mem_preimage, he]
       exact hc
-  rw [hset, stageSet (S.closedStagesAt B hT hεr A zero).circle_ident]
-  have hKι : IsCompact ((S.closedStagesAt B hT hεr A zero).ιcircle '' (Subtype.val '' Kc)) :=
+  rw [hset, stageSet (S.closedStagesAt hT hεr A zero).circle_ident]
+  have hKι : IsCompact ((S.closedStagesAt hT hεr A zero).ιcircle '' (Subtype.val '' Kc)) :=
     (hK.image continuous_subtype_val).image
-      (S.closedStagesAt B hT hεr A zero).circle_ident.emb.continuous
+      (S.closedStagesAt hT hεr A zero).circle_ident.emb.continuous
   exact (hKι.isClosed.preimage S.continuous_circleCutProjection).isCompact.image M.ψ.continuous
 
-theorem circle_cbase_compact (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr)) :
-    IsCompact (Subtype.val ⁻¹' (S.closedStagesAt B hT hεr A zero).cut.C₁ :
-      Set (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen) := by
-  have hC : IsCompact (S.goodCut B hT hεr).C₁ :=
+theorem circle_cbase_compact (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
+    IsCompact (Subtype.val ⁻¹' (S.closedStagesAt hT hεr A zero).cut.C₁ :
+      Set (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen) := by
+  have hC : IsCompact (S.goodCut hT hεr).C₁ :=
     Htail.remainder_compact.image S.continuous_circleCutProjection
-  let ι : (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen → S.blockSpace :=
+  let ι : (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen → S.blockSpace :=
     fun c => S.circleι c.1
   have hι : Topology.IsEmbedding ι :=
     S.circleι_isEmbedding.comp Topology.IsEmbedding.subtypeVal
-  have hsub : (S.goodCut B hT hεr).C₁ ⊆ range ι := by
+  have hsub : (S.goodCut hT hεr).C₁ ⊆ range ι := by
     intro w hw
-    obtain ⟨b, rfl⟩ := S.cut_C₁_subset B hT hεr hw
+    obtain ⟨b, rfl⟩ := S.cut_C₁_subset hT hεr hw
     exact ⟨⟨b, trivial⟩, rfl⟩
   exact (hι.isInducing.isCompact_preimage_iff hsub).2 hC
 
-def circleCutFactsAt (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
-    (nb : (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen →
-      TopologicalSpace.Opens (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen)
+def circleCutFactsAt (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr))
+    (nb : (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen →
+      TopologicalSpace.Opens (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen)
     (hmem : ∀ c, c ∈ nb c)
-    (tr : (c : (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen) →
-      (TopologicalSpace.Opens.comap ((S.closedStagesAt B hT hεr A zero).A.circle.restrictProj
-          (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen) (nb c))
+    (tr : (c : (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen) →
+      (TopologicalSpace.Opens.comap ((S.closedStagesAt hT hεr A zero).A.circle.restrictProj
+          (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen) (nb c))
         ≃ₘ⟮W.model, (𝓡 2).prod (𝓡 1)⟯ ((nb c) × Circle))
     (hpt : ∀ c x, ((tr c x).1).val =
-      (S.closedStagesAt B hT hεr A zero).A.circle.restrictProj
-        (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen x.val)
-    (hsat : (S.closedStagesAt B hT hεr A zero).cut.M₃ =
-      (S.closedStagesAt B hT hεr A zero).cut.circleRegion) :
-    CircleCutFacts (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut where
+      (S.closedStagesAt hT hεr A zero).A.circle.restrictProj
+        (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen x.val)
+    (hsat : (S.closedStagesAt hT hεr A zero).cut.M₃ =
+      (S.closedStagesAt hT hεr A zero).cut.circleRegion) :
+    CircleCutFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut where
   neighborhood := nb
   mem_neighborhood := hmem
   trivialization := tr
   projection_trivialization := hpt
-  proper := S.circle_proper B hT hεr A zero
-  cbase_compact := S.circle_cbase_compact B hT hεr A zero Htail
+  proper := S.circle_proper hT hεr A zero
+  cbase_compact := S.circle_cbase_compact hT hεr A zero Htail
   saturation := hsat
 
 theorem circleParent_eq :
-    (S.closedStagesAt B hT hεr A zero).A.circle.restrictParent
-        (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen =
+    (S.closedStagesAt hT hεr A zero).A.circle.restrictParent
+        (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen =
       M.ψ.imageOpens S.chain.circleDomain := by
   apply TopologicalSpace.Opens.ext
   apply Set.ext
@@ -161,14 +161,14 @@ theorem circleParent_eq :
   constructor
   · intro hx
     obtain ⟨hp, -⟩ :=
-      (S.closedStagesAt B hT hεr A zero).A.circle.exists_of_mem_restrictParent hx
+      (S.closedStagesAt hT hεr A zero).A.circle.exists_of_mem_restrictParent hx
     obtain ⟨hq, hR⟩ := (S.circleStageProjection A).exists_of_mem_restrictParent hp
     exact ⟨M.ψ.symm x, S.chain.mem_circleDomain_of_projection_mem_base_and_circleRatio (S.circleProj A ⟨x, hq⟩).2 hR,
       M.ψ.apply_symm_apply x⟩
   · rintro ⟨p, hp, hpx⟩
     have hU : p ∈ gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas 0 := by
-      refine (S.goodCut_circleSource B hT hεr).2 ?_
-      rw [(S.goodCut_circleSource B hT hεr).1]
+      refine (S.goodCut_circleSource hT hεr).2 ?_
+      rw [(S.goodCut_circleSource hT hεr).1]
       exact hp
     have hq : M.ψ p ∈ S.circleParent := ⟨p, hU, rfl⟩
     have hR : S.circleProj A ⟨M.ψ p, hq⟩ ∈ S.circleBsOpens := by
@@ -176,44 +176,44 @@ theorem circleParent_eq :
         circleRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas
       rw [M.ψ.symm_apply_apply]
       exact (S.chain.circleDomain_mem hp).2
-    exact hpx ▸ (S.closedStagesAt B hT hεr A zero).A.circle.mem_restrictParent_of
+    exact hpx ▸ (S.closedStagesAt hT hεr A zero).A.circle.mem_restrictParent_of
       ((S.circleStageProjection A).mem_restrictParent_of hq hR) trivial
 
 def circleTotal :
-    (S.closedStagesAt B hT hεr A zero).A.circle.restrictParent
-        (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen
+    (S.closedStagesAt hT hεr A zero).A.circle.restrictParent
+        (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen
       ≃ₘ⟮W.model, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ S.chain.circleDomain :=
-  (Diffeomorph.opensCongr (S.circleParent_eq B hT hεr A zero)).trans
+  (Diffeomorph.opensCongr (S.circleParent_eq hT hεr A zero)).trans
     (M.ψ.restrictOpens S.chain.circleDomain)
 
 theorem circleTotal_comm
-    (x : (S.closedStagesAt B hT hεr A zero).A.circle.restrictParent
-      (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen) :
-    S.chain.circleProjC (S.circleTotal B hT hεr A zero x) =
+    (x : (S.closedStagesAt hT hεr A zero).A.circle.restrictParent
+      (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen) :
+    S.chain.circleProjC (S.circleTotal hT hεr A zero x) =
       Diffeomorph.opensTop (I := 𝓡 2)
-        (N := (S.closedStagesAt B hT hεr A zero).A.circle.Base)
-        ((S.closedStagesAt B hT hεr A zero).A.circle.restrictProj
-        (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen x) := by
+        (N := (S.closedStagesAt hT hεr A zero).A.circle.Base)
+        ((S.closedStagesAt hT hεr A zero).A.circle.restrictProj
+        (S.closedStagesAt hT hεr A zero).cut.circleBaseOpen x) := by
   rfl
 
-def circleCutFactsOfSaturation (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
-    (hsat : (S.closedStagesAt B hT hεr A zero).cut.M₃ =
-      (S.closedStagesAt B hT hεr A zero).cut.circleRegion) :
-    CircleCutFacts (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut := by
+def circleCutFactsOfSaturation (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr))
+    (hsat : (S.closedStagesAt hT hεr A zero).cut.M₃ =
+      (S.closedStagesAt hT hεr A zero).cut.circleRegion) :
+    CircleCutFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut := by
   letI : ChartedSpace (EuclideanSpace ℝ (Fin 2)) ↥(S.chain.toChain.finalBase 0) :=
     A.circleChartedSpace
   have htriv := S.chain.circleProj_trivial A (R.numerics hT).1
     (R.numerics hT).2
-  let P := S.closedStagesAt B hT hεr A zero
-  let β := Diffeomorph.opensTop (I := 𝓡 2) (N := (S.closedStagesAt B hT hεr A zero).A.circle.Base)
-  let Q : ↥(S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen →
+  let P := S.closedStagesAt hT hεr A zero
+  let β := Diffeomorph.opensTop (I := 𝓡 2) (N := (S.closedStagesAt hT hεr A zero).A.circle.Base)
+  let Q : ↥(S.closedStagesAt hT hεr A zero).cut.circleBaseOpen →
       Opens ↥S.chain.circleBaseOpens :=
     fun c => Classical.choose (htriv (β c))
   let πx := S.chain.circleProjC
-  let α := S.circleTotal B hT hεr A zero
-  let hcomm := S.circleTotal_comm B hT hεr A zero
-  exact S.circleCutFactsAt B hT hεr A zero Htail
+  let α := S.circleTotal hT hεr A zero
+  let hcomm := S.circleTotal_comm hT hεr A zero
+  exact S.circleCutFactsAt hT hεr A zero Htail
     (fun c => Opens.comap ⟨β, β.continuous⟩ (Q c))
     (fun c => (Classical.choose_spec (htriv (β c))).1)
     (fun c => trivPullback (P.A.circle.restrictProj P.cut.circleBaseOpen)

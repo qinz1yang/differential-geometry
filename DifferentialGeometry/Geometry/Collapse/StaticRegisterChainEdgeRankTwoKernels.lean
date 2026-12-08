@@ -118,45 +118,45 @@ end Stage
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
 
-theorem edge_height_eq_global (x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource) :
-    (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x =
+theorem edge_height_eq_global (x : (S.closedStagesAt hT hεr A zero).cut.edgeSource) :
+    (S.closedStagesAt hT hεr A zero).cut.edgeHeight x =
       S.chain.toStageChainWithPlanes.edgeHeightGlobal (M.ψ.symm (x : W.Carrier)) := by
   change S.edgeHeightW (x : W.Carrier) = _
   rw [S.edgeHeightW_eq]
   rfl
 
-theorem edgeHeight_mfderiv (x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource)
+theorem edgeHeight_mfderiv (x : (S.closedStagesAt hT hεr A zero).cut.edgeSource)
     (w : TangentSpace W.model (x : W.Carrier)) :
-    mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x w =
+    mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt hT hεr A zero).cut.edgeHeight x w =
       mvfderiv W.model (S.chain.toStageChainWithPlanes.edgeHeightGlobal ∘ M.ψ.symm)
         (x : W.Carrier) w := by
   have hG : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
       (S.chain.toStageChainWithPlanes.edgeHeightGlobal ∘ M.ψ.symm) :=
     S.chain.toStageChainWithPlanes.contMDiff_edgeHeightGlobal.comp M.ψ.symm.contMDiff
   have h := mfderiv_comp_subtype_val (I := W.model)
-    (S.closedStagesAt B hT hεr A zero).cut.edgeSource
+    (S.closedStagesAt hT hεr A zero).cut.edgeSource
     (f := S.chain.toStageChainWithPlanes.edgeHeightGlobal ∘ M.ψ.symm)
-    (g := (S.closedStagesAt B hT hεr A zero).cut.edgeHeight)
-    (fun z => S.edge_height_eq_global B hT hεr A zero z) x
+    (g := (S.closedStagesAt hT hεr A zero).cut.edgeHeight)
+    (fun z => S.edge_height_eq_global hT hεr A zero z) x
     (hG.contMDiffAt.mdifferentiableAt (by simp))
   exact congrArg (fun L => L w) h
 
-theorem rim_point_symm (x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource)
-    (hx : (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x =
-      (S.closedStagesAt B hT hεr A zero).A.edge.level) :
+theorem rim_point_symm (x : (S.closedStagesAt hT hεr A zero).cut.edgeSource)
+    (hx : (S.closedStagesAt hT hεr A zero).cut.edgeHeight x =
+      (S.closedStagesAt hT hεr A zero).A.edge.level) :
     ∃ hp : M.ψ.symm (x : W.Carrier) ∈ S.chain.toStageChainWithPlanes.edgeSource,
       S.chain.toStageChainWithPlanes.edgeHeight ⟨M.ψ.symm (x : W.Carrier), hp⟩ =
         4 * R.later.excl.Δ := by
   obtain ⟨h, hV⟩ := (S.edgeStageProjection A).exists_of_mem_restrictParent x.2
   have h1 : M.ψ.symm (x : W.Carrier) ∈ S.edgeDomain := (mem_edgeParent (S := S)).1 h
-  have hV' : S.stageProjW 1 (x : W.Carrier) ∈ (S.goodCut B hT hεr).edgeBaseOpen := hV
-  have h2 := ((S.goodCut_bases B hT hεr).1 hV').2
+  have hV' : S.stageProjW 1 (x : W.Carrier) ∈ (S.goodCut hT hεr).edgeBaseOpen := hV
+  have h2 := ((S.goodCut_bases hT hεr).1 hV').2
   refine ⟨⟨h1, h2⟩, ?_⟩
-  exact (S.edge_height_eq_global B hT hεr A zero x).symm.trans hx
+  exact (S.edge_height_eq_global hT hεr A zero x).symm.trans hx
 
 end At
 

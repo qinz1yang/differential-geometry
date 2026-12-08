@@ -83,7 +83,7 @@ theorem compact_ricciFlow_volumeVariation_on_regular
   have hf'smooth : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1
       (fun p : ℝ × M => f' p.1 p.2) :=
     hf.comp_contMDiff hinner (fun p => ⟨hρmem p.1, Set.mem_univ p.2⟩)
-  have hf'reg : FunctionRegularAt f' t := by
+  have hf'reg : FunctionRegularAt f' := by
     refine
       { hasDerivAt_time := ?_
         continuous_joint := hf'smooth.continuous

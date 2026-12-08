@@ -173,7 +173,7 @@ def isCapEscapeCostBarrier (C : CapEscapeModel) : Prop :=
         (∀ u ∈ Icc 0 v, dist (ξ u) (0 : ThreeSpace) ≤ C.radius) →
         ENNReal.ofReal H < C.action v ξ
 
-structure CapEscapeTransfer (H : ObservedHistory.{u}) where
+structure CapEscapeTransfer where
   insertionTime : ℝ
   duration : ℝ
   duration_pos : 0 < duration

@@ -38,10 +38,10 @@ theorem evolving_weak_harnack_of_localized_crossover_of_volume_le
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M ↦ u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p a τ t₁ B C G A K s₀ : ℝ}
+    {p a τ t₁ B C G A K : ℝ}
     (hp : 2 ≤ p) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -113,10 +113,10 @@ theorem evolving_weak_harnack_of_localized_rpow_crossover_of_volume_le
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M ↦ u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p a τ t₁ B C G A K s₀ : ℝ}
+    {p a τ t₁ B C G A K : ℝ}
     (hp : 0 < p) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -186,10 +186,10 @@ theorem evolving_harnack_of_localized_crossover_of_volume_le
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M ↦ u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p a τ t₁ B C G K s₀ : ℝ}
+    {p a τ t₁ B C G K : ℝ}
     (hp : 2 ≤ p) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G) (hK : 0 ≤ K)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞

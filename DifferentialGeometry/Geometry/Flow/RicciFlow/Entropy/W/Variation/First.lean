@@ -212,12 +212,11 @@ theorem weightedMeasureIntegral_hasDerivAt_at
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (hintegrand_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
-          perelmanDensity n (tauPath s) (potentialPath s) x * phiPath s x)
-        s0) :
+          perelmanDensity n (tauPath s) (potentialPath s) x * phiPath s x)) :
     HasDerivAt
       (fun s : Real =>
         ∫ x,
@@ -301,14 +300,13 @@ theorem wEntropyBaseIntegral_hasDerivAt_at
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (hintegrand_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           perelmanDensity n (tauPath s) (potentialPath s) x *
             wEntropyBracket n (tauPath s) (scalarCurvaturePath s)
-              (gradPotentialNormSqPath s) (potentialPath s) x)
-        s0) :
+              (gradPotentialNormSqPath s) (potentialPath s) x)) :
     HasDerivAt
       (fun s : Real =>
         ∫ x,
@@ -426,14 +424,13 @@ theorem WEntropyHasFirstVariationAt_of_volumeVariation
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (hintegrand_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           perelmanDensity n (tauPath s) (potentialPath s) x *
             wEntropyBracket n (tauPath s) (scalarCurvaturePath s)
-              (gradPotentialNormSqPath s) (potentialPath s) x)
-        s0) :
+              (gradPotentialNormSqPath s) (potentialPath s) x)) :
     WEntropyHasFirstVariationAt
       (volumeMeasureFamily (I := I) (M := M) G)
       n tauPath scalarCurvaturePath gradPotentialNormSqPath potentialPath s0

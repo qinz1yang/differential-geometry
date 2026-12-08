@@ -31,18 +31,18 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
 theorem sharedFace_endSet_subset_relInt (A : SmoothStageBases S) (zero : ZeroDomainExit S)
-    (Rw : CutRows (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut) :
+    (Rw : CutRows (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut) :
     ∀ σ : SharedFace Rw.slimPieces, Rw.slimPieces.endSet σ.1 ⊆
-      Topology.relInterior (zeroCuspComplement (S.closedStagesAt B hT hεr A zero).A.zero
-        (S.closedStagesAt B hT hεr A zero).A.cusp)
-        (S.closedStagesAt B hT hεr A zero).cut.slimSet :=
-  shared_removed Rw (S.zero_piece_boundary_slim_relInt B hT hεr A zero)
+      Topology.relInterior (zeroCuspComplement (S.closedStagesAt hT hεr A zero).A.zero
+        (S.closedStagesAt hT hεr A zero).A.cusp)
+        (S.closedStagesAt hT hεr A zero).cut.slimSet :=
+  shared_removed Rw (S.zero_piece_boundary_slim_relInt hT hεr A zero)
 
 end At
 

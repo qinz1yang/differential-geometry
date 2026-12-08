@@ -659,7 +659,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem indexFormIntegrand_intervalIntegrable
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (L : ℝ) (_hL : 0 < L)
     (_hγ_C1 : ContMDiffOn (𝓘(ℝ, ℝ)) I 1 γ (Set.Icc 0 L))
-    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve I M γ)
+    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve E)
     (_heDiff : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ
         (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartRepAt

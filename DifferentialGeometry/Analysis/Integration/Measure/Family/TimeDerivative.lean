@@ -29,21 +29,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-lemma MetricFamilyRegularAt.at_any
-    {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t) (s : ℝ) :
-    MetricFamilyRegularAt (I := I) g_fam s :=
-  { hasDerivAt_chartGramMatrix := hreg.hasDerivAt_chartGramMatrix
-    continuousOn_chartGramMatrix := hreg.continuousOn_chartGramMatrix
-    continuousOn_deriv_chartGramMatrix := hreg.continuousOn_deriv_chartGramMatrix }
-
 omit [Module.Finite ℝ E] in
 theorem FunctionRegularAt.of_contMDiff
     (f : ℝ → M → ℝ)
     (hf : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
-      (fun p : ℝ × M => f p.1 p.2)) (t₀ : ℝ) :
-    FunctionRegularAt f t₀ := by
+      (fun p : ℝ × M => f p.1 p.2)) :
+    FunctionRegularAt f := by
   let F : C^∞⟮(modelWithCornersSelf ℝ ℝ).prod I, ℝ × M; ℝ⟯ :=
     ⟨fun p => f p.1 p.2, hf⟩
   refine ⟨?_, hf.continuous, ?_⟩
@@ -99,7 +91,7 @@ theorem continuousOn_deriv_of_hasDerivAt_eq_continuousOn
   exact hD.congr h_eq
 
 theorem MetricFamilyRegularAt.of_chartGram_timeDeriv
-    {g_fam : ℝ → SmoothRiemannianMetric I M} {t₀ : ℝ}
+    {g_fam : ℝ → SmoothRiemannianMetric I M}
     (h :
       ∀ x₀ i j, ∃ D : ℝ → M → ℝ,
         (∀ t x,
@@ -114,7 +106,7 @@ theorem MetricFamilyRegularAt.of_chartGram_timeDeriv
         ContinuousOn
           (fun p : ℝ × M => D p.1 p.2)
           (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
-    MetricFamilyRegularAt (I := I) g_fam t₀ := by
+    MetricFamilyRegularAt (I := I) g_fam := by
   refine
     { hasDerivAt_chartGramMatrix := ?_
       continuousOn_chartGramMatrix := ?_
@@ -135,8 +127,8 @@ theorem MetricFamilyRegularAt.of_chartGram_timeDeriv
     intro p hp
     exact hD_deriv p.1 p.2 hp.2
 
-theorem FunctionRegularAt_const (c : ℝ) (t₀ : ℝ) :
-    FunctionRegularAt (fun _ : ℝ => fun _ : M => c) t₀ := by
+theorem FunctionRegularAt_const (c : ℝ) :
+    FunctionRegularAt (fun _ : ℝ => fun _ : M => c) := by
   refine
     { hasDerivAt_time := ?_
       continuous_joint := ?_
@@ -153,9 +145,9 @@ theorem FunctionRegularAt_const (c : ℝ) (t₀ : ℝ) :
       exact (hasDerivAt_const (x := p.1) (c := c)).deriv
     simpa [hfun] using (continuous_const : Continuous (fun _ : ℝ × M => (0 : ℝ)))
 
-theorem FunctionRegularAt_one (t₀ : ℝ) :
-    FunctionRegularAt (fun _ : ℝ => fun _ : M => (1 : ℝ)) t₀ :=
-  FunctionRegularAt_const (M := M) 1 t₀
+theorem FunctionRegularAt_one :
+    FunctionRegularAt (fun _ : ℝ => fun _ : M => (1 : ℝ)) :=
+  FunctionRegularAt_const (M := M) 1
 end Measure
 end Integral
 end DifferentialGeometry

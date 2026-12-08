@@ -27,17 +27,17 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
 theorem closed_rows_and_certificate (A : SmoothStageBases S) (hK : 5 ≤ K)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr)) :
+    (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
     ∃ Rw : Rows W (BoundaryTori.empty W),
-      ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
+      ClosedRowsLinkAt S (S.goodCut hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_of_rows_certificate B hT hεr A hK hNb hcw Htail (S.edge_end_has_local_model B hT hεr A hK hNb hcw Htail)
+  S.closed_rows_of_rows_certificate hT hεr A hK hNb hcw Htail (S.edge_end_has_local_model hT hεr A hK hNb hcw Htail)
 
 end At
 
@@ -47,13 +47,12 @@ theorem closed_rowsAt_all (K : ℕ) (hK : 5 ≤ K) :
     ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{0})
       (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
-      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr)
-      (B : ClosedStageBases S),
-      ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) →
+      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr),
+      ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt) →
       ∃ Rw : Rows W (BoundaryTori.empty W),
-        ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw := by
-  intro T R W g M δ εr Λz S N B Htail
-  obtain ⟨Rw, L, -⟩ := S.closed_rows_and_certificate B N.strategy_below N.eps_lt S.smoothBases hK
+        ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw := by
+  intro T R W g M δ εr Λz S N Htail
+  obtain ⟨Rw, L, -⟩ := S.closed_rows_and_certificate N.strategy_below N.eps_lt S.smoothBases hK
     N.nb_eq N.cw_eq Htail
   exact ⟨Rw, L⟩
 

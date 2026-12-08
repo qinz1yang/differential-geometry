@@ -88,10 +88,10 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (zero : ZeroDomainExit S)
-  (P : ClosedStageGeometry (S.goodCut B hT hεr) zero)
+  (P : ClosedStageGeometry (S.goodCut hT hεr) zero)
 
 theorem exists_slimExit_endFibreConst (hK : 5 ≤ K) :
     ∃ Xe : SlimExit P.A P.cut, ∀ k : Fin (S.chain.slimD₃ hεr).m, ∃ jx : Fin Xe.count,
@@ -106,7 +106,7 @@ theorem exists_slimExit_endFibreConst (hK : 5 ≤ K) :
             ∀ y' ∈ (a.ends.near b : Set W.Carrier),
               S.chain.slimMap (M.ψ.symm y) = S.chain.slimMap (M.ψ.symm y') →
                 a.ends.fn b y = a.ends.fn b y')) := by
-  obtain ⟨Xe, harc, -⟩ := S.exists_slimExit_rel2 B hT hεr zero P hK
+  obtain ⟨Xe, harc, -⟩ := S.exists_slimExit_rel2 hT hεr zero P hK
   refine ⟨Xe, fun k => ?_⟩
   obtain ⟨jx, hjx, h⟩ := harc k
   refine ⟨jx, hjx, ?_⟩

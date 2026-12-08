@@ -516,12 +516,11 @@ theorem expWeightedMeasureIntegral_hasDerivAt_at
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (hintegrand_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
-          expNegPotentialDensity (potentialPath s) x * phiPath s x)
-        s0) :
+          expNegPotentialDensity (potentialPath s) x * phiPath s x)) :
     HasDerivAt
       (fun s : Real =>
         ∫ x,
@@ -657,14 +656,13 @@ theorem fFunctionalBaseIntegral_hasDerivAt_at
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (hintegrand_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalBracket (scalarCurvaturePath s)
-              (gradPotentialNormSqPath s) x)
-        s0) :
+              (gradPotentialNormSqPath s) x)) :
     HasDerivAt
       (fun s : Real =>
         ∫ x,
@@ -728,14 +726,13 @@ theorem closedBase_deriv
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (hintegrand_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalClosedBracket (scalarCurvaturePath s)
-              (lapPotentialPath s) x)
-        s0) :
+              (lapPotentialPath s) x)) :
     HasDerivAt
       (fun s : Real =>
         ∫ x,
@@ -842,14 +839,13 @@ theorem FFunctionalHasFirstVariationAt_of_volumeVariation
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (hintegrand_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalBracket (scalarCurvaturePath s)
-              (gradPotentialNormSqPath s) x)
-        s0) :
+              (gradPotentialNormSqPath s) x)) :
     FFunctionalHasFirstVariationAt
       (volumeMeasureFamily (I := I) (M := M) G)
       scalarCurvaturePath gradPotentialNormSqPath potentialPath s0

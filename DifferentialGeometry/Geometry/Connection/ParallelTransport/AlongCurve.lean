@@ -32,129 +32,129 @@ namespace SectionAlongCurve
 
 variable {γ : ℝ → M}
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-@[simp] lemma zero_toFun (t : ℝ) : (zero : SectionAlongCurve I M γ).toFun t = 0 := rfl
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] [NormedSpace ℝ E] in
+@[simp] lemma zero_toFun (t : ℝ) : (zero : SectionAlongCurve E).toFun t = 0 := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-@[simp] lemma add_toFun (X Y : SectionAlongCurve I M γ) (t : ℝ) :
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] [NormedSpace ℝ E] in
+@[simp] lemma add_toFun (X Y : SectionAlongCurve E) (t : ℝ) :
     (add X Y).toFun t = X.toFun t + Y.toFun t := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-@[simp] lemma neg_toFun (X : SectionAlongCurve I M γ) (t : ℝ) :
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] [NormedSpace ℝ E] in
+@[simp] lemma neg_toFun (X : SectionAlongCurve E) (t : ℝ) :
     (neg X).toFun t = - X.toFun t := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-@[simp] lemma sub_toFun (X Y : SectionAlongCurve I M γ) (t : ℝ) :
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] [NormedSpace ℝ E] in
+@[simp] lemma sub_toFun (X Y : SectionAlongCurve E) (t : ℝ) :
     (sub X Y).toFun t = X.toFun t - Y.toFun t := rfl
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-@[simp] lemma smul_toFun (a : ℝ) (X : SectionAlongCurve I M γ) (t : ℝ) :
+@[simp] lemma smul_toFun (a : ℝ) (X : SectionAlongCurve E) (t : ℝ) :
     (smul a X).toFun t = a • X.toFun t := rfl
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-@[simp] lemma smulFun_toFun (f : ℝ → ℝ) (X : SectionAlongCurve I M γ) (t : ℝ) :
+@[simp] lemma smulFun_toFun (f : ℝ → ℝ) (X : SectionAlongCurve E) (t : ℝ) :
     (smulFun f X).toFun t = f t • X.toFun t := rfl
 
-instance : CoeFun (SectionAlongCurve I M γ) (fun _ => ℝ → E) := ⟨toFun⟩
+instance : CoeFun (SectionAlongCurve E) (fun _ => ℝ → E) := ⟨toFun⟩
+
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] [NormedSpace ℝ E] in
+@[simp] lemma coe_zero : ((zero : SectionAlongCurve E) : ℝ → E) = fun _ => 0 := rfl
+
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] [NormedSpace ℝ E] in
+@[simp] lemma coe_add (X Y : SectionAlongCurve E) :
+    ((add X Y : SectionAlongCurve E) : ℝ → E) = fun t => X.toFun t + Y.toFun t := rfl
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-@[simp] lemma coe_zero : ((zero : SectionAlongCurve I M γ) : ℝ → E) = fun _ => 0 := rfl
+@[simp] lemma coe_smul (a : ℝ) (X : SectionAlongCurve E) :
+    ((smul a X : SectionAlongCurve E) : ℝ → E) = fun t => a • X.toFun t := rfl
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-@[simp] lemma coe_add (X Y : SectionAlongCurve I M γ) :
-    ((add X Y : SectionAlongCurve I M γ) : ℝ → E) = fun t => X.toFun t + Y.toFun t := rfl
+@[simp] lemma contMDiffOnInChart_def (n : WithTop ℕ∞) (X : SectionAlongCurve E) (s : Set ℝ) :
+    ContMDiffOnInChart n X s = ContDiffOn ℝ n X.toFun s := rfl
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-@[simp] lemma coe_smul (a : ℝ) (X : SectionAlongCurve I M γ) :
-    ((smul a X : SectionAlongCurve I M γ) : ℝ → E) = fun t => a • X.toFun t := rfl
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-@[simp] lemma contMDiffOnInChart_def (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (s : Set ℝ) :
-    ContMDiffOnInChart (I := I) (M := M) n X s = ContDiffOn ℝ n X.toFun s := rfl
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-@[simp] lemma contMDiffAtInChart_def (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (t : ℝ) :
-    ContMDiffAtInChart (I := I) (M := M) n X t = ContDiffAt ℝ n X.toFun t := rfl
+@[simp] lemma contMDiffAtInChart_def (n : WithTop ℕ∞) (X : SectionAlongCurve E) (t : ℝ) :
+    ContMDiffAtInChart n X t = ContDiffAt ℝ n X.toFun t := rfl
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
 lemma zero_contMDiffOnInChart (n : WithTop ℕ∞) (s : Set ℝ) :
-    ContMDiffOnInChart (I := I) (M := M) (γ := γ) n zero s := by
+    ContMDiffOnInChart n (zero (E := E)) s := by
   unfold ContMDiffOnInChart
   exact contDiffOn_const
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
 lemma zero_contMDiffAtInChart (n : WithTop ℕ∞) (t : ℝ) :
-    ContMDiffAtInChart (I := I) (M := M) (γ := γ) n zero t := by
+    ContMDiffAtInChart n (zero (E := E)) t := by
   unfold ContMDiffAtInChart
   exact contDiffAt_const
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-lemma add_contMDiffOnInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve I M γ} {s : Set ℝ}
-    (hX : ContMDiffOnInChart (I := I) (M := M) n X s)
-    (hY : ContMDiffOnInChart (I := I) (M := M) n Y s) :
-    ContMDiffOnInChart (I := I) (M := M) n (add X Y) s := by
+lemma add_contMDiffOnInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve E} {s : Set ℝ}
+    (hX : ContMDiffOnInChart n X s)
+    (hY : ContMDiffOnInChart n Y s) :
+    ContMDiffOnInChart n (add X Y) s := by
   unfold ContMDiffOnInChart at *
   exact hX.add hY
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-lemma add_contMDiffAtInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve I M γ} {t : ℝ}
-    (hX : ContMDiffAtInChart (I := I) (M := M) n X t)
-    (hY : ContMDiffAtInChart (I := I) (M := M) n Y t) :
-    ContMDiffAtInChart (I := I) (M := M) n (add X Y) t := by
+lemma add_contMDiffAtInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve E} {t : ℝ}
+    (hX : ContMDiffAtInChart n X t)
+    (hY : ContMDiffAtInChart n Y t) :
+    ContMDiffAtInChart n (add X Y) t := by
   unfold ContMDiffAtInChart at *
   exact hX.add hY
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-lemma neg_contMDiffOnInChart {n : WithTop ℕ∞} {X : SectionAlongCurve I M γ} {s : Set ℝ}
-    (hX : ContMDiffOnInChart (I := I) (M := M) n X s) :
-    ContMDiffOnInChart (I := I) (M := M) n (neg X) s := by
+lemma neg_contMDiffOnInChart {n : WithTop ℕ∞} {X : SectionAlongCurve E} {s : Set ℝ}
+    (hX : ContMDiffOnInChart n X s) :
+    ContMDiffOnInChart n (neg X) s := by
   unfold ContMDiffOnInChart at *
   exact hX.neg
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-lemma sub_contMDiffOnInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve I M γ} {s : Set ℝ}
-    (hX : ContMDiffOnInChart (I := I) (M := M) n X s)
-    (hY : ContMDiffOnInChart (I := I) (M := M) n Y s) :
-    ContMDiffOnInChart (I := I) (M := M) n (sub X Y) s := by
+lemma sub_contMDiffOnInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve E} {s : Set ℝ}
+    (hX : ContMDiffOnInChart n X s)
+    (hY : ContMDiffOnInChart n Y s) :
+    ContMDiffOnInChart n (sub X Y) s := by
   unfold ContMDiffOnInChart at *
   exact hX.sub hY
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-lemma smul_contMDiffOnInChart {n : WithTop ℕ∞} {a : ℝ} {X : SectionAlongCurve I M γ} {s : Set ℝ}
-    (hX : ContMDiffOnInChart (I := I) (M := M) n X s) :
-    ContMDiffOnInChart (I := I) (M := M) n (smul a X) s := by
+lemma smul_contMDiffOnInChart {n : WithTop ℕ∞} {a : ℝ} {X : SectionAlongCurve E} {s : Set ℝ}
+    (hX : ContMDiffOnInChart n X s) :
+    ContMDiffOnInChart n (smul a X) s := by
   unfold ContMDiffOnInChart at *
   exact hX.const_smul a
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
 lemma smulFun_contMDiffOnInChart {n : WithTop ℕ∞} {f : ℝ → ℝ}
-    {X : SectionAlongCurve I M γ} {s : Set ℝ}
+    {X : SectionAlongCurve E} {s : Set ℝ}
     (hf : ContDiffOn ℝ n f s)
-    (hX : ContMDiffOnInChart (I := I) (M := M) n X s) :
-    ContMDiffOnInChart (I := I) (M := M) n (smulFun f X) s := by
+    (hX : ContMDiffOnInChart n X s) :
+    ContMDiffOnInChart n (smulFun f X) s := by
   unfold ContMDiffOnInChart at *
   exact hf.smul hX
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-lemma add_differentiableOnAlong {X Y : SectionAlongCurve I M γ} {s : Set ℝ}
-    (hX : DifferentiableOnAlong (I := I) (M := M) X s)
-    (hY : DifferentiableOnAlong (I := I) (M := M) Y s) :
-    DifferentiableOnAlong (I := I) (M := M) (add X Y) s := by
+lemma add_differentiableOnAlong {X Y : SectionAlongCurve E} {s : Set ℝ}
+    (hX : DifferentiableOnAlong X s)
+    (hY : DifferentiableOnAlong Y s) :
+    DifferentiableOnAlong (add X Y) s := by
   unfold DifferentiableOnAlong at *
   exact hX.add hY
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-lemma smul_differentiableOnAlong {a : ℝ} {X : SectionAlongCurve I M γ} {s : Set ℝ}
-    (hX : DifferentiableOnAlong (I := I) (M := M) X s) :
-    DifferentiableOnAlong (I := I) (M := M) (smul a X) s := by
+lemma smul_differentiableOnAlong {a : ℝ} {X : SectionAlongCurve E} {s : Set ℝ}
+    (hX : DifferentiableOnAlong X s) :
+    DifferentiableOnAlong (smul a X) s := by
   unfold DifferentiableOnAlong at *
   exact hX.const_smul a
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
-lemma smulFun_differentiableOnAlong {f : ℝ → ℝ} {X : SectionAlongCurve I M γ} {s : Set ℝ}
+lemma smulFun_differentiableOnAlong {f : ℝ → ℝ} {X : SectionAlongCurve E} {s : Set ℝ}
     (hf : DifferentiableOn ℝ f s)
-    (hX : DifferentiableOnAlong (I := I) (M := M) X s) :
-    DifferentiableOnAlong (I := I) (M := M) (smulFun f X) s := by
+    (hX : DifferentiableOnAlong X s) :
+    DifferentiableOnAlong (smulFun f X) s := by
   unfold DifferentiableOnAlong at *
   exact hf.smul hX
 

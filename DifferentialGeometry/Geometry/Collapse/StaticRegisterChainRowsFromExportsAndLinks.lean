@@ -31,9 +31,9 @@ theorem exists_rows_link_of_geometricExports_of_stageRowsLink {K : ℕ}
     (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
       ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
-    (G : ClosedGeometricExportsWithoutCharts S B) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkAtChoice S B G.choice Rw := by
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    (G : ClosedGeometricExportsWithoutCharts S) :
+    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkAtChoice S G.choice Rw := by
   obtain ⟨Rw, L⟩ := hJ1 G.stages.A G.stages.cut
     (G.stages.geometry G.slim G.edge G.remainder G.faces G.rims)
   have hz : ZeroLink M.ψ.toEquiv Rw.zero S.zeroDomain S.zeroInnerBall S.zeroOuterBall
@@ -76,10 +76,10 @@ theorem closed_rows_of_chain_outputs74_of_assembler {K : ℕ}
     (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
       ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
-    (G : ClosedGeometricExportsWithoutCharts S B) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLink S B Rw := by
-  obtain ⟨Rw, L⟩ := exists_rows_link_of_geometricExports_of_stageRowsLink hJ1 S B G
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    (G : ClosedGeometricExportsWithoutCharts S) :
+    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLink S Rw := by
+  obtain ⟨Rw, L⟩ := exists_rows_link_of_geometricExports_of_stageRowsLink hJ1 S G
   exact ⟨Rw, L.link⟩
 
 theorem closed_strongCertificate_of_exports74_of_assembler {K : ℕ}
@@ -89,10 +89,10 @@ theorem closed_strongCertificate_of_exports74_of_assembler {K : ℕ}
     (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
       ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
-    (G : ClosedGeometricExportsWithoutCharts S B) :
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    (G : ClosedGeometricExportsWithoutCharts S) :
     Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
-  obtain ⟨Rw, -⟩ := exists_rows_link_of_geometricExports_of_stageRowsLink hJ1 S B G
+  obtain ⟨Rw, -⟩ := exists_rows_link_of_geometricExports_of_stageRowsLink hJ1 S G
   exact exists_strongCertificate_of_rows Rw
 
 end DifferentialGeometry.Geometry.Collapse

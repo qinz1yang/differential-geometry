@@ -37,8 +37,8 @@ theorem intervalIntegral_fixed_le_moving_of_volume_le
     (f : ℝ → M → ℝ)
     (hf : Continuous (fun z : ℝ × M => f z.1 z.2))
     (hf_nonneg : ∀ t x, 0 ≤ f t x)
-    {a b t₀ : ℝ} (hab : a ≤ b)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    {a b : ℝ} (hab : a ≤ b)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (C : ℝ≥0∞) (hC : C ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a b,
       riemannianVolumeMeasure (I := I) (M := M) q ≤
@@ -106,8 +106,8 @@ theorem intervalIntegral_moving_le_fixed_of_volume_le
     (f : ℝ → M → ℝ)
     (hf : Continuous (fun z : ℝ × M => f z.1 z.2))
     (hf_nonneg : ∀ t x, 0 ≤ f t x)
-    {a b t₀ : ℝ} (hab : a ≤ b)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    {a b : ℝ} (hab : a ≤ b)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (C : ℝ≥0∞) (hC : C ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a b,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
@@ -375,13 +375,13 @@ theorem localizedSpacetimeRpowMoment_gain_le_of_evolving_supersolution
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
     {p a innerTime outerTime level₀ level₁ level₂ level₃
-      C G B t₀ : ℝ}
+      C G B : ℝ}
     (hp_pos : 0 < p) (hp_one : p < 1)
     (haInner : a ≤ innerTime) (hinnerOuter : innerTime < outerTime)
     (hlevel₀₁ : level₀ < level₁) (hlevel₁₂ : level₁ < level₂)
     (hlevel₂₃ : level₂ < level₃)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -575,7 +575,7 @@ theorem nestedForwardMoserNorm_succ_le_of_evolving_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ a C G B t₀ : ℝ} (V : ℝ≥0∞)
+    {p₀ a C G B : ℝ} (V : ℝ≥0∞)
     (level upperTime : ℕ → ℝ) (k : ℕ)
     (hp₀ : 0 < p₀)
     (hexponent_one :
@@ -586,7 +586,7 @@ theorem nestedForwardMoserNorm_succ_le_of_evolving_supersolution
     (hlevel₁₂ : level (2 * k + 1) < level (2 * k + 2))
     (hlevel₂₃ : level (2 * k + 2) < level (2 * k + 3))
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -681,7 +681,7 @@ theorem nestedForwardMoserNorm_succ_le_exp_of_evolving_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ qbar a τ b C G B lower upper t₀ : ℝ}
+    {p₀ qbar a τ b C G B lower upper : ℝ}
     (V : ℝ≥0∞) (k : ℕ)
     (hp₀ : 0 < p₀)
     (hexponent_le :
@@ -690,7 +690,7 @@ theorem nestedForwardMoserNorm_succ_le_exp_of_evolving_supersolution
     (haτ : a ≤ τ) (hτb : τ < b)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -830,13 +830,13 @@ theorem nestedForwardMoserNorm_le_exp_of_evolving_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ qbar a τ b C G B lower upper t₀ : ℝ}
+    {p₀ qbar a τ b C G B lower upper : ℝ}
     (V : ℝ≥0∞) (m : ℕ)
     (hp₀ : 0 < p₀) (hqbar_one : qbar < 1)
     (haτ : a ≤ τ) (hτb : τ < b)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -927,13 +927,13 @@ theorem nestedForwardMoserNorm_le_evolvingReverseCost_rpow_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ q a τ b C G B lower upper t₀ : ℝ} {m : ℕ}
+    {p₀ q a τ b C G B lower upper : ℝ} {m : ℕ}
     (V : ℝ≥0∞)
     (hp₀ : 0 < p₀) (hq_one : q < 1)
     (haτ : a ≤ τ) (hτb : τ < b)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1019,7 +1019,7 @@ theorem nestedForwardMoserNorm_interpolation_step_le_exp_of_evolving_supersoluti
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ q theta qbar a τ b C G B lower upper t₀ : ℝ}
+    {p₀ q theta qbar a τ b C G B lower upper : ℝ}
     (V : ℝ≥0∞) (k : ℕ)
     (hp₀ : 0 < p₀) (hq : 0 < q)
     (htheta : 0 ≤ theta) (htheta_one : theta ≤ 1)
@@ -1033,7 +1033,7 @@ theorem nestedForwardMoserNorm_interpolation_step_le_exp_of_evolving_supersoluti
     (haτ : a ≤ τ) (hτb : τ < b)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1267,7 +1267,7 @@ theorem nestedForwardMoserNorm_interpolation_le_evolvingReverseCost_rpow_of_supe
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ q theta a τ b C G B lower upper t₀ : ℝ}
+    {p₀ q theta a τ b C G B lower upper : ℝ}
     (V : ℝ≥0∞) (k : ℕ)
     (hp₀ : 0 < p₀) (hq : 0 < q) (hq_one : q < 1)
     (htheta : 0 ≤ theta) (htheta_one : theta ≤ 1)
@@ -1278,7 +1278,7 @@ theorem nestedForwardMoserNorm_interpolation_le_evolvingReverseCost_rpow_of_supe
     (haτ : a ≤ τ) (hτb : τ < b)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1437,13 +1437,13 @@ theorem exists_nested_forward_moser_reverse_holder_of_evolving_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p q a τ b C G B lower upper t₀ : ℝ}
+    {p q a τ b C G B lower upper : ℝ}
     (V : ℝ≥0∞)
     (hp : 0 < p) (hpq : p < q) (hq_one : q < 1)
     (haτ : a ≤ τ) (hτb : τ < b)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1550,13 +1550,13 @@ theorem localizedSpacetimeRpowNorm_le_evolvingReverseCost_of_supersolution_of_lt
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p q a τ b C G B lower upper c d e f t₀ : ℝ}
+    {p q a τ b C G B lower upper c d e f : ℝ}
     (V : ℝ≥0∞)
     (hp : 0 < p) (hpq : p < q) (hq_one : q < 1)
     (haτ : a ≤ τ) (hτb : τ < b)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞

@@ -27,42 +27,42 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
-@[ext] structure SectionAlongCurve (I : ModelWithCorners ℝ E H) (M : Type*)
-    (_γ : ℝ → M) where
+variable (E) in
+@[ext] structure SectionAlongCurve where
   toFun : ℝ → E
 
 namespace SectionAlongCurve
 
 variable {γ : ℝ → M}
 
-def zero : SectionAlongCurve I M γ := ⟨fun _ => 0⟩
+def zero : SectionAlongCurve E := ⟨fun _ => 0⟩
 
-def add (X Y : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
+def add (X Y : SectionAlongCurve E) : SectionAlongCurve E :=
   ⟨fun t => X.toFun t + Y.toFun t⟩
 
-def neg (X : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
+def neg (X : SectionAlongCurve E) : SectionAlongCurve E :=
   ⟨fun t => - X.toFun t⟩
 
-def sub (X Y : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
+def sub (X Y : SectionAlongCurve E) : SectionAlongCurve E :=
   ⟨fun t => X.toFun t - Y.toFun t⟩
 
-def smul (a : ℝ) (X : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
+def smul (a : ℝ) (X : SectionAlongCurve E) : SectionAlongCurve E :=
   ⟨fun t => a • X.toFun t⟩
 
 omit [Module.Finite ℝ E] in
-def smulFun (f : ℝ → ℝ) (X : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
+def smulFun (f : ℝ → ℝ) (X : SectionAlongCurve E) : SectionAlongCurve E :=
   ⟨fun t => f t • X.toFun t⟩
 
-def ContMDiffOnInChart (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (s : Set ℝ) : Prop :=
+def ContMDiffOnInChart (n : WithTop ℕ∞) (X : SectionAlongCurve E) (s : Set ℝ) : Prop :=
   ContDiffOn ℝ n X.toFun s
 
-def ContMDiffAtInChart (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (t : ℝ) : Prop :=
+def ContMDiffAtInChart (n : WithTop ℕ∞) (X : SectionAlongCurve E) (t : ℝ) : Prop :=
   ContDiffAt ℝ n X.toFun t
 
-def DifferentiableOnAlong (X : SectionAlongCurve I M γ) (s : Set ℝ) : Prop :=
+def DifferentiableOnAlong (X : SectionAlongCurve E) (s : Set ℝ) : Prop :=
   DifferentiableOn ℝ X.toFun s
 
-def DifferentiableAtAlong (X : SectionAlongCurve I M γ) (t : ℝ) : Prop :=
+def DifferentiableAtAlong (X : SectionAlongCurve E) (t : ℝ) : Prop :=
   DifferentiableAt ℝ X.toFun t
 
 end SectionAlongCurve

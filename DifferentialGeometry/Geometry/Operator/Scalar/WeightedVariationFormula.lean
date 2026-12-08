@@ -350,21 +350,19 @@ theorem closedCompare
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (horig_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalBracket (scalarCurvaturePath s)
-              (gradPotentialNormSqPath s) x)
-        s0)
+              (gradPotentialNormSqPath s) x))
     (hclosed_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalClosedBracket (scalarCurvaturePath s)
-              (lapPotentialPath s) x)
-        s0)
+              (lapPotentialPath s) x))
     (hpotential0 : potentialPath s0 = potential)
     (hscalar0 : scalarCurvaturePath s0 = scalarCurvature)
     (hlap0 : lapPotentialPath s0 = lapPotential) :
@@ -485,21 +483,19 @@ theorem first_variation_eq_pre_integration_by_parts_of_weighted_divergence
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (horig_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalBracket (scalarCurvaturePath s)
-              (gradPotentialNormSqPath s) x)
-        s0)
+              (gradPotentialNormSqPath s) x))
     (hclosed_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalClosedBracket (scalarCurvaturePath s)
-              (lapPotentialPath s) x)
-        s0)
+              (lapPotentialPath s) x))
     (hpotential0 : potentialPath s0 = potential)
     (hscalar0 : scalarCurvaturePath s0 = scalarCurvature)
     (hlap0 : lapPotentialPath s0 = lapPotential)
@@ -585,21 +581,19 @@ theorem first_variation_eq_pre_integration_by_parts
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (horig_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalBracket (scalarCurvaturePath s)
-              (gradPotentialNormSqPath s) x)
-        s0)
+              (gradPotentialNormSqPath s) x))
     (hclosed_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalClosedBracket (scalarCurvaturePath s)
-              (lapPotentialPath s) x)
-        s0)
+              (lapPotentialPath s) x))
     (hpotential0 : potentialPath s0 = potential)
     (hscalar0 : scalarCurvaturePath s0 = scalarCurvature)
     (hlap0 : lapPotentialPath s0 = lapPotential)
@@ -1229,21 +1223,19 @@ theorem fFunctionalFirstVariationFormula_of_metric_connection_family
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (horig_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalBracket (scalarCurvaturePath s)
-              (gradPotentialNormSqPath s) x)
-        s0)
+              (gradPotentialNormSqPath s) x))
     (hclosed_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           expNegPotentialDensity (potentialPath s) x *
             fFunctionalClosedBracket (scalarCurvaturePath s)
-              (lapPotentialPath s) x)
-        s0)
+              (lapPotentialPath s) x))
     (hpotential0 : potentialPath s0 = potential)
     (hscalar0 : scalarCurvaturePath s0 = scalarCurvature)
     (hlap0 : lapPotentialPath s0 = lapPotential)

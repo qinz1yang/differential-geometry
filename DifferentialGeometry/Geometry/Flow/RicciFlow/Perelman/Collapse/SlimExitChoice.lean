@@ -29,15 +29,15 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (zero : ZeroDomainExit S)
-  (P : ClosedStageGeometry (S.goodCut B hT hεr) zero) (hK : 5 ≤ K)
+  (P : ClosedStageGeometry (S.goodCut hT hεr) zero) (hK : 5 ≤ K)
 
 def slimExitOf2 : SlimExit P.A P.cut :=
-  Classical.choose (S.exists_slimExit_rel2 B hT hεr zero P hK)
+  Classical.choose (S.exists_slimExit_rel2 hT hεr zero P hK)
 
-local notation "Xc" => S.slimExitOf2 B hT hεr zero P hK
+local notation "Xc" => S.slimExitOf2 hT hεr zero P hK
 
 theorem slimExitOf2_rel2 :
       (∀ k : Fin (S.chain.slimD₃ hεr).m, ∃ jx : Fin (Xc).count,
@@ -78,19 +78,19 @@ theorem slimExitOf2_rel2 :
               range ((S.chain.slimD₃ hεr).loop j)) ∧
             ∀ y ∈ l.region.O, ∀ t : ℝ, l.p y = Circle.exp (2 * Real.pi * t) ↔
               S.chain.slimMap (M.ψ.symm y) = (S.chain.slimD₃ hεr).loop j t)) :=
-  Classical.choose_spec (S.exists_slimExit_rel2 B hT hεr zero P hK)
+  Classical.choose_spec (S.exists_slimExit_rel2 hT hεr zero P hK)
 
 end At
 
 section AtZ
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases S) (hK : 5 ≤ K)
 
 abbrev slimExitAt2 :
-    SlimExit (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut :=
-  S.slimExitOf2 B hT hεr (S.zeroDomainExit hεr) (S.stagesAtZ B hT hεr A) hK
+    SlimExit (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut :=
+  S.slimExitOf2 hT hεr (S.zeroDomainExit hεr) (S.stagesAtZ hT hεr A) hK
 
 end AtZ
 

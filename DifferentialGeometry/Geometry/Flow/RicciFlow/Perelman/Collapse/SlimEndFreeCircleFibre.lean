@@ -90,51 +90,51 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases S) (hK : 5 ≤ K)
-  (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
-  (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
+  (edge : EdgeCutExitWithCharts (S.stagesAtZ hT hεr A))
+  (final : CircleCutExitWithCharts (S.stagesAtZ hT hεr A))
 
 theorem slimEnd3_circleFibreConst
-    (en : ((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).slimPieces.NewEnd)
-    (x y : ((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).circle.domain)
-    (hx : (x : W.Carrier) ∈ (((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).slimPieces.residualNear (.inr en) :
+    (en : ((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).slimPieces.NewEnd)
+    (x y : ((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).circle.domain)
+    (hx : (x : W.Carrier) ∈ (((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).slimPieces.residualNear (.inr en) :
           Set W.Carrier))
-    (hy : (y : W.Carrier) ∈ (((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).slimPieces.residualNear (.inr en) :
+    (hy : (y : W.Carrier) ∈ (((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).slimPieces.residualNear (.inr en) :
           Set W.Carrier))
-    (hxy : ((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).circle.proj y =
-      ((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).circle.proj x) :
-    ((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).slimPieces.residualFn (.inr en) x.1 =
-    ((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).slimPieces.residualFn (.inr en) y.1 := by
+    (hxy : ((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).circle.proj y =
+      ((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).circle.proj x) :
+    ((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).slimPieces.residualFn (.inr en) x.1 =
+    ((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).slimPieces.residualFn (.inr en) y.1 := by
   have hπ0 := gafStageQ_zero_starProjection
     S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas
-  have hxp : (x : W.Carrier) ∈ (S.stagesAtZ B hT hεr A).A.circle.parent :=
-    (S.stagesAtZ B hT hεr A).A.circle.restrictParent_le _ x.2
-  have hyp : (y : W.Carrier) ∈ (S.stagesAtZ B hT hεr A).A.circle.parent :=
-    (S.stagesAtZ B hT hεr A).A.circle.restrictParent_le _ y.2
-  have hqx := (S.stagesAtZ B hT hεr A).circle_ident.proj_eq ⟨x, hxp⟩
-  have hqy := (S.stagesAtZ B hT hεr A).circle_ident.proj_eq ⟨y, hyp⟩
+  have hxp : (x : W.Carrier) ∈ (S.stagesAtZ hT hεr A).A.circle.parent :=
+    (S.stagesAtZ hT hεr A).A.circle.restrictParent_le _ x.2
+  have hyp : (y : W.Carrier) ∈ (S.stagesAtZ hT hεr A).A.circle.parent :=
+    (S.stagesAtZ hT hεr A).A.circle.restrictParent_le _ y.2
+  have hqx := (S.stagesAtZ hT hεr A).circle_ident.proj_eq ⟨x, hxp⟩
+  have hqy := (S.stagesAtZ hT hεr A).circle_ident.proj_eq ⟨y, hyp⟩
   have hq : S.chain.toStageChainWithPlanes.cutQ 0 (M.ψ.symm y) =
       S.chain.toStageChainWithPlanes.cutQ 0 (M.ψ.symm x) :=
-    hqy.symm.trans ((congrArg (fun v : (S.stagesAtZ B hT hεr A).cut.circleBaseOpen =>
-      (S.stagesAtZ B hT hεr A).ιcircle v.1) hxy).trans hqx)
+    hqy.symm.trans ((congrArg (fun v : (S.stagesAtZ hT hεr A).cut.circleBaseOpen =>
+      (S.stagesAtZ hT hεr A).ιcircle v.1) hxy).trans hqx)
   have hE : S.chain.toChain.E (M.ψ.symm x) = S.chain.toChain.E (M.ψ.symm y) := by
     have h : (gafStageQ S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
         S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero 0).starProjection
@@ -144,7 +144,7 @@ theorem slimEnd3_circleFibreConst
           (S.chain.toChain.E (M.ψ.symm x)) := hq
     rw [hπ0, hπ0] at h
     exact h.symm
-  exact S.slimEnd3_fibreConst B hT hεr A hK en hx hy hE
+  exact S.slimEnd3_fibreConst hT hεr A hK en hx hy hE
 
 end At
 

@@ -31,11 +31,10 @@ theorem closed_register_with_eventual_decomposition_certificate_of_rows (K : ℕ
     (hrowsAt : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{u})
       (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
-      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr)
-      (B : ClosedStageBases S),
-      ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) →
+      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr),
+      ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt) →
       ∃ Rw : Rows W (BoundaryTori.empty W),
-        ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw) :
+        ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
@@ -58,7 +57,7 @@ theorem closed_register_with_eventual_decomposition_certificate_of_rows (K : ℕ
   refine ⟨εr, δ, Λz, h0, h14, n, hnt, fun m hm => ?_⟩
   obtain ⟨M, hM, hne, hS⟩ := hn m hm
   obtain ⟨x₀⟩ := hne
-  obtain ⟨S, -, N, B, -, Rw, -⟩ := hS x₀
+  obtain ⟨S, -, N, -, Rw, -⟩ := hS x₀
   obtain ⟨D⟩ := exists_strongCertificate_of_rows Rw
   have := (hf m).connected
   exact ⟨M, hM, ⟨x₀⟩, fun y => (hS y).imp fun S' h => h.1, D.toClosed.toClosedCertificate,
@@ -69,11 +68,10 @@ theorem eventually_closed_decomposition_certificate (K : ℕ) (hK : 10 ≤ K) (A
     (hrowsAt : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{u})
       (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
-      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr)
-      (B : ClosedStageBases S),
-      ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) →
+      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr),
+      ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt) →
       ∃ Rw : Rows W (BoundaryTori.empty W),
-        ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw)
+        ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw)
     (W : ℕ → CompactCarrier.{u}) [hW : ∀ m, ConnectedSpace (W m).Carrier]
     (g : ∀ m, SmoothRiemannianMetric (W m).model (W m).Carrier)
     (hseq : ∀ m, (∀ p, curvatureRadius (g m) p ≠ ⊤) ∧
@@ -91,11 +89,10 @@ theorem closed_graph_threshold_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
     (hrowsAt : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{u})
       (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
-      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr)
-      (B : ClosedStageBases S),
-      ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) →
+      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr),
+      ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt) →
       ∃ Rw : Rows W (BoundaryTori.empty W),
-        ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw) :
+        ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
@@ -116,11 +113,10 @@ theorem closed_static_binding_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
     (hrowsAt : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{u})
       (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
-      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr)
-      (B : ClosedStageBases S),
-      ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) →
+      (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics R εr),
+      ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt) →
       ∃ Rw : Rows W (BoundaryTori.empty W),
-        ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw) :
+        ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
@@ -164,10 +160,10 @@ theorem closed_static_binding_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
           ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
             M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
             ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-              ∃ N : ClosedRowsNumerics R εr, ∃ B : ClosedStageBases S,
-                ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) ∧
+              ∃ N : ClosedRowsNumerics R εr,
+                ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt) ∧
                 ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
-                  ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw := by
+                  ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw := by
   obtain ⟨T, hTU, hv, hNb, hcw, hreg, hR⟩ := closed_rows_sequence_head_of_rowsAt K hK A hA
     Wseq gseq hf hg hrowsAt
   exact ⟨T, hTU, hv, hNb, hcw, hreg, fun R => ⟨R.stage.chain_numbers,

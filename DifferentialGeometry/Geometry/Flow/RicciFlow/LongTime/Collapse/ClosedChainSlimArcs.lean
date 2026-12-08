@@ -65,7 +65,7 @@ theorem ClosedCutChoice.slim_arc_pieces {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)} {R : ClosedStaticRegister (earlyDataShared K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ} {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
-    {B : ClosedStageBases S} (D : ClosedCutChoice S B) (hK : 5 ≤ K) (k : Fin D.D₃.m) :
+    (D : ClosedCutChoice S) (hK : 5 ≤ K) (k : Fin D.D₃.m) :
     ∃ (Pc : PieceEmbedding W) (mo : SlimModel Pc), slimModelIsInterval mo ∧
       range Pc.map = M.ψ '' (S.chain.slimMap ⁻¹' (D.D₃.arc k '' Icc 0 1)) ∧
       ∀ b : Bool, Pc.map '' slimModelEnd mo b =

@@ -28,10 +28,10 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2)
-  (A : SmoothStageBases S) (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
+  (A : SmoothStageBases S) (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr))
 
 end At
 
@@ -46,32 +46,32 @@ theorem register_yields_closed_rows_of_face_descent_and_junction_rims (K : ℕ) 
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumerics R εr, ∃ Hm : ∀ B : ClosedStageBases S,
-              ClosedCutDecompositionFactsForAllChoices S B, ∀ (B : ClosedStageBases S) (Ab : SmoothStageBases S)
-              (X : SlimExit (S.stagesAtZ B N.strategy_below N.eps_lt Ab).A
-                (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut)
-              (hsat : (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut.M₃ =
-                (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut.circleRegion)
-              (faces : JunctionFaceExitWithCharts (S.stagesAtZ B N.strategy_below N.eps_lt Ab)
-                (S.slimCutExit B N.strategy_below N.eps_lt Ab
+            ∃ N : ClosedRowsNumerics R εr, ∃ Hm :
+              ClosedCutDecompositionFactsForAllChoices S, ∀ (Ab : SmoothStageBases S)
+              (X : SlimExit (S.stagesAtZ N.strategy_below N.eps_lt Ab).A
+                (S.stagesAtZ N.strategy_below N.eps_lt Ab).cut)
+              (hsat : (S.stagesAtZ N.strategy_below N.eps_lt Ab).cut.M₃ =
+                (S.stagesAtZ N.strategy_below N.eps_lt Ab).cut.circleRegion)
+              (faces : JunctionFaceExitWithCharts (S.stagesAtZ N.strategy_below N.eps_lt Ab)
+                (S.slimCutExit N.strategy_below N.eps_lt Ab
                   (S.zeroDomainExit N.eps_lt) X)
-                (S.edgeExitAtZ B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
-                  ((Hm B).facts _))
-                (S.finalExitAtZ B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
-                  ((Hm B).facts _) hsat))
-              (rims : JunctionRimFacts (S.stagesAtZ B N.strategy_below N.eps_lt Ab).A
-                (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut
-                ((S.stagesAtZ B N.strategy_below N.eps_lt Ab).rows
-                  (S.slimCutExit B N.strategy_below N.eps_lt Ab
+                (S.edgeExitAtZ N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
+                  (Hm.facts _))
+                (S.finalExitAtZ N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
+                  (Hm.facts _) hsat))
+              (rims : JunctionRimFacts (S.stagesAtZ N.strategy_below N.eps_lt Ab).A
+                (S.stagesAtZ N.strategy_below N.eps_lt Ab).cut
+                ((S.stagesAtZ N.strategy_below N.eps_lt Ab).rows
+                  (S.slimCutExit N.strategy_below N.eps_lt Ab
                     (S.zeroDomainExit N.eps_lt) X)
-                  (S.edgeExitAtZ B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
-                    ((Hm B).facts _))
-                  (S.finalExitAtZ B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
-                    ((Hm B).facts _) hsat))),
+                  (S.edgeExitAtZ N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
+                    (Hm.facts _))
+                  (S.finalExitAtZ N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
+                    (Hm.facts _) hsat))),
               (∀ e, CornerDescent faces.facts rims e) →
               (∀ e, ∃ K : CornerRank faces.facts rims e, Nonempty (CornerDescended K)) →
               ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
-                ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw ∧
+                ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw ∧
                 Nonempty (StrongCertificate (Wseq m) (BoundaryTori.empty (Wseq m))) := by
   exact (register_yields_fdcFacts K hK A hA Wseq gseq hf hg).elim fun T hT =>
     ⟨T, fun R => (hT.2.2.2 R).elim fun εr hεr => hεr.elim fun δ hδ =>
@@ -79,10 +79,10 @@ theorem register_yields_closed_rows_of_face_descent_and_junction_rims (K : ℕ) 
         hΛz.2.2.elim fun n hn => ⟨n, fun m hm => (hn m hm).elim fun M hM =>
           ⟨M, hM.1, fun x₀ => (hM.2 x₀).elim fun S hS =>
             hS.2.1.elim fun N =>
-              ⟨S, hS.1, N, hS.2.2, fun B Ab X hsat faces rims hdesc hrank =>
+              ⟨S, hS.1, N, hS.2.2, fun Ab X hsat faces rims hdesc hrank =>
                 @ClosedChainOrientedRowsSource.closed_rows_of_face_descent_and_junction_rims K T R (Wseq m)
-                  (gseq m) M δ εr Λz S B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
-                  ((hS.2.2 B).facts (S.goodCut B N.strategy_below N.eps_lt)) X hsat
+                  (gseq m) M δ εr Λz S N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
+                  (hS.2.2.facts (S.goodCut N.strategy_below N.eps_lt)) X hsat
                   faces rims hdesc hrank⟩⟩⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

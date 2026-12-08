@@ -82,12 +82,10 @@ theorem solutionCovariantDerivativeBounds_pullback
     [T2Space N]
     (β ψ t0 : ℝ) (gSeq : ℕ → ℝ → SmoothRiemannianMetric I N)
     (gRef : SmoothRiemannianMetric I N) (D : ℕ → RealTimeInterval)
-    (S : (i : ℕ) → SolutionOn (I := I) (M := N) (D i))
-    (hData : SolutionCovariantDerivativeBounds (I := I) β ψ t0 gSeq gRef D S) (Φ : M ≃ₘ⟮I, I⟯ N) :
+    (hData : SolutionCovariantDerivativeBounds (I := I) β ψ t0 gSeq gRef D) (Φ : M ≃ₘ⟮I, I⟯ N) :
     SolutionCovariantDerivativeBounds (I := I) β ψ t0
       (fun i t => Diffeomorph.pullbackMetric (I := I) (gSeq i t) Φ)
-      (Diffeomorph.pullbackMetric (I := I) gRef Φ) D
-      (fun i => solutionOnPullback (I := I) (S i) Φ) where
+      (Diffeomorph.pullbackMetric (I := I) gRef Φ) D where
   pack := by
     intro K' hK' n hn
     obtain ⟨U, hUopen, hK'U, B, Bmax, KShi, initialC, timeRadius,
@@ -113,13 +111,11 @@ theorem solutionMetricLipschitzBounds_pullback
     [IsManifold I 1 N] [IsManifold I 2 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
     [T2Space N]
     (K : Set N) (β ψ : ℝ) (p : ℕ) (gSeq : ℕ → ℝ → SmoothRiemannianMetric I N)
-    (gRef : SmoothRiemannianMetric I N) (D : ℕ → RealTimeInterval)
-    (S : (i : ℕ) → SolutionOn (I := I) (M := N) (D i))
-    (hData : SolutionMetricLipschitzBounds (I := I) K β ψ p gSeq gRef D S) (Φ : M ≃ₘ⟮I, I⟯ N) :
+    (gRef : SmoothRiemannianMetric I N)
+    (hData : SolutionMetricLipschitzBounds (I := I) K β ψ p gSeq gRef) (Φ : M ≃ₘ⟮I, I⟯ N) :
     SolutionMetricLipschitzBounds (I := I) ((Φ : M → N) ⁻¹' K) β ψ p
       (fun i t => Diffeomorph.pullbackMetric (I := I) (gSeq i t) Φ)
-      (Diffeomorph.pullbackMetric (I := I) gRef Φ) D
-      (fun i => solutionOnPullback (I := I) (S i) Φ) where
+      (Diffeomorph.pullbackMetric (I := I) gRef Φ) where
   pack := by
     let _ := (inferInstance : (NeZero (Module.finrank ℝ E)))
     intro a ha1 hap
@@ -266,8 +262,8 @@ noncomputable def solutionWindowCompactnessPullback
       hreg
       (solutionZeroOrderMetricBoundsPullback (I := I) K beta psiT gSeq gRef H0 Φ)
       (solutionTimeDerivativeCommutation_pullback (I := I) gRef S hswap Φ)
-      (solutionCovariantDerivativeBounds_pullback (I := I) beta psiT t0 gSeq gRef D S Hcov Φ)
-      (solutionMetricLipschitzBounds_pullback (I := I) K beta psiT p gSeq gRef D S Hlip Φ)
+      (solutionCovariantDerivativeBounds_pullback (I := I) beta psiT t0 gSeq gRef D Hcov Φ)
+      (solutionMetricLipschitzBounds_pullback (I := I) K beta psiT p gSeq gRef Hlip Φ)
       (solutionSubsequenceMetricLowerBound_pullback (I := I) beta psiT gSeq gRef hlow Φ)
     have hset : (Φ : M → N) ⁻¹' K = (Φ.symm : N → M) '' K := by
       ext z

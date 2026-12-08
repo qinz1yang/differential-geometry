@@ -107,10 +107,10 @@ theorem exists_rim_product_decomposition (hK : 10 ≤ K) (A : ℝ → ℝ)
           ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
             M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
             ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-              ∃ N : ClosedRowsNumerics R εr, ∃ B : ClosedStageBases S,
-                ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) ∧
+              ∃ N : ClosedRowsNumerics R εr,
+                ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt) ∧
                 ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
-                  ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw :=
+                  ClosedRowsLinkAt S (S.goodCut N.strategy_below N.eps_lt) Rw :=
   closed_static_binding_of_rows K hK A hA Wseq gseq hf hg
     (closed_rowsAt_all K (Nat.le_trans (by decide : 5 ≤ 10) hK))
 

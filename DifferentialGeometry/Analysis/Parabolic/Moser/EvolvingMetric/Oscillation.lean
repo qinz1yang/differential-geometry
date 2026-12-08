@@ -164,8 +164,8 @@ theorem evolvingCutoffMass_pos
     (fun y => sq_nonneg (cutoff y)) hsq
 
 theorem evolvingCutoffMass_continuous
-    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff) :
     Continuous (evolvingCutoffMass (I := I) (M := M) g cutoff) := by
   have h := evolvingLocalizedIntegral_continuous
@@ -176,8 +176,8 @@ theorem evolvingCutoffMass_continuous
 
 theorem evolvingLocalizedAverage_continuous
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (u : ℝ → M → ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff)
     (hu : Continuous (fun p : ℝ × M => u p.1 p.2))
     (hne : ∃ x, cutoff x ≠ 0) :
@@ -200,7 +200,7 @@ theorem evolvingLocalizedL2Oscillation_nonneg
 
 theorem hasDerivAt_evolvingCutoffMass
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ) (t : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff) :
     HasDerivAt
       (evolvingCutoffMass (I := I) (M := M) g cutoff)
@@ -216,7 +216,7 @@ theorem hasDerivAt_evolvingCutoffMass
 private theorem integrable_evolving_weighted_deriv_terms
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u : ℝ → M → ℝ) (t : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
@@ -269,7 +269,7 @@ private theorem integrable_evolving_weighted_deriv_terms
 theorem hasDerivAt_evolvingLocalizedAverage
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u : ℝ → M → ℝ) (t : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
@@ -384,7 +384,7 @@ theorem hasDerivAt_evolvingLocalizedAverage
 theorem deriv_evolvingLocalizedAverage_eq_integral_centered
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u : ℝ → M → ℝ) (t : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
@@ -484,7 +484,7 @@ omit [CompactSpace M] in
 theorem evolving_volume_covariance_lower_bound
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u : ℝ → M → ℝ) (t K H : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hcutoff_compact : HasCompactSupport cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
@@ -546,7 +546,7 @@ theorem evolving_volume_covariance_lower_bound_of_poincare
     (g : ℝ → SmoothRiemannianMetric I M)
     (averagingCutoff energyCutoff : M → ℝ)
     (u : ℝ → M → ℝ) (t C H : ℝ) (J : Set ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
     (haveragingCutoff_compact : HasCompactSupport averagingCutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)

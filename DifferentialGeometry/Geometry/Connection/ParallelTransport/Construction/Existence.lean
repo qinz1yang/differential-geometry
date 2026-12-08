@@ -262,7 +262,7 @@ structure ParallelTransportSegment
 noncomputable def parallelTransport [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) {a b t₀ : ℝ}
     (hd : ParallelTransportSegment (I := I) α γ a b t₀) (v₀ : E) :
-    SectionAlongCurve I M γ :=
+    SectionAlongCurve E :=
   ⟨(parallel_global_extension (I := I) g α γ hd.interval_nonempty hd.initial_mem
       hd.velocity_continuous hd.curve_continuous hd.curve_hasDerivAt
       hd.curve_mem_chartSource v₀).choose⟩

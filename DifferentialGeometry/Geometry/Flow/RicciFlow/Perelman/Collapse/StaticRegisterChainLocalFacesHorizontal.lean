@@ -36,55 +36,55 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases S) (hK : 5 ≤ K)
-  (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
-  (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
+  (edge : EdgeCutExitWithCharts (S.stagesAtZ hT hεr A))
+  (final : CircleCutExitWithCharts (S.stagesAtZ hT hεr A))
 
 theorem hconstH_atExit3
-    (Fl : ((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).slimPieces.ResidualFace)
-    (x y : ((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).circle.domain)
-    (hx : (x : W.Carrier) ∈ (((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).slimPieces.residualNear Fl :
+    (Fl : ((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).slimPieces.ResidualFace)
+    (x y : ((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).circle.domain)
+    (hx : (x : W.Carrier) ∈ (((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).slimPieces.residualNear Fl :
           Set W.Carrier))
-    (hy : (y : W.Carrier) ∈ (((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).slimPieces.residualNear Fl :
+    (hy : (y : W.Carrier) ∈ (((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).slimPieces.residualNear Fl :
           Set W.Carrier))
-    (hxy : ((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).circle.proj y =
-      ((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).circle.proj x) :
-    ((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).slimPieces.residualFn Fl x.1 =
-    ((S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final).slimPieces.residualFn Fl y.1 := by
-  have hE := S.circle_fibre_E_eq B hT hεr A (S.zeroDomainExit hεr) _ x y hxy
+    (hxy : ((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).circle.proj y =
+      ((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).circle.proj x) :
+    ((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).slimPieces.residualFn Fl x.1 =
+    ((S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final).slimPieces.residualFn Fl y.1 := by
+  have hE := S.circle_fibre_E_eq hT hεr A (S.zeroDomainExit hεr) _ x y hxy
   rcases Fl with ⟨F' | F', hF'⟩ | en
   · exact S.zero_ratio_fibreConst (S.zeroDomainExit hεr) F'.1 hx hy hE
   · obtain ⟨b, -⟩ := F'
     exact (IsEmpty.false b).elim
-  · exact S.slimEnd3_circleFibreConst B hT hεr A hK edge final en x y hx hy hxy
+  · exact S.slimEnd3_circleFibreConst hT hεr A hK edge final en x y hx hy hxy
 
 theorem localFaces_horizontal_at3
-    (Rw : CutRows (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut)
-    (hRw : Rw = (S.stagesAtZ B hT hεr A).rows
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt3 B hT hεr A hK)) edge final)
-    (F : JunctionFaceFacts (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut Rw)
+    (Rw : CutRows (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut)
+    (hRw : Rw = (S.stagesAtZ hT hεr A).rows
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK)) edge final)
+    (F : JunctionFaceFacts (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut Rw)
     (Fl : Rw.slimPieces.ResidualFace) {c : Rw.circle.Base} {x₀ : W.Carrier}
     (hx₀ : x₀ ∈ Rw.circle.fibre c) (hx₀F : x₀ ∈ Rw.slimPieces.residualSet Fl)
-    (hnoE : ∀ x ∈ Rw.circle.fibre c, x ∉ (S.stagesAtZ B hT hεr A).cut.edgeSet) :
+    (hnoE : ∀ x ∈ Rw.circle.fibre c, x ∉ (S.stagesAtZ hT hεr A).cut.edgeSet) :
     ∃ U : TopologicalSpace.Opens Rw.circle.Base, c ∈ U ∧
       ∃ (L : Finset (CircleFaceLabel Rw.slimPieces.ResidualFace Rw.edge.EdgeBaseComponent))
         (φ : CircleFaceLabel Rw.slimPieces.ResidualFace Rw.edge.EdgeBaseComponent →
@@ -99,8 +99,8 @@ theorem localFaces_horizontal_at3
         Rw.circle.cbase ∩ U = {c'' | c'' ∈ U ∧ ∀ f ∈ L, φ f c'' ≤ 0} := by
   subst hRw
   exact CutRows.localFaces_horizontal _ F
-    (S.zero_piece_boundary_slim_relInt B hT hεr A (S.zeroDomainExit hεr)) Fl
-    (fun x y hx hy hxy => S.hconstH_atExit3 B hT hεr A hK edge final Fl x y hx hy hxy)
+    (S.zero_piece_boundary_slim_relInt hT hεr A (S.zeroDomainExit hεr)) Fl
+    (fun x y hx hy hxy => S.hconstH_atExit3 hT hεr A hK edge final Fl x y hx hy hxy)
     hx₀ hx₀F hnoE
 
 end At

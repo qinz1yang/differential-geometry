@@ -31,21 +31,21 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
 theorem goodCut_edgeSet_inter_M₃ (A : SmoothStageBases S) (hNb : T.Nb = maxNb)
     (hcw : T.cw = maxCw) :
-    (S.goodCut B hT hεr).edgeSet ∩ (S.goodCut B hT hεr).M₃ =
-      {x | x ∈ (S.goodCut B hT hεr).edgeSet ∧
+    (S.goodCut hT hεr).edgeSet ∩ (S.goodCut hT hεr).M₃ =
+      {x | x ∈ (S.goodCut hT hεr).edgeSet ∧
         S.toE.toRowsSource.height x = R.edgeLevel} := by
   have hE := R.edpE_numerics hT hNb hcw
   have hiff := fun {x : M.X} => StageChainWithAdjustmentBound.mem_relative_interior_iff (C := S.chain) (x := x) A hεr
     R.two_le_Δ hE.2.2.1 hE.2.2.2.1 hE.2.2.2.2.1 hE.2.2.2.2.2.1 hE.2.2.2.2.2.2.1
-    hE.2.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.2 (S.goodCut B hT hεr).D₃_eq
-    (S.goodCut B hT hεr).K₃_req (S.goodCut B hT hεr).K₃_faces
-    (S.goodCut_D₃_reg B hT hεr) (S.goodCut_D₃_bdry B hT hεr)
+    hE.2.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.2 (S.goodCut hT hεr).D₃_eq
+    (S.goodCut hT hεr).K₃_req (S.goodCut hT hεr).K₃_faces
+    (S.goodCut_D₃_reg hT hεr) (S.goodCut_D₃_bdry hT hεr)
   ext x
   constructor
   · rintro ⟨hxE, hx3⟩
@@ -61,17 +61,17 @@ theorem goodCut_edgeSet_inter_M₃ (A : SmoothStageBases S) (hNb : T.Nb = maxNb)
 
 theorem cut_M₃_eq_image (A : SmoothStageBases S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
-    (S.closedStagesAt B hT hεr A zero).cut.M₃ = M.ψ '' (S.goodCut B hT hεr).M₃ := by
-  have hE := S.goodCut_edgeSet_eq B hT hεr hNb hcw
-  change (S.closedStagesAt B hT hεr A zero).cut.M₂ \
-    Topology.relInterior (S.closedStagesAt B hT hεr A zero).cut.M₂
-      (S.closedStagesAt B hT hεr A zero).cut.edgeSet = _
-  rw [S.cut_M₂_eq_image B hT hεr A zero, S.cut_edgeSet_eq_image B hT hεr A zero hE,
+    (S.closedStagesAt hT hεr A zero).cut.M₃ = M.ψ '' (S.goodCut hT hεr).M₃ := by
+  have hE := S.goodCut_edgeSet_eq hT hεr hNb hcw
+  change (S.closedStagesAt hT hεr A zero).cut.M₂ \
+    Topology.relInterior (S.closedStagesAt hT hεr A zero).cut.M₂
+      (S.closedStagesAt hT hεr A zero).cut.edgeSet = _
+  rw [S.cut_M₂_eq_image hT hεr A zero, S.cut_edgeSet_eq_image hT hεr A zero hE,
     DifferentialGeometry.Topology.relInterior_image_diffeomorph M.ψ, ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]
   rfl
 
 private theorem edgeSet_inter_M₃_eq_vertical_of_images_JN74
-    (zero : ZeroDomainExit S) {choice : ClosedCutChoice S B}
+    (zero : ZeroDomainExit S) {choice : ClosedCutChoice S}
     (P : ClosedStageGeometry choice zero) (F : EdgeCutFacts P.A P.cut)
     (E N : Set M.X) (hES : P.cut.edgeSet = M.ψ '' E)
     (hM3 : P.cut.M₃ = M.ψ '' N)
@@ -111,24 +111,24 @@ private theorem edgeSet_inter_M₃_eq_vertical_of_images_JN74
 
 theorem cut_edgeSet_inter_M₃_eq_vertical (A : SmoothStageBases S)
     (zero : ZeroDomainExit S) (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut) :
-    (S.closedStagesAt B hT hεr A zero).cut.edgeSet ∩
-        (S.closedStagesAt B hT hεr A zero).cut.M₃ =
-      (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
-        (S.closedStagesAt B hT hεr A zero).cut F).vertical := by
-  have hE := S.goodCut_edgeSet_eq B hT hεr hNb hcw
-  exact edgeSet_inter_M₃_eq_vertical_of_images_JN74 S B zero
-    (S.closedStagesAt B hT hεr A zero) F
-    (S.goodCut B hT hεr).edgeSet (S.goodCut B hT hεr).M₃
-    (S.cut_edgeSet_eq_image B hT hεr A zero hE)
-    (S.cut_M₃_eq_image B hT hεr A zero hNb hcw)
-    (S.goodCut_edgeSet_inter_M₃ B hT hεr A hNb hcw)
+    (F : EdgeCutFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut) :
+    (S.closedStagesAt hT hεr A zero).cut.edgeSet ∩
+        (S.closedStagesAt hT hεr A zero).cut.M₃ =
+      (edgeBundleOfCut (S.closedStagesAt hT hεr A zero).A
+        (S.closedStagesAt hT hεr A zero).cut F).vertical := by
+  have hE := S.goodCut_edgeSet_eq hT hεr hNb hcw
+  exact edgeSet_inter_M₃_eq_vertical_of_images_JN74 S zero
+    (S.closedStagesAt hT hεr A zero) F
+    (S.goodCut hT hεr).edgeSet (S.goodCut hT hεr).M₃
+    (S.cut_edgeSet_eq_image hT hεr A zero hE)
+    (S.cut_M₃_eq_image hT hεr A zero hNb hcw)
+    (S.goodCut_edgeSet_inter_M₃ hT hεr A hNb hcw)
 
 def junctionRimFactsOfPrimitives (A : SmoothStageBases S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Rw : CutRows (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut)
+    (Rw : CutRows (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut)
     (rimBase : Rw.edge.Base → Rw.circle.Base)
     (rimBase_smooth : ContMDiffOn (𝓡 1) (𝓡 2) ∞ rimBase Rw.edge.cbase)
     (rim_fibre : ∀ c ∈ Rw.edge.cbase, Rw.edge.rim c = Rw.circle.fibre (rimBase c))
@@ -145,12 +145,12 @@ def junctionRimFactsOfPrimitives (A : SmoothStageBases S) (zero : ZeroDomainExit
         (Surjective fun w : TangentSpace (𝓡 2) c =>
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
         Rw.circle.cbase ∩ U = {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0}) :
-    JunctionRimFacts (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut Rw where
+    JunctionRimFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut Rw where
   rimBase := rimBase
   rimBase_smooth := rimBase_smooth
   rim_fibre := rim_fibre
-  edge_region := S.cut_edgeSet_inter_M₃_eq_vertical B hT hεr A zero hNb hcw Rw.edgeFacts
+  edge_region := S.cut_edgeSet_inter_M₃_eq_vertical hT hεr A zero hNb hcw Rw.edgeFacts
   local_faces := local_faces
 
 end At

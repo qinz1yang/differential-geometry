@@ -28,35 +28,35 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2)
-  (A : SmoothStageBases S) (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
+  (A : SmoothStageBases S) (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr))
 
 def slimExit (hK : 5 ≤ K) :
-    SlimExit (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut :=
-  Classical.choice (S.nonempty_slimExit B hT hεr (S.zeroDomainExit hεr)
-    (S.stagesAtZ B hT hεr A) hK)
+    SlimExit (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut :=
+  Classical.choice (S.nonempty_slimExit hT hεr (S.zeroDomainExit hεr)
+    (S.stagesAtZ hT hεr A) hK)
 
 theorem closed_rows_and_certificate_of_junction_data (hK : 5 ≤ K)
-    (hsat : (S.stagesAtZ B hT hεr A).cut.M₃ = (S.stagesAtZ B hT hεr A).cut.circleRegion)
-    (faces : JunctionFaceExitWithCharts (S.stagesAtZ B hT hεr A)
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExit B hT hεr A hK))
-      (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
-      (S.finalExitAtZ B hT hNb hcw hεr A Htail hsat))
-    (rims : JunctionRimFacts (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut
-      ((S.stagesAtZ B hT hεr A).rows
-        (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-          (S.slimExit B hT hεr A hK))
-        (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
-        (S.finalExitAtZ B hT hNb hcw hεr A Htail hsat)))
+    (hsat : (S.stagesAtZ hT hεr A).cut.M₃ = (S.stagesAtZ hT hεr A).cut.circleRegion)
+    (faces : JunctionFaceExitWithCharts (S.stagesAtZ hT hεr A)
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExit hT hεr A hK))
+      (S.edgeExitAtZ hT hNb hcw hεr A Htail)
+      (S.finalExitAtZ hT hNb hcw hεr A Htail hsat))
+    (rims : JunctionRimFacts (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut
+      ((S.stagesAtZ hT hεr A).rows
+        (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+          (S.slimExit hT hεr A hK))
+        (S.edgeExitAtZ hT hNb hcw hεr A Htail)
+        (S.finalExitAtZ hT hNb hcw hεr A Htail hsat)))
     (hdesc : ∀ e, CornerDescent faces.facts rims e)
     (hrank : ∀ e, ∃ K : CornerRank faces.facts rims e, Nonempty (CornerDescended K)) :
     ∃ Rw : Rows W (BoundaryTori.empty W),
-      ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
+      ClosedRowsLinkAt S (S.goodCut hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_of_face_descent_and_junction_rims B hT hNb hcw hεr A Htail (S.slimExit B hT hεr A hK) hsat faces
+  S.closed_rows_of_face_descent_and_junction_rims hT hNb hcw hεr A Htail (S.slimExit hT hεr A hK) hsat faces
     rims hdesc hrank
 
 end At

@@ -73,8 +73,8 @@ theorem volume_variation_formula
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g_fam : ℝ → SmoothRiemannianMetric I M}
     {f : ℝ → M → ℝ} {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g_fam t₀)
-    (hf : FunctionRegularAt f t₀) :
+    (hg : MetricFamilyRegularAt (I := I) g_fam)
+    (hf : FunctionRegularAt f) :
     HasDerivAt
       (fun s : ℝ => ∫ x, f s x ∂(riemannianMeasureFamily (I := I) (M := M) g_fam s))
       (∫ x, (deriv (fun s : ℝ => f s x) t₀
@@ -87,8 +87,8 @@ theorem volume_variation_formula_at
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     {f : Real → M → Real} {t₀ : Real}
-    (hg : MetricFamilyRegularAt (I := I) (metricFamilyForMeasure (I := I) (M := M) G) t₀)
-    (hf : FunctionRegularAt f t₀) :
+    (hg : MetricFamilyRegularAt (I := I) (metricFamilyForMeasure (I := I) (M := M) G))
+    (hf : FunctionRegularAt f) :
     HasDerivAt
       (fun s : Real => ∫ x, f s x ∂(volumeMeasureFamily (I := I) (M := M) G s))
       (∫ x, (deriv (fun s : Real => f s x) t₀

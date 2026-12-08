@@ -116,8 +116,8 @@ theorem conj_heat_mass_one
       (I := I) (M := M) Real)
     (scalar u : Real → M → Real) {a b : Real}
     (hg : MetricFamilyRegularAt (I := I)
-      (metricFamilyForMeasure (I := I) (M := M) G) a)
-    (huRegularity : FunctionRegularAt u a)
+      (metricFamilyForMeasure (I := I) (M := M) G))
+    (huRegularity : FunctionRegularAt u)
     (huSmooth : ∀ t ∈ Set.Icc a b,
       ContMDiff I 𝓘(Real, Real) ∞ (u t))
     (htrace : ∀ t ∈ Set.Icc a b, ∀ x : M,
@@ -130,13 +130,13 @@ theorem conj_heat_mass_one
     ∀ t ∈ Set.Icc a b,
       (∫ x, u t x ∂(volumeMeasureFamily (I := I) (M := M) G t)) = 1 := by
   intro t ht
-  have huRegularityAt : FunctionRegularAt u t :=
+  have huRegularityAt : FunctionRegularAt u :=
     { hasDerivAt_time := huRegularity.hasDerivAt_time
       continuous_joint := huRegularity.continuous_joint
       continuous_deriv_joint := huRegularity.continuous_deriv_joint }
   have hmass_eq :=
     integral_eq_of_conjugate_heat (I := I) (M := M) G scalar u ht.2
-      (hg.at_any t) huRegularityAt
+      hg huRegularityAt
       (fun s hs => huSmooth s ⟨ht.1.trans hs.1, hs.2⟩)
       (fun s hs x => htrace s ⟨ht.1.trans hs.1, hs.2⟩ x)
       (fun s hs x => by

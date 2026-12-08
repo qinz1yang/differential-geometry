@@ -32,10 +32,10 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
-theorem stage_row_facts (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+theorem stage_row_facts (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2) (hK : 5 ≤ K)
-    (A : SmoothStageBases S) (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr)) :
+    (A : SmoothStageBases S) (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
     type_of% (S.chain.zero_slim_edge_pieces A hεr R.two_le_Δ
       (R.edpE_numerics hT hNb hcw).2.2.1 (R.edpE_numerics hT hNb hcw).2.2.2.1
       (R.edpE_numerics hT hNb hcw).2.2.2.2.1 (R.edpE_numerics hT hNb hcw).2.2.2.2.2.1
@@ -45,10 +45,10 @@ theorem stage_row_facts (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B 
       (R.edpE_numerics hT hNb hcw).2.2.2.2.2.2.2.2
       (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr)
       (S.chain.slimDomains_spec hεr).1 (S.chain.slimDomains_spec hεr).2.1
-      (S.chain.slimDomains_spec hεr).2.2.1 (S.goodCut_D₃_reg B hT hεr)
-      (S.goodCut_D₃_bdry B hT hεr) hK (S.goodCut_hcpt B hT hεr Htail)) ∧
-    CutCoverFacts (S.closedStagesAt B hT hεr A (S.zeroDomainExit hεr)).A
-      (S.closedStagesAt B hT hεr A (S.zeroDomainExit hεr)).cut :=
+      (S.chain.slimDomains_spec hεr).2.2.1 (S.goodCut_D₃_reg hT hεr)
+      (S.goodCut_D₃_bdry hT hεr) hK (S.goodCut_hcpt hT hεr Htail)) ∧
+    CutCoverFacts (S.closedStagesAt hT hεr A (S.zeroDomainExit hεr)).A
+      (S.closedStagesAt hT hεr A (S.zeroDomainExit hεr)).cut :=
   let hE := R.edpE_numerics hT hNb hcw
   let hSlim := S.chain.slimDomains_spec hεr
   ⟨S.chain.zero_slim_edge_pieces A hεr R.two_le_Δ
@@ -60,10 +60,10 @@ theorem stage_row_facts (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B 
       hE.2.2.2.2.2.2.2.2
       (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr)
       hSlim.1 hSlim.2.1
-      hSlim.2.2.1 (S.goodCut_D₃_reg B hT hεr)
-      (S.goodCut_D₃_bdry B hT hεr) hK (S.goodCut_hcpt B hT hεr Htail),
-    S.cut_cover_facts B hT hεr A (S.zeroDomainExit hεr)
-      (S.goodCut_edgeSet_eq B hT hεr hNb hcw)⟩
+      hSlim.2.2.1 (S.goodCut_D₃_reg hT hεr)
+      (S.goodCut_D₃_bdry hT hεr) hK (S.goodCut_hcpt hT hεr Htail),
+    S.cut_cover_facts hT hεr A (S.zeroDomainExit hεr)
+      (S.goodCut_edgeSet_eq hT hεr hNb hcw)⟩
 
 end ClosedChainOrientedRowsSource
 

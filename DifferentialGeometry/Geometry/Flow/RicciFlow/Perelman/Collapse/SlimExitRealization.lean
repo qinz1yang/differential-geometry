@@ -40,10 +40,10 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (zero : ZeroDomainExit S)
-  (P : ClosedStageGeometry (S.goodCut B hT hεr) zero)
+  (P : ClosedStageGeometry (S.goodCut hT hεr) zero)
 
 theorem exists_slimExit_rel (hK : 5 ≤ K) :
     ∃ Xe : SlimExit P.A P.cut,
@@ -72,8 +72,8 @@ theorem exists_slimExit_rel (hK : 5 ≤ K) :
             ∀ y ∈ l.region.O, ∀ t : ℝ, l.p y = Circle.exp (2 * Real.pi * t) ↔
               S.chain.slimMap (M.ψ.symm y) = (S.chain.slimD₃ hεr).loop j t)) := by
   obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec hεr
-  have hdD := S.goodCut_D₃_bdry B hT hεr
-  have hDreg := S.goodCut_D₃_reg B hT hεr
+  have hdD := S.goodCut_D₃_bdry hT hεr
+  have hDreg := S.goodCut_D₃_reg hT hεr
   refine exists_slimExit_of_exits P.slim_ident (S.chain.slimD₃ hεr) P.comp P.comp_eq
     (fun k x => (∃ a : SphereArcExit P.A.zero P.A.cusp, x = .sphereArc a ∧
         (∀ z, S.chain.slimMap (M.ψ.symm (a.F z)) = (S.chain.slimD₃ hεr).arc k z.2) ∧
@@ -101,7 +101,7 @@ theorem exists_slimExit_rel (hK : 5 ≤ K) :
     exact ⟨x, hx, hrel⟩
 
 theorem nonempty_slimExit (hK : 5 ≤ K) : Nonempty (SlimExit P.A P.cut) :=
-  (S.exists_slimExit_rel B hT hεr zero P hK).elim fun Xe _ => ⟨Xe⟩
+  (S.exists_slimExit_rel hT hεr zero P hK).elim fun Xe _ => ⟨Xe⟩
 
 end At
 

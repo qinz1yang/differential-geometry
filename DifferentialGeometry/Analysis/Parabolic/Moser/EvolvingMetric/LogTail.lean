@@ -62,8 +62,8 @@ theorem evolvingLogCenterDrift_nonneg
 omit [I.Boundaryless] in
 theorem evolvingLogCenterDrift_continuous
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (C H : ℝ) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (C H : ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -99,8 +99,8 @@ theorem evolvingLogCenterDrift_continuous
 omit [I.Boundaryless] in
 theorem exists_nonnegative_evolving_log_center_drift_upper_bound
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (C H : ℝ) {a b t₀ : ℝ} (hab : a ≤ b)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (C H : ℝ) {a b : ℝ} (hab : a ≤ b)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -130,8 +130,8 @@ theorem hasDerivAt_evolvingShiftedLogCenter
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (C H base t : ℝ) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (C H base t : ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -151,7 +151,7 @@ theorem hasDerivAt_evolvingShiftedLogCenter
   have hmass := (evolvingCutoffMass_pos
     (I := I) (M := M) g cutoff t hcutoff.continuous hne).ne'
   have haverage := hasDerivAt_evolvingLocalizedAverage
-    (I := I) (M := M) g cutoff logu t (hg.at_any t) hcutoff hlog hmass
+    (I := I) (M := M) g cutoff logu t hg hcutoff hlog hmass
   have haverage' : HasDerivAt
       (evolvingLocalizedAverage (I := I) (M := M) g cutoff logu)
       (deriv (evolvingLocalizedAverage (I := I) (M := M) g cutoff logu) t) t :=
@@ -181,8 +181,8 @@ theorem contDiff_evolvingShiftedLogCenter
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (C H base : ℝ) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (C H base : ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -253,7 +253,7 @@ theorem contDiff_evolvingShiftedLogCenter
     have hmass_t := (evolvingCutoffMass_pos
       (I := I) (M := M) g cutoff t hcutoff.continuous hne).ne'
     have haverage_eq := deriv_evolvingLocalizedAverage_eq_integral_centered
-      (I := I) (M := M) g cutoff logu t (hg.at_any t) hcutoff hlog hmass_t
+      (I := I) (M := M) g cutoff logu t hg hcutoff hlog hmass_t
     have hraw := hasDerivAt_evolvingShiftedLogCenter
       (I := I) (M := M) g cutoff u hu hpos C H base t hg hgram hcutoff hne
     convert hraw using 1
@@ -304,7 +304,7 @@ theorem evolving_log_average_deriv_lower_bound_of_supersolution
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
     (t C H : ℝ) (J : Set ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hne : ∃ x, cutoff x ≠ 0)
     (hP : HasEvolvingLocalizedPoincare
@@ -414,8 +414,8 @@ theorem quarter_evolving_log_dirichlet_energy_le_shifted_center_deriv_of_superso
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (t C H base : ℝ) (J : Set ℝ) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (t C H base : ℝ) (J : Set ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -438,7 +438,7 @@ theorem quarter_evolving_log_dirichlet_energy_le_shifted_center_deriv_of_superso
         deriv (evolvingShiftedLogCenter
           (I := I) (M := M) g cutoff u C H base) t := by
   have hlower := evolving_log_average_deriv_lower_bound_of_supersolution
-    (I := I) (M := M) g cutoff u hu hpos t C H J (hg.at_any t)
+    (I := I) (M := M) g cutoff u hu hpos t C H J hg
       hcutoff hne hP ht htrace hpde
   have hshifted := hasDerivAt_evolvingShiftedLogCenter
     (I := I) (M := M) g cutoff u hu hpos C H base t hg hgram hcutoff hne
@@ -459,8 +459,8 @@ theorem evolvingShiftedLogCenter_monotoneOn_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (C H base : ℝ) {a b t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (C H base : ℝ) {a b : ℝ}
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -728,8 +728,8 @@ theorem intervalIntegrable_evolvingLocalizedSuperlevelMass
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    (level : ℝ → ℝ) (hlevel : Continuous level) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (level : ℝ → ℝ) (hlevel : Continuous level)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (a b : ℝ) :
     IntervalIntegrable
@@ -746,8 +746,8 @@ theorem intervalIntegrable_evolvingLocalizedSublevelMass
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    (level : ℝ → ℝ) (hlevel : Continuous level) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (level : ℝ → ℝ) (hlevel : Continuous level)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (a b : ℝ) :
     IntervalIntegrable
@@ -934,9 +934,9 @@ theorem early_evolving_log_superlevel_tail_with_center_gap_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H base : ℝ) {a τ s t₀ r : ℝ}
+    (Ccenter Ctail H base : ℝ) {a τ s r : ℝ}
     (haτ : a ≤ τ) (hs : s ∈ Icc a τ) (hr : 0 ≤ r)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1005,9 +1005,9 @@ theorem late_evolving_log_sublevel_tail_with_center_gap_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H base : ℝ) {τ b s t₀ r : ℝ}
+    (Ccenter Ctail H base : ℝ) {τ b s r : ℝ}
     (hτb : τ ≤ b) (hs : s ∈ Icc τ b) (hr : 0 ≤ r)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1076,9 +1076,9 @@ theorem integrated_early_evolving_log_superlevel_tail_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H base W : ℝ) {a τ t₀ r : ℝ}
+    (Ccenter Ctail H base W : ℝ) {a τ r : ℝ}
     (haτ : a ≤ τ) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1204,9 +1204,9 @@ theorem integrated_late_evolving_log_sublevel_tail_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H base W : ℝ) {τ b t₀ r : ℝ}
+    (Ccenter Ctail H base W : ℝ) {τ b r : ℝ}
     (hτb : τ ≤ b) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1332,9 +1332,9 @@ theorem integrated_early_centered_evolving_log_superlevel_tail_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H W Wdeviation : ℝ) {a τ t₀ r : ℝ}
+    (Ccenter Ctail H W Wdeviation : ℝ) {a τ r : ℝ}
     (haτ : a ≤ τ) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1490,9 +1490,9 @@ theorem integrated_late_centered_evolving_log_sublevel_tail_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H W Wdeviation : ℝ) {τ b t₀ r : ℝ}
+    (Ccenter Ctail H W Wdeviation : ℝ) {τ b r : ℝ}
     (hτb : τ ≤ b) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1635,9 +1635,9 @@ theorem integrated_early_evolving_log_superlevel_tail_of_exponentialTimeRescale_
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M ↦ u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H W rate : ℝ) {a τ t₀ r : ℝ}
+    (Ccenter Ctail H W rate : ℝ) {a τ r : ℝ}
     (haτ : a ≤ τ) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1747,9 +1747,9 @@ theorem integrated_late_evolving_log_sublevel_tail_of_exponentialTimeRescale_of_
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M ↦ u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H W rate : ℝ) {τ b t₀ r : ℝ}
+    (Ccenter Ctail H W rate : ℝ) {τ b r : ℝ}
     (hτb : τ ≤ b) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞

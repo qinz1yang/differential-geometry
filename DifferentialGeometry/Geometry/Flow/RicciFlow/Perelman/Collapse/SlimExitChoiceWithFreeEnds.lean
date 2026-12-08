@@ -91,15 +91,15 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (zero : ZeroDomainExit S)
-  (P : ClosedStageGeometry (S.goodCut B hT hεr) zero) (hK : 5 ≤ K)
+  (P : ClosedStageGeometry (S.goodCut hT hεr) zero) (hK : 5 ≤ K)
 
 def slimExitOf3 : SlimExit P.A P.cut :=
-  Classical.choose (S.exists_slimExit_rel3 B hT hεr zero P hK)
+  Classical.choose (S.exists_slimExit_rel3 hT hεr zero P hK)
 
-local notation "Xc" => S.slimExitOf3 B hT hεr zero P hK
+local notation "Xc" => S.slimExitOf3 hT hεr zero P hK
 
 theorem slimExitOf3_rel3 :
       (∀ k : Fin (S.chain.slimD₃ hεr).m, ∃ jx : Fin (Xc).count,
@@ -146,19 +146,19 @@ theorem slimExitOf3_rel3 :
               S.chain.slimMap (M.ψ.symm y) = (S.chain.slimD₃ hεr).loop j t)) :=
   by
     unfold slimExitOf3
-    exact Classical.choose_spec (S.exists_slimExit_rel3 B hT hεr zero P hK)
+    exact Classical.choose_spec (S.exists_slimExit_rel3 hT hεr zero P hK)
 
 end At
 
 section AtZ
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases S) (hK : 5 ≤ K)
 
 abbrev slimExitAt3 :
-    SlimExit (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut :=
-  S.slimExitOf3 B hT hεr (S.zeroDomainExit hεr) (S.stagesAtZ B hT hεr A) hK
+    SlimExit (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut :=
+  S.slimExitOf3 hT hεr (S.zeroDomainExit hεr) (S.stagesAtZ hT hεr A) hK
 
 end AtZ
 
@@ -196,81 +196,81 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases S) (hK : 5 ≤ K)
 
 theorem slim_end_free_iff_not_mem_face_points
-    (e : (slimPiecesOfExits (S.slimExitAt3 B hT hεr A hK).exit
-      (S.slimExitAt3 B hT hεr A hK).disjoint).End) :
+    (e : (slimPiecesOfExits (S.slimExitAt3 hT hεr A hK).exit
+      (S.slimExitAt3 hT hεr A hK).disjoint).End) :
     ∃ k : Fin (S.chain.slimD₃ hεr).m,
-      ((S.stagesAtZ B hT hεr A).comp
-        ((S.slimExitAt3 B hT hεr A hK).componentEquiv e.1.1)).1 =
+      ((S.stagesAtZ hT hεr A).comp
+        ((S.slimExitAt3 hT hεr A hK).componentEquiv e.1.1)).1 =
           (S.chain.slimD₃ hεr).arc k '' Icc 0 1 ∧
-      (slimPiecesOfExits (S.slimExitAt3 B hT hεr A hK).exit
-        (S.slimExitAt3 B hT hεr A hK).disjoint).endSet e =
+      (slimPiecesOfExits (S.slimExitAt3 hT hεr A hK).exit
+        (S.slimExitAt3 hT hεr A hK).disjoint).endSet e =
           M.ψ '' (S.chain.slimMap ⁻¹'
             {(S.chain.slimD₃ hεr).arc k (iccEnd e.1.2)}) ∧
-      ((slimPiecesOfExits (S.slimExitAt3 B hT hεr A hK).exit
-        (S.slimExitAt3 B hT hεr A hK).disjoint).endKind e = none ↔
+      ((slimPiecesOfExits (S.slimExitAt3 hT hεr A hK).exit
+        (S.slimExitAt3 hT hεr A hK).disjoint).endKind e = none ↔
           (S.chain.slimD₃ hεr).arc k (iccEnd e.1.2) ∉ S.chain.slimFacePoints) := by
-  obtain ⟨harc, hloop⟩ := S.slimExitOf3_rel3 B hT hεr (S.zeroDomainExit hεr)
-    (S.stagesAtZ B hT hεr A) hK
+  obtain ⟨harc, hloop⟩ := S.slimExitOf3_rel3 hT hεr (S.zeroDomainExit hεr)
+    (S.stagesAtZ hT hεr A) hK
   have hcov := exit_cover_comp_of_rel (S.chain.slimD₃ hεr)
-    (S.stagesAtZ B hT hεr A).comp (S.slimExitAt3 B hT hεr A hK) _ _ harc hloop e.1.1
+    (S.stagesAtZ hT hεr A).comp (S.slimExitAt3 hT hεr A hK) _ _ harc hloop e.1.1
   rcases hcov with ⟨k, hkc, ⟨a, ha, -, hsl, -, hiff⟩ | ⟨a, ha, -, hsl, -, hiff⟩⟩ |
     ⟨j, -, ⟨l, hl, -⟩ | ⟨l, hl, -⟩⟩
-  · have hd := slimPieceExit_slice_endKind ((S.slimExitAt3 B hT hεr A hK).exit e.1.1)
+  · have hd := slimPieceExit_slice_endKind ((S.slimExitAt3 hT hεr A hK).exit e.1.1)
       (fun b => M.ψ '' (S.chain.slimMap ⁻¹' {(S.chain.slimD₃ hεr).arc k (iccEnd b)}))
       (fun b => (S.chain.slimD₃ hεr).arc k (iccEnd b) ∉ S.chain.slimFacePoints)
       (Or.inl ⟨a, ha, hsl, hiff⟩) e.1.2 e.2
-    exact ⟨k, hkc, ((S.slimExitAt3 B hT hεr A hK).exit e.1.1).image_end_eq e.1.2 e.2 |>.trans
+    exact ⟨k, hkc, ((S.slimExitAt3 hT hεr A hK).exit e.1.1).image_end_eq e.1.2 e.2 |>.trans
       hd.1, hd.2⟩
-  · have hd := slimPieceExit_slice_endKind ((S.slimExitAt3 B hT hεr A hK).exit e.1.1)
+  · have hd := slimPieceExit_slice_endKind ((S.slimExitAt3 hT hεr A hK).exit e.1.1)
       (fun b => M.ψ '' (S.chain.slimMap ⁻¹' {(S.chain.slimD₃ hεr).arc k (iccEnd b)}))
       (fun b => (S.chain.slimD₃ hεr).arc k (iccEnd b) ∉ S.chain.slimFacePoints)
       (Or.inr ⟨a, ha, hsl, hiff⟩) e.1.2 e.2
-    exact ⟨k, hkc, ((S.slimExitAt3 B hT hεr A hK).exit e.1.1).image_end_eq e.1.2 e.2 |>.trans
+    exact ⟨k, hkc, ((S.slimExitAt3 hT hεr A hK).exit e.1.1).image_end_eq e.1.2 e.2 |>.trans
       hd.1, hd.2⟩
   · exact (slimPieceExit_noEnd _ (Or.inl ⟨l, hl⟩) e.2).elim
   · exact (slimPieceExit_noEnd _ (Or.inr ⟨l, hl⟩) e.2).elim
 
 theorem slimEnd3_coord
-    (en : (slimPiecesOfExits (S.slimExitAt3 B hT hεr A hK).exit
-      (S.slimExitAt3 B hT hεr A hK).disjoint).NewEnd) :
+    (en : (slimPiecesOfExits (S.slimExitAt3 hT hεr A hK).exit
+      (S.slimExitAt3 hT hεr A hK).disjoint).NewEnd) :
     ∃ (Ne : Set S.blockSpace) (e : S.blockSpace → ℝ), IsOpen Ne ∧ ContDiffOn ℝ ∞ e Ne ∧
-      (∀ y ∈ ((slimPiecesOfExits (S.slimExitAt3 B hT hεr A hK).exit
-          (S.slimExitAt3 B hT hεr A hK).disjoint).residualNear (.inr en) : Set W.Carrier),
+      (∀ y ∈ ((slimPiecesOfExits (S.slimExitAt3 hT hεr A hK).exit
+          (S.slimExitAt3 hT hεr A hK).disjoint).residualNear (.inr en) : Set W.Carrier),
         S.chain.slimMap (M.ψ.symm y) ∈ Ne) ∧
-      ∀ y ∈ ((slimPiecesOfExits (S.slimExitAt3 B hT hεr A hK).exit
-          (S.slimExitAt3 B hT hεr A hK).disjoint).residualNear (.inr en) : Set W.Carrier),
-        (slimPiecesOfExits (S.slimExitAt3 B hT hεr A hK).exit
-          (S.slimExitAt3 B hT hεr A hK).disjoint).residualFn (.inr en) y =
+      ∀ y ∈ ((slimPiecesOfExits (S.slimExitAt3 hT hεr A hK).exit
+          (S.slimExitAt3 hT hεr A hK).disjoint).residualNear (.inr en) : Set W.Carrier),
+        (slimPiecesOfExits (S.slimExitAt3 hT hεr A hK).exit
+          (S.slimExitAt3 hT hεr A hK).disjoint).residualFn (.inr en) y =
           e (S.chain.slimMap (M.ψ.symm y)) := by
-  obtain ⟨harc, hloop⟩ := S.slimExitOf3_rel3 B hT hεr (S.zeroDomainExit hεr)
-    (S.stagesAtZ B hT hεr A) hK
-  have hcov := exit_cover_of_rel (S.chain.slimD₃ hεr) (S.stagesAtZ B hT hεr A).comp
-    (S.slimExitAt3 B hT hεr A hK) _ _ harc hloop en.1.1.1
+  obtain ⟨harc, hloop⟩ := S.slimExitOf3_rel3 hT hεr (S.zeroDomainExit hεr)
+    (S.stagesAtZ hT hεr A) hK
+  have hcov := exit_cover_of_rel (S.chain.slimD₃ hεr) (S.stagesAtZ hT hεr A).comp
+    (S.slimExitAt3 hT hεr A hK) _ _ harc hloop en.1.1.1
   refine slimPieceExit_endCoord (fun y => S.chain.slimMap (M.ψ.symm y))
-    ((S.slimExitAt3 B hT hεr A hK).exit en.1.1.1) ?_ en.1.1.2 en.1.2 en.2
+    ((S.slimExitAt3 hT hεr A hK).exit en.1.1.1) ?_ en.1.1.2 en.1.2 en.2
   rcases hcov with ⟨k, ⟨a, ha, -, -, hend, -⟩ | ⟨a, ha, -, -, hend, -⟩⟩ |
     ⟨j, ⟨l, hl, -⟩ | ⟨l, hl, -⟩⟩
   exacts [Or.inl ⟨a, ha, hend⟩, Or.inr (Or.inl ⟨a, ha, hend⟩),
     Or.inr (Or.inr (Or.inl ⟨l, hl⟩)), Or.inr (Or.inr (Or.inr ⟨l, hl⟩))]
 
 theorem slimEnd3_fibreConst
-    (en : (slimPiecesOfExits (S.slimExitAt3 B hT hεr A hK).exit
-      (S.slimExitAt3 B hT hεr A hK).disjoint).NewEnd) {y y' : W.Carrier}
-    (hy : y ∈ ((slimPiecesOfExits (S.slimExitAt3 B hT hεr A hK).exit
-      (S.slimExitAt3 B hT hεr A hK).disjoint).residualNear (.inr en) : Set W.Carrier))
-    (hy' : y' ∈ ((slimPiecesOfExits (S.slimExitAt3 B hT hεr A hK).exit
-      (S.slimExitAt3 B hT hεr A hK).disjoint).residualNear (.inr en) : Set W.Carrier))
+    (en : (slimPiecesOfExits (S.slimExitAt3 hT hεr A hK).exit
+      (S.slimExitAt3 hT hεr A hK).disjoint).NewEnd) {y y' : W.Carrier}
+    (hy : y ∈ ((slimPiecesOfExits (S.slimExitAt3 hT hεr A hK).exit
+      (S.slimExitAt3 hT hεr A hK).disjoint).residualNear (.inr en) : Set W.Carrier))
+    (hy' : y' ∈ ((slimPiecesOfExits (S.slimExitAt3 hT hεr A hK).exit
+      (S.slimExitAt3 hT hεr A hK).disjoint).residualNear (.inr en) : Set W.Carrier))
     (hE : S.chain.toChain.E (M.ψ.symm y) = S.chain.toChain.E (M.ψ.symm y')) :
-    (slimPiecesOfExits (S.slimExitAt3 B hT hεr A hK).exit
-      (S.slimExitAt3 B hT hεr A hK).disjoint).residualFn (.inr en) y =
-    (slimPiecesOfExits (S.slimExitAt3 B hT hεr A hK).exit
-      (S.slimExitAt3 B hT hεr A hK).disjoint).residualFn (.inr en) y' := by
-  obtain ⟨Ne, e, -, -, -, hfe⟩ := S.slimEnd3_coord B hT hεr A hK en
+    (slimPiecesOfExits (S.slimExitAt3 hT hεr A hK).exit
+      (S.slimExitAt3 hT hεr A hK).disjoint).residualFn (.inr en) y =
+    (slimPiecesOfExits (S.slimExitAt3 hT hεr A hK).exit
+      (S.slimExitAt3 hT hεr A hK).disjoint).residualFn (.inr en) y' := by
+  obtain ⟨Ne, e, -, -, -, hfe⟩ := S.slimEnd3_coord hT hεr A hK en
   refine endFn_fibreConst_of_coord (f := fun y => S.chain.slimMap (M.ψ.symm y))
     hfe hy hy' ?_
   unfold StageChainWithPlanes.slimMap

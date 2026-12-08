@@ -46,12 +46,12 @@ theorem localizedSpacetimeRpowNorm_inv_le_evolvingReciprocalReverseCost_of_volum
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p q a τ t₁ c d B C G s₀ : ℝ}
+    {p q a τ t₁ c d B C G : ℝ}
     (hp : 0 < p) (hpq : p ≤ q)
     (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hac : a ≤ c) (hτc : τ < c) (hdt₁ : d < t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞

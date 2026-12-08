@@ -29,8 +29,8 @@ theorem hasDerivAt_integral_eq_zero_of_conjugate_heat
     [I.Boundaryless] [T2Space M] [CompactSpace M]
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     (σ u : ℝ → M → ℝ) {t : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) (metricFamilyForMeasure G) t)
-    (hu : FunctionRegularAt u t)
+    (hg : MetricFamilyRegularAt (I := I) (metricFamilyForMeasure G))
+    (hu : FunctionRegularAt u)
     (huSmooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
     (htrace : ∀ x, traceTimeDerivMetricAt (I := I) G t x = -2 * σ t x)
     (hconj : ∀ x,
@@ -86,8 +86,8 @@ theorem integral_eq_of_conjugate_heat
     [I.Boundaryless] [T2Space M] [CompactSpace M]
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     (σ u : ℝ → M → ℝ) {a b : ℝ} (hab : a ≤ b)
-    (hg : MetricFamilyRegularAt (I := I) (metricFamilyForMeasure G) a)
-    (hu : FunctionRegularAt u a)
+    (hg : MetricFamilyRegularAt (I := I) (metricFamilyForMeasure G))
+    (hu : FunctionRegularAt u)
     (huSmooth : ∀ t ∈ Icc a b, ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
     (htrace : ∀ t ∈ Icc a b, ∀ x,
       traceTimeDerivMetricAt (I := I) G t x = -2 * σ t x)
@@ -98,7 +98,7 @@ theorem integral_eq_of_conjugate_heat
       ∫ x, u a x ∂(volumeMeasureFamily (I := I) (M := M) G a) := by
   let mass : ℝ → ℝ := fun t =>
     ∫ x, u t x ∂(volumeMeasureFamily (I := I) (M := M) G t)
-  have huRegularityAt : ∀ t : ℝ, FunctionRegularAt u t := fun _ =>
+  have huRegularityAt : ∀ t : ℝ, FunctionRegularAt u := fun _ =>
     { hasDerivAt_time := hu.hasDerivAt_time
       continuous_joint := hu.continuous_joint
       continuous_deriv_joint := hu.continuous_deriv_joint }
@@ -106,7 +106,7 @@ theorem integral_eq_of_conjugate_heat
     intro t ht
     simpa only [mass] using
       hasDerivAt_integral_eq_zero_of_conjugate_heat (I := I) (M := M) G σ u
-        (hg.at_any t) (huRegularityAt t) (huSmooth t ht) (htrace t ht) (hconj t ht)
+        hg (huRegularityAt t) (huSmooth t ht) (htrace t ht) (hconj t ht)
   have hdiff : DifferentiableOn ℝ mass (Icc a b) := by
     intro t ht
     exact (hderiv t ht).differentiableAt.differentiableWithinAt

@@ -51,65 +51,65 @@ theorem zero_cusp_interior_complement_eq_image (S : ClosedChainOrientedRowsSourc
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
 
 theorem cut_slimSet_eq_image :
-    (S.closedStagesAt B hT hεr A zero).cut.slimSet =
-      M.ψ '' (S.goodCut B hT hεr).slimSet :=
-  slimSetW_of_stage (S.closedStagesAt B hT hεr A zero).slim_ident
-    (S.closedStagesAt B hT hεr A zero).cut_D₃
+    (S.closedStagesAt hT hεr A zero).cut.slimSet =
+      M.ψ '' (S.goodCut hT hεr).slimSet :=
+  slimSetW_of_stage (S.closedStagesAt hT hεr A zero).slim_ident
+    (S.closedStagesAt hT hεr A zero).cut_D₃
 
 theorem cut_M₂_eq_image :
-    (S.closedStagesAt B hT hεr A zero).cut.M₂ = M.ψ '' (S.goodCut B hT hεr).M₂ := by
+    (S.closedStagesAt hT hεr A zero).cut.M₂ = M.ψ '' (S.goodCut hT hεr).M₂ := by
   change zeroCuspComplement zero.rows M.cusp \ Topology.relInterior (zeroCuspComplement zero.rows M.cusp)
-    (S.closedStagesAt B hT hεr A zero).cut.slimSet = _
-  rw [S.zero_cusp_interior_complement_eq_image zero, S.cut_slimSet_eq_image B hT hεr A zero, DifferentialGeometry.Topology.relInterior_image_diffeomorph M.ψ,
-    ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective, (S.goodCut B hT hεr).M₂_eq]
+    (S.closedStagesAt hT hεr A zero).cut.slimSet = _
+  rw [S.zero_cusp_interior_complement_eq_image zero, S.cut_slimSet_eq_image hT hεr A zero, DifferentialGeometry.Topology.relInterior_image_diffeomorph M.ψ,
+    ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective, (S.goodCut hT hεr).M₂_eq]
   rfl
 
 theorem cut_edgeSet_eq_image
-    (hE : (S.goodCut B hT hεr).edgeSet =
+    (hE : (S.goodCut hT hεr).edgeSet =
       gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas 1 ∩
-        (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.goodCut B hT hεr).C₂ ∩
+        (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.goodCut hT hεr).C₂ ∩
           {p | S.toE.toRowsSource.height p ≤ R.edgeLevel})) :
-    (S.closedStagesAt B hT hεr A zero).cut.edgeSet =
-      M.ψ '' (S.goodCut B hT hεr).edgeSet := by
+    (S.closedStagesAt hT hεr A zero).cut.edgeSet =
+      M.ψ '' (S.goodCut hT hεr).edgeSet := by
   rw [hE]
-  exact edgeSetU_of_stage (S.closedStagesAt B hT hεr A zero).edge_ident
-    (S.closedStagesAt B hT hεr A zero).edge_height
-    (S.closedStagesAt B hT hεr A zero).edge_level
-    (S.closedStagesAt B hT hεr A zero).cut_C₂
+  exact edgeSetU_of_stage (S.closedStagesAt hT hεr A zero).edge_ident
+    (S.closedStagesAt hT hεr A zero).edge_height
+    (S.closedStagesAt hT hεr A zero).edge_level
+    (S.closedStagesAt hT hεr A zero).cut_C₂
 
 theorem cut_cover_facts
-    (hE : (S.goodCut B hT hεr).edgeSet =
+    (hE : (S.goodCut hT hεr).edgeSet =
       gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas 1 ∩
-        (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.goodCut B hT hεr).C₂ ∩
+        (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.goodCut hT hεr).C₂ ∩
           {p | S.toE.toRowsSource.height p ≤ R.edgeLevel})) :
-    CutCoverFacts (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut := by
-  have hF := S.goodCut_facts B hT hεr
+    CutCoverFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut := by
+  have hF := S.goodCut_facts hT hεr
   refine ⟨?_, ?_, ?_, fun _ b => b.elim0⟩
   · change ((⋃ i, range (zero.rows.piece i).map) ∪ ⋃ b, range (M.cusp.piece b).map) ∪
-      (S.closedStagesAt B hT hεr A zero).cut.slimSet ∪
-        (S.closedStagesAt B hT hεr A zero).cut.M₂ = univ
+      (S.closedStagesAt hT hεr A zero).cut.slimSet ∪
+        (S.closedStagesAt hT hεr A zero).cut.M₂ = univ
     simp only [iUnion_of_empty, union_empty]
-    rw [S.zero_ranges_eq_image zero, S.cut_slimSet_eq_image B hT hεr A zero, S.cut_M₂_eq_image B hT hεr A zero,
+    rw [S.zero_ranges_eq_image zero, S.cut_slimSet_eq_image hT hεr A zero, S.cut_M₂_eq_image hT hεr A zero,
       ← image_union, ← image_union, hF.2.2.1]
     exact image_univ_of_surjective M.ψ.toEquiv.surjective
-  · change (S.closedStagesAt B hT hεr A zero).cut.slimSet ⊆ zeroCuspComplement zero.rows M.cusp
-    rw [S.cut_slimSet_eq_image B hT hεr A zero, S.zero_cusp_interior_complement_eq_image zero, hF.1]
+  · change (S.closedStagesAt hT hεr A zero).cut.slimSet ⊆ zeroCuspComplement zero.rows M.cusp
+    rw [S.cut_slimSet_eq_image hT hεr A zero, S.zero_cusp_interior_complement_eq_image zero, hF.1]
     exact image_mono inter_subset_left
-  · rw [S.cut_edgeSet_eq_image B hT hεr A zero hE, S.cut_M₂_eq_image B hT hεr A zero]
+  · rw [S.cut_edgeSet_eq_image hT hεr A zero hE, S.cut_M₂_eq_image hT hεr A zero]
     exact image_mono inter_subset_left
 
 def circleCutExitOfFacts
-    (edge : EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
-    (facts : CircleCutFacts (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut) :
-    CircleCutExitWithCharts (S.closedStagesAt B hT hεr A zero) :=
-  ⟨facts, S.cut_cover_facts B hT hεr A zero edge.edgeSet_eq⟩
+    (edge : EdgeCutExitWithCharts (S.closedStagesAt hT hεr A zero))
+    (facts : CircleCutFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut) :
+    CircleCutExitWithCharts (S.closedStagesAt hT hεr A zero) :=
+  ⟨facts, S.cut_cover_facts hT hεr A zero edge.edgeSet_eq⟩
 
 end At
 
@@ -139,15 +139,15 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
 theorem zeroFrontier_slim_relInt (k : S.ZeroCentreIndex) :
-    frontier (S.zeroDomain k) ∩ (S.goodCut B hT hεr).slimSet ⊆
-      Topology.relInterior S.chain.toStageChainWithPlanes.outsideZeroUnionInterior (S.goodCut B hT hεr).slimSet := by
+    frontier (S.zeroDomain k) ∩ (S.goodCut hT hεr).slimSet ⊆
+      Topology.relInterior S.chain.toStageChainWithPlanes.outsideZeroUnionInterior (S.goodCut hT hεr).slimSet := by
   obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec hεr
-  have hDreg := S.goodCut_D₃_reg B hT hεr
+  have hDreg := S.goodCut_D₃_reg hT hεr
   obtain ⟨hSD, -, -, -, -, hcollar, -, -, -⟩ := S.chain.slim_piece_facts hεr
     (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr) hD hKs hKF hDreg
   have hcl : ∀ k : S.ZeroCentreIndex, IsClosed (S.zeroDomain k) := fun k =>
@@ -164,18 +164,18 @@ theorem zeroFrontier_slim_relInt (k : S.ZeroCentreIndex) :
     rw [hSD]
     exact hzs
   have key := hcollar ⟨hzp, hfr2 hzU⟩
-  have hs : (S.goodCut B hT hεr).slimSet =
+  have hs : (S.goodCut hT hεr).slimSet =
       S.chain.slimPiece (S.chain.slimK₃ hεr).carrier := hSD.symm
   rw [hs]
   exact key
 
 theorem zero_piece_boundary_slim_relInt (A : SmoothStageBases S) (zero : ZeroDomainExit S)
-    (i : Fin (S.closedStagesAt B hT hεr A zero).A.zero.count) :
-    pieceBoundary ((S.closedStagesAt B hT hεr A zero).A.zero.piece i) ∩
-        (S.closedStagesAt B hT hεr A zero).cut.slimSet ⊆
-      Topology.relInterior (zeroCuspComplement (S.closedStagesAt B hT hεr A zero).A.zero
-        (S.closedStagesAt B hT hεr A zero).A.cusp)
-        (S.closedStagesAt B hT hεr A zero).cut.slimSet := by
+    (i : Fin (S.closedStagesAt hT hεr A zero).A.zero.count) :
+    pieceBoundary ((S.closedStagesAt hT hεr A zero).A.zero.piece i) ∩
+        (S.closedStagesAt hT hεr A zero).cut.slimSet ⊆
+      Topology.relInterior (zeroCuspComplement (S.closedStagesAt hT hεr A zero).A.zero
+        (S.closedStagesAt hT hεr A zero).A.cusp)
+        (S.closedStagesAt hT hεr A zero).cut.slimSet := by
   obtain ⟨σ, hσ⟩ := zero.link
   rintro x ⟨hxb, hxs⟩
   have hb : pieceBoundary (zero.rows.piece i) = M.ψ '' frontier (S.zeroDomain (σ i)) := (hσ i).2.1
@@ -184,13 +184,13 @@ theorem zero_piece_boundary_slim_relInt (A : SmoothStageBases S) (zero : ZeroDom
   rw [hb] at hxb
   obtain ⟨z, hz, rfl⟩ := hxb
   obtain ⟨z', hz's, hzz'⟩ := hxs
-  have hzs : z ∈ (S.goodCut B hT hεr).slimSet := by
+  have hzs : z ∈ (S.goodCut hT hεr).slimSet := by
     rw [← M.ψ.injective hzz']
     exact hz's
-  have hrel := S.zeroFrontier_slim_relInt B hT hεr (σ i) ⟨hz, hzs⟩
+  have hrel := S.zeroFrontier_slim_relInt hT hεr (σ i) ⟨hz, hzs⟩
   change M.ψ z ∈ Topology.relInterior (zeroCuspComplement zero.rows M.cusp)
-    (S.closedStagesAt B hT hεr A zero).cut.slimSet
-  rw [S.zero_cusp_interior_complement_eq_image zero, S.cut_slimSet_eq_image B hT hεr A zero, DifferentialGeometry.Topology.relInterior_image_diffeomorph M.ψ]
+    (S.closedStagesAt hT hεr A zero).cut.slimSet
+  rw [S.zero_cusp_interior_complement_eq_image zero, S.cut_slimSet_eq_image hT hεr A zero, DifferentialGeometry.Topology.relInterior_image_diffeomorph M.ψ]
   exact ⟨z, hrel, rfl⟩
 
 end At

@@ -91,45 +91,45 @@ theorem continuous_slimMap (S : ClosedChainOrientedRowsSource K R M δ εr Λz) 
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
 theorem goodCut_D₃_reg :
-    (S.goodCut B hT hεr).D₃.carrier ⊆ closure (Subtype.val '' interior
-      (Subtype.val ⁻¹' (S.goodCut B hT hεr).D₃.carrier : Set S.chain.slimBs)) := by
+    (S.goodCut hT hεr).D₃.carrier ⊆ closure (Subtype.val '' interior
+      (Subtype.val ⁻¹' (S.goodCut hT hεr).D₃.carrier : Set S.chain.slimBs)) := by
   have h := (S.chain.exists_slim_piece_decomposition hεr).choose_spec.choose_spec
   exact DifferentialGeometry.Topology.subset_closure_relative_interior_of_regular_closed_image
     S.continuous_slimMap h.2.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.2.1
 
 theorem goodCut_D₃_bdry :
-    (S.goodCut B hT hεr).D₃.carrier \ Subtype.val '' interior
-        (Subtype.val ⁻¹' (S.goodCut B hT hεr).D₃.carrier : Set S.chain.slimBs) =
-      (((S.goodCut B hT hεr).K₃.carrier \ Subtype.val '' interior
-            (Subtype.val ⁻¹' (S.goodCut B hT hεr).K₃.carrier : Set S.chain.slimBs)) ∩
+    (S.goodCut hT hεr).D₃.carrier \ Subtype.val '' interior
+        (Subtype.val ⁻¹' (S.goodCut hT hεr).D₃.carrier : Set S.chain.slimBs) =
+      (((S.goodCut hT hεr).K₃.carrier \ Subtype.val '' interior
+            (Subtype.val ⁻¹' (S.goodCut hT hεr).K₃.carrier : Set S.chain.slimBs)) ∩
           Subtype.val '' interior
             (Subtype.val ⁻¹' S.chain.slimC3 : Set S.chain.slimBs)) ∪
         (Subtype.val '' interior
-            (Subtype.val ⁻¹' (S.goodCut B hT hεr).K₃.carrier : Set S.chain.slimBs) ∩
+            (Subtype.val ⁻¹' (S.goodCut hT hεr).K₃.carrier : Set S.chain.slimBs) ∩
           S.chain.slimFacePoints) := by
   have h := S.chain.slim_boundary_eq hεr
   exact (congrArg (fun D => D \ Subtype.val '' interior
       (Subtype.val ⁻¹' D : Set S.chain.slimBs))
-      (S.goodCut B hT hεr).D₃_eq).trans
+      (S.goodCut hT hεr).D₃_eq).trans
     (relInt_inter_boundary_OCL h.1 h.2
-      (fun _ hy => (S.goodCut B hT hεr).K₃_req (Or.inr hy)))
+      (fun _ hy => (S.goodCut hT hεr).K₃_req (Or.inr hy)))
 
 theorem goodCut_edge_saturated (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    {x x' : M.X} (hx' : x' ∈ (S.goodCut B hT hεr).edgeSet)
+    {x x' : M.X} (hx' : x' ∈ (S.goodCut hT hεr).edgeSet)
     (hq : S.chain.toStageChainWithPlanes.cutQ 1 x = S.chain.toStageChainWithPlanes.cutQ 1 x')
     (hh : S.toE.toRowsSource.height x ≤ R.edgeLevel) :
-    x ∈ (S.goodCut B hT hεr).M₂ := by
+    x ∈ (S.goodCut hT hεr).M₂ := by
   have hreg := S.chain.toStageChainWithPlanes.edgeRegion_eq_sublevel
   have hx'2 := (congrArg (fun A : Set M.X => x' ∈ A) hreg).mp hx'.2
   obtain ⟨⟨hW, hrat⟩, hh'⟩ := hx'2
-  have hw : S.chain.toStageChainWithPlanes.cutQ 1 x' ∈ (S.goodCut B hT hεr).edgeBaseOpen :=
-    (S.goodCut B hT hεr).edgeBaseOpen_sub ⟨x', hx', rfl⟩
-  obtain ⟨φ, hφ, hr, -⟩ := S.goodCut_edge_disk B hT hNb hcw hεr hw
+  have hw : S.chain.toStageChainWithPlanes.cutQ 1 x' ∈ (S.goodCut hT hεr).edgeBaseOpen :=
+    (S.goodCut hT hεr).edgeBaseOpen_sub ⟨x', hx', rfl⟩
+  obtain ⟨φ, hφ, hr, -⟩ := S.goodCut_edge_disk hT hNb hcw hεr hw
   have hh'' : S.toE.toRowsSource.height x' ≤ R.edgeLevel := by
     rw [S.height_eq]
     exact hh'
@@ -150,15 +150,15 @@ theorem goodCut_edge_saturated (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
   obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec hεr
   have hsat := S.chain.edgeDisk_face_saturated hεr R.two_le_Δ
     (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr) hD hKs hKF
-    (S.goodCut_D₃_reg B hT hεr) (S.goodCut_D₃_bdry B hT hεr) cc
+    (S.goodCut_D₃_reg hT hεr) (S.goodCut_D₃_bdry hT hεr) cc
   let : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCell_two_preconnectedSpace
   exact range_subset_of_frontier_saturation_OCL hφ.isEmbedding.continuous
     hsub hsat hx's hx'.1 hxs
 
 theorem goodCut_edgeSet_eq (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
-    (S.goodCut B hT hεr).edgeSet =
+    (S.goodCut hT hεr).edgeSet =
       gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas 1 ∩
-        (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.goodCut B hT hεr).C₂ ∩
+        (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.goodCut hT hεr).C₂ ∩
           {p | S.toE.toRowsSource.height p ≤ R.edgeLevel}) := by
   have hreg := S.chain.toStageChainWithPlanes.edgeRegion_eq_sublevel
   ext x
@@ -166,14 +166,14 @@ theorem goodCut_edgeSet_eq (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
   · intro hx
     have hx2 := hx.2
     rw [hreg] at hx2
-    have hC : S.chain.toStageChainWithPlanes.cutQ 1 x ∈ (S.goodCut B hT hεr).C₂ := ⟨x, hx, rfl⟩
+    have hC : S.chain.toStageChainWithPlanes.cutQ 1 x ∈ (S.goodCut hT hεr).C₂ := ⟨x, hx, rfl⟩
     have hh : S.toE.toRowsSource.height x ≤ R.edgeLevel := by
       rw [S.height_eq]
       exact hx2.2
-    exact ⟨S.goodCut_edge_local B hT hεr ((S.goodCut B hT hεr).edgeBaseOpen_sub hC) hh,
+    exact ⟨S.goodCut_edge_local hT hεr ((S.goodCut hT hεr).edgeBaseOpen_sub hC) hh,
       hC, hh⟩
   · rintro ⟨-, ⟨x', hx', hq⟩, hh⟩
-    refine ⟨S.goodCut_edge_saturated B hT hεr hNb hcw hx' hq.symm hh, ?_⟩
+    refine ⟨S.goodCut_edge_saturated hT hεr hNb hcw hx' hq.symm hh, ?_⟩
     have hx'2 := hx'.2
     rw [hreg] at hx'2 ⊢
     have h2 : S.toE.toRowsSource.height x ≤ R.edgeLevel := hh

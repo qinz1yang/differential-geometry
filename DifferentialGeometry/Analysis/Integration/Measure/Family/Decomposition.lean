@@ -245,8 +245,8 @@ theorem hasDerivAt_setIntegral_model
   exact this.2
 
 lemma hasDerivAt_chartGramMatrix_entry
-    {g_fam : ℝ → SmoothRiemannianMetric I M} {t₀ : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t₀)
+    {g_fam : ℝ → SmoothRiemannianMetric I M}
+    (hreg : MetricFamilyRegularAt (I := I) g_fam)
     (x₀ : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     (i j : Fin (Module.finrank ℝ E)) (t : ℝ) :
@@ -258,7 +258,7 @@ section ChartInvarianceOfTraceTimeDeriv
 
 lemma deriv_chartGramMatrix_pullback
     {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t)
+    (hreg : MetricFamilyRegularAt (I := I) g_fam)
     (x₀ x₁ : M) {x : M}
     (hx0 : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     (hx1 : x ∈ (trivializationAt E (TangentSpace I) x₁).baseSet) :
@@ -404,7 +404,7 @@ lemma transitionMatrix_isUnit
 
 lemma trace_chartGramMatrix_inv_deriv_chart_independent
     {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t)
+    (hreg : MetricFamilyRegularAt (I := I) g_fam)
     (x₀ x₁ : M) {x : M}
     (hx0 : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     (hx1 : x ∈ (trivializationAt E (TangentSpace I) x₁).baseSet) :
@@ -442,7 +442,7 @@ end ChartInvarianceOfTraceTimeDeriv
 
 lemma traceTimeDerivMetric_eq_trace_chartGramMatrix
     {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g_fam t)
+    (hreg : MetricFamilyRegularAt (I := I) g_fam)
     (α : M) {x : M}
     (hxα : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     traceTimeDerivMetric (I := I) g_fam t x

@@ -35,36 +35,36 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
 
-variable (hK : 5 ≤ K) (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
-  (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
+variable (hK : 5 ≤ K) (edge : EdgeCutExitWithCharts (S.stagesAtZ hT hεr A))
+  (final : CircleCutExitWithCharts (S.stagesAtZ hT hεr A))
 
-def faces3 (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
+def faces3 (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr))
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
-    JunctionFaceExitWithCharts (S.stagesAtZ B hT hεr A)
-      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr) (S.slimExitAt3 B hT hεr A hK))
+    JunctionFaceExitWithCharts (S.stagesAtZ hT hεr A)
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr) (S.slimExitAt3 hT hεr A hK))
       edge final :=
-  ⟨S.junctionFaceFactsOfPrimitives B hT hεr A (S.zeroDomainExit hεr) Htail hNb hcw
-    (S.rows3 B hT hεr A hK edge final)
-    (fun e => Classical.choose (S.edge_disk_subset_residual_face B hT hεr A hK edge final Htail hNb hcw e))
-    (fun e => Classical.choose_spec (S.edge_disk_subset_residual_face B hT hεr A hK edge final Htail hNb hcw e))
-    (fun Fl => CutRows.edge_inter_residualSet (S.rows3 B hT hεr A hK edge final) _
-      (fun e => Classical.choose_spec (S.edge_disk_subset_residual_face B hT hεr A hK edge final Htail hNb hcw e))
-      (S.frontier_M₂ B hT hεr A hK)
+  ⟨S.junctionFaceFactsOfPrimitives hT hεr A (S.zeroDomainExit hεr) Htail hNb hcw
+    (S.rows3 hT hεr A hK edge final)
+    (fun e => Classical.choose (S.edge_disk_subset_residual_face hT hεr A hK edge final Htail hNb hcw e))
+    (fun e => Classical.choose_spec (S.edge_disk_subset_residual_face hT hεr A hK edge final Htail hNb hcw e))
+    (fun Fl => CutRows.edge_inter_residualSet (S.rows3 hT hεr A hK edge final) _
+      (fun e => Classical.choose_spec (S.edge_disk_subset_residual_face hT hεr A hK edge final Htail hNb hcw e))
+      (S.frontier_M₂ hT hεr A hK)
       (fun x hx => by
-        obtain ⟨e, he⟩ := mem_iUnion.1 (S.edgeSet_frontier_subset_disks B hT hεr A
-          (S.zeroDomainExit hεr) Htail (S.rows3 B hT hεr A hK edge final).edgeFacts hNb
+        obtain ⟨e, he⟩ := mem_iUnion.1 (S.edgeSet_frontier_subset_disks hT hεr A
+          (S.zeroDomainExit hεr) Htail (S.rows3 hT hεr A hK edge final).edgeFacts hNb
           hcw hx)
         exact ⟨e, he⟩)
-      (fun hne => residualSet_disjoint (S.rows3 B hT hεr A hK edge final)
-        (S.zero_piece_boundary_slim_relInt B hT hεr A (S.zeroDomainExit hεr))
-        (S.slimEnd_subset_M₂ B hT hεr A hK) hne) Fl)
-    (S.frontier_M₂ B hT hεr A hK) (S.slim_M₂ B hT hεr A hK)
-    (S.sharedFace_endSet_subset_relInt B hT hεr A (S.zeroDomainExit hεr)
-      (S.rows3 B hT hεr A hK edge final))⟩
+      (fun hne => residualSet_disjoint (S.rows3 hT hεr A hK edge final)
+        (S.zero_piece_boundary_slim_relInt hT hεr A (S.zeroDomainExit hεr))
+        (S.slimEnd_subset_M₂ hT hεr A hK) hne) Fl)
+    (S.frontier_M₂ hT hεr A hK) (S.slim_M₂ hT hεr A hK)
+    (S.sharedFace_endSet_subset_relInt hT hεr A (S.zeroDomainExit hεr)
+      (S.rows3 hT hεr A hK edge final))⟩
 
 end At
 

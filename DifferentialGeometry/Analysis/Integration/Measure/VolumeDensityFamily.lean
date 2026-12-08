@@ -160,7 +160,7 @@ theorem riemannianVolumeDensity_swap_contMDiffOn_of_metricFamilySmoothOn
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem hasDerivAt_chartDensity
     {g : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g t) (α : M) {x : M}
+    (hreg : MetricFamilyRegularAt (I := I) g) (α : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     HasDerivAt (fun s => chartDensity (I := I) (g s) α x)
       ((1 / 2) * traceTimeDerivMetric (I := I) g t x * chartDensity (g t) α x) t := by
@@ -182,7 +182,7 @@ theorem hasDerivAt_chartDensity_of_chartGram_contMDiffOn
     HasDerivAt (fun s => chartDensity (I := I) (g s) α x)
       ((1 / 2) * traceTimeDerivMetric (I := I) g t x * chartDensity (g t) α x) t := by
   obtain ⟨g', hg', heq⟩ := exists_metricFamilyRegularAt_eventuallyEq hJ ht hg
-  have hd := hasDerivAt_chartDensity hg' α hx
+  have hd := hasDerivAt_chartDensity (t := t) hg' α hx
   rw [traceTimeDerivMetric_eq_of_eventuallyEq heq x, heq.eq_of_nhds] at hd
   apply hd.congr_of_eventuallyEq
   filter_upwards [heq] with s hs
@@ -190,12 +190,12 @@ theorem hasDerivAt_chartDensity_of_chartGram_contMDiffOn
 
 theorem hasDerivAt_riemannianVolumeDensity
     (q : SmoothRiemannianMetric I M) {g : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g t) (x : M) :
+    (hreg : MetricFamilyRegularAt (I := I) g) (x : M) :
     HasDerivAt (fun s => riemannianVolumeDensity q (g s) x)
       ((1 / 2) * traceTimeDerivMetric (I := I) g t x * riemannianVolumeDensity q (g t) x) t := by
   have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) x
-  have hd := hasDerivAt_chartDensity hreg x hx
+  have hd := hasDerivAt_chartDensity (t := t) hreg x hx
   have hdq := hd.div_const (chartDensity q x x)
   have heq (s : ℝ) : riemannianVolumeDensity q (g s) x =
       chartDensity (g s) x x / chartDensity q x x :=
@@ -205,7 +205,7 @@ theorem hasDerivAt_riemannianVolumeDensity
 
 theorem hasDerivAt_riemannianVolumeDensity_swap
     (q : SmoothRiemannianMetric I M) {g : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
-    (hreg : MetricFamilyRegularAt (I := I) g t) (x : M) :
+    (hreg : MetricFamilyRegularAt (I := I) g) (x : M) :
     HasDerivAt (fun s => riemannianVolumeDensity (g s) q x)
       (-(1 / 2) * traceTimeDerivMetric (I := I) g t x * riemannianVolumeDensity (g t) q x) t := by
   have hd := (hasDerivAt_riemannianVolumeDensity q hreg x).inv
@@ -229,7 +229,7 @@ theorem hasDerivAt_riemannianVolumeDensity_of_chartGram_contMDiffOn
     HasDerivAt (fun s => riemannianVolumeDensity q (g s) x)
       ((1 / 2) * traceTimeDerivMetric (I := I) g t x * riemannianVolumeDensity q (g t) x) t := by
   obtain ⟨g', hg', heq⟩ := exists_metricFamilyRegularAt_eventuallyEq hJ ht hg
-  have hd := hasDerivAt_riemannianVolumeDensity q hg' x
+  have hd := hasDerivAt_riemannianVolumeDensity (t := t) q hg' x
   rw [traceTimeDerivMetric_eq_of_eventuallyEq heq x, heq.eq_of_nhds] at hd
   apply hd.congr_of_eventuallyEq
   filter_upwards [heq] with s hs
@@ -246,7 +246,7 @@ theorem hasDerivAt_riemannianVolumeDensity_swap_of_chartGram_contMDiffOn
     HasDerivAt (fun s => riemannianVolumeDensity (g s) q x)
       (-(1 / 2) * traceTimeDerivMetric (I := I) g t x * riemannianVolumeDensity (g t) q x) t := by
   obtain ⟨g', hg', heq⟩ := exists_metricFamilyRegularAt_eventuallyEq hJ ht hg
-  have hd := hasDerivAt_riemannianVolumeDensity_swap q hg' x
+  have hd := hasDerivAt_riemannianVolumeDensity_swap (t := t) q hg' x
   rw [traceTimeDerivMetric_eq_of_eventuallyEq heq x, heq.eq_of_nhds] at hd
   apply hd.congr_of_eventuallyEq
   filter_upwards [heq] with s hs

@@ -30,47 +30,47 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
 
 def edgeExitAt
-    (facts : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut)
-    (hE : (S.goodCut B hT hεr).edgeSet =
+    (facts : EdgeCutFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut)
+    (hE : (S.goodCut hT hεr).edgeSet =
       gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas 1 ∩
-        (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.goodCut B hT hεr).C₂ ∩
+        (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.goodCut hT hεr).C₂ ∩
           {p | S.toE.toRowsSource.height p ≤ R.edgeLevel})) :
-    EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero) :=
+    EdgeCutExitWithCharts (S.closedStagesAt hT hεr A zero) :=
   ⟨facts, (stageEdgeBundle_models _ _ facts).some, hE⟩
 
 theorem closed_rows_gate
-    (X : SlimExit (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut)
-    (facts : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut)
-    (hE : (S.goodCut B hT hεr).edgeSet =
+    (X : SlimExit (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut)
+    (facts : EdgeCutFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut)
+    (hE : (S.goodCut hT hεr).edgeSet =
       gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas 1 ∩
-        (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.goodCut B hT hεr).C₂ ∩
+        (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.goodCut hT hεr).C₂ ∩
           {p | S.toE.toRowsSource.height p ≤ R.edgeLevel}))
-    (cf : CircleCutFacts (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut)
-    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero)
-      (S.slimCutExit B hT hεr A zero X) (S.edgeExitAt B hT hεr A zero facts hE)
-      (S.circleCutExitOfFacts B hT hεr A zero (S.edgeExitAt B hT hεr A zero facts hE)
+    (cf : CircleCutFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut)
+    (faces : JunctionFaceExitWithCharts (S.closedStagesAt hT hεr A zero)
+      (S.slimCutExit hT hεr A zero X) (S.edgeExitAt hT hεr A zero facts hE)
+      (S.circleCutExitOfFacts hT hεr A zero (S.edgeExitAt hT hεr A zero facts hE)
         cf))
-    (rims : JunctionRimFacts (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut
-      ((S.closedStagesAt B hT hεr A zero).rows (S.slimCutExit B hT hεr A zero X)
-        (S.edgeExitAt B hT hεr A zero facts hE)
-        (S.circleCutExitOfFacts B hT hεr A zero
-          (S.edgeExitAt B hT hεr A zero facts hE) cf)))
+    (rims : JunctionRimFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut
+      ((S.closedStagesAt hT hεr A zero).rows (S.slimCutExit hT hεr A zero X)
+        (S.edgeExitAt hT hεr A zero facts hE)
+        (S.circleCutExitOfFacts hT hεr A zero
+          (S.edgeExitAt hT hεr A zero facts hE) cf)))
     (hdesc : ∀ e, CornerDescent faces.facts rims e)
     (hrank : ∀ e, ∃ K : CornerRank faces.facts rims e, Nonempty (CornerDescended K)) :
     ∃ Rw : Rows W (BoundaryTori.empty W),
-      ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
+      ClosedRowsLinkAt S (S.goodCut hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
-  obtain ⟨Rw, L⟩ := S.closed_rows_of_stage_exits B hT hεr A zero _ _ _ faces
+  obtain ⟨Rw, L⟩ := S.closed_rows_of_stage_exits hT hεr A zero _ _ _ faces
     (JunctionRimExitWithCharts.ofCornerData faces rims hdesc hrank)
   exact ⟨Rw, L, exists_strongCertificate_of_rows Rw⟩
 

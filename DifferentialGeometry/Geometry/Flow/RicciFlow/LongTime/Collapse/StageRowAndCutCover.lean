@@ -32,8 +32,8 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 theorem stage_row_and_cut_cover (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-    (B : ClosedStageBases S) (N : ClosedRowsNumerics R εr) (hK : 5 ≤ K) (A : SmoothStageBases S)
-    (Htail : ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt)) :
+    (N : ClosedRowsNumerics R εr) (hK : 5 ≤ K) (A : SmoothStageBases S)
+    (Htail : ClosedCutDecompositionFacts (S.goodCut N.strategy_below N.eps_lt)) :
     type_of% (StageChainWithAdjustmentBound.row_complete S.F.family S.chain A
       (R.beta_two_le N.strategy_below) (R.gamma_add_beta_lt N.strategy_below) N.eps_lt
       R.two_le_Δ
@@ -49,12 +49,12 @@ theorem stage_row_and_cut_cover (S : ClosedChainOrientedRowsSource K R M δ εr 
       (S.chain.slimK₃ N.eps_lt) (S.chain.slimD₃ N.eps_lt)
       (S.chain.slimDomains_spec N.eps_lt).1 (S.chain.slimDomains_spec N.eps_lt).2.1
       (S.chain.slimDomains_spec N.eps_lt).2.2.1
-      (S.goodCut_D₃_reg B N.strategy_below N.eps_lt)
-      (S.goodCut_D₃_bdry B N.strategy_below N.eps_lt) hK
-      (S.goodCut_hcpt B N.strategy_below N.eps_lt Htail)) ∧
-    CutCoverFacts (S.closedStagesAt B N.strategy_below N.eps_lt A
+      (S.goodCut_D₃_reg N.strategy_below N.eps_lt)
+      (S.goodCut_D₃_bdry N.strategy_below N.eps_lt) hK
+      (S.goodCut_hcpt N.strategy_below N.eps_lt Htail)) ∧
+    CutCoverFacts (S.closedStagesAt N.strategy_below N.eps_lt A
         (S.zeroDomainExit N.eps_lt)).A
-      (S.closedStagesAt B N.strategy_below N.eps_lt A (S.zeroDomainExit N.eps_lt)).cut :=
+      (S.closedStagesAt N.strategy_below N.eps_lt A (S.zeroDomainExit N.eps_lt)).cut :=
   ⟨StageChainWithAdjustmentBound.row_complete S.F.family S.chain A
       (R.beta_two_le N.strategy_below) (R.gamma_add_beta_lt N.strategy_below) N.eps_lt
       R.two_le_Δ
@@ -70,10 +70,10 @@ theorem stage_row_and_cut_cover (S : ClosedChainOrientedRowsSource K R M δ εr 
       (S.chain.slimK₃ N.eps_lt) (S.chain.slimD₃ N.eps_lt)
       (S.chain.slimDomains_spec N.eps_lt).1 (S.chain.slimDomains_spec N.eps_lt).2.1
       (S.chain.slimDomains_spec N.eps_lt).2.2.1
-      (S.goodCut_D₃_reg B N.strategy_below N.eps_lt)
-      (S.goodCut_D₃_bdry B N.strategy_below N.eps_lt) hK
-      (S.goodCut_hcpt B N.strategy_below N.eps_lt Htail),
-    (S.stage_row_facts B N.strategy_below N.nb_eq N.cw_eq N.eps_lt hK A Htail).2⟩
+      (S.goodCut_D₃_reg N.strategy_below N.eps_lt)
+      (S.goodCut_D₃_bdry N.strategy_below N.eps_lt) hK
+      (S.goodCut_hcpt N.strategy_below N.eps_lt Htail),
+    (S.stage_row_facts N.strategy_below N.nb_eq N.cw_eq N.eps_lt hK A Htail).2⟩
 
 end ClosedChainOrientedRowsSource
 

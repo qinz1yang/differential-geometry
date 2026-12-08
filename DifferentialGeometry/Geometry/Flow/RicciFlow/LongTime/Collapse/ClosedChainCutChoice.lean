@@ -33,7 +33,7 @@ theorem exists_closed_chain_with_cut_choice_facts (K : ℕ) (hK : 10 ≤ K) (A :
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∃ n : ℕ, ∀ m, n ≤ m →
         ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
           ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ D : ClosedCutChoice S S.bases74, ClosedCutDecompositionFacts D := by
+            ∃ D : ClosedCutChoice S, ClosedCutDecompositionFacts D := by
   obtain ⟨T, hTU, -, -, h⟩ := register_yields_fdcFacts K hK A hA Wseq gseq hf hg
   refine ⟨T, hTU, fun R => ?_⟩
   obtain ⟨εr, δ, Λz, -, -, n, hn⟩ := h R
@@ -41,7 +41,7 @@ theorem exists_closed_chain_with_cut_choice_facts (K : ℕ) (hK : 10 ≤ K) (A :
   obtain ⟨M, hne, hx⟩ := hn m hm
   refine ⟨M, hne, fun x₀ => ?_⟩
   obtain ⟨S, hS, ⟨N⟩, hH⟩ := hx x₀
-  obtain ⟨D, -, -, -, hD⟩ := exists_closedCutChoice_with_fdcFacts S.bases74 N (hH S.bases74)
+  obtain ⟨D, -, -, -, hD⟩ := exists_closedCutChoice_with_fdcFacts N hH
   exact ⟨S, hS, D, hD⟩
 
 end DifferentialGeometry.Geometry.Collapse

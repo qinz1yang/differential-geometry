@@ -79,8 +79,8 @@ theorem evolvingLocalizedL2Mass_nonneg
 
 theorem evolvingLocalizedIntegral_continuousOn
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K) {t : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (u : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff)
     (hu : Continuous (fun p : ℝ × M => u p.1 p.2)) :
     ContinuousOn
@@ -93,8 +93,8 @@ theorem evolvingLocalizedIntegral_continuousOn
 
 theorem evolvingLocalizedIntegral_continuous
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (u : ℝ → M → ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff)
     (hu : Continuous (fun p : ℝ × M => u p.1 p.2)) :
     Continuous (evolvingLocalizedIntegral (I := I) (M := M) g cutoff u) := by
@@ -108,14 +108,14 @@ theorem evolvingLocalizedIntegral_continuous
 
 theorem measurable_evolvingLocalizedSuperlevelIntegral
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) (level : ℝ → ℝ) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (u : ℝ → M → ℝ) (level : ℝ → ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff)
     (hu : Continuous (fun p : ℝ × M => u p.1 p.2))
     (hlevel : Continuous level) :
     Measurable (fun t => ∫ x in {x : M | level t < u t x}, cutoff x ^ 2
       ∂(riemannianMeasureFamily (I := I) (M := M) g t)) := by
-  let q : SmoothRiemannianMetric I M := g t₀
+  let q : SmoothRiemannianMetric I M := g 0
   let : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) q) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) q
   have hgram : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
@@ -148,8 +148,8 @@ theorem measurable_evolvingLocalizedSuperlevelIntegral
 
 theorem measurable_evolvingLocalizedSublevelIntegral
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) (level : ℝ → ℝ) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (u : ℝ → M → ℝ) (level : ℝ → ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff)
     (hu : Continuous (fun p : ℝ × M => u p.1 p.2))
     (hlevel : Continuous level) :
@@ -162,8 +162,8 @@ theorem measurable_evolvingLocalizedSublevelIntegral
 
 theorem intervalIntegrable_evolvingLocalizedSuperlevelIntegral
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) (level : ℝ → ℝ) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (u : ℝ → M → ℝ) (level : ℝ → ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff)
     (hu : Continuous (fun p : ℝ × M => u p.1 p.2))
     (hlevel : Continuous level) (a b : ℝ) :
@@ -202,8 +202,8 @@ theorem intervalIntegrable_evolvingLocalizedSuperlevelIntegral
 
 theorem intervalIntegrable_evolvingLocalizedSublevelIntegral
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) (level : ℝ → ℝ) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (u : ℝ → M → ℝ) (level : ℝ → ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff)
     (hu : Continuous (fun p : ℝ × M => u p.1 p.2))
     (hlevel : Continuous level) (a b : ℝ) :
@@ -217,8 +217,8 @@ theorem intervalIntegrable_evolvingLocalizedSublevelIntegral
 
 theorem evolvingLocalizedL2Mass_continuousOn
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K) {t : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (u : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff)
     (hu : Continuous (fun p : ℝ × M => u p.1 p.2)) :
     ContinuousOn
@@ -231,8 +231,8 @@ theorem evolvingLocalizedL2Mass_continuousOn
 
 theorem evolvingLocalizedVolumeDistortion_continuousOn
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K) {t : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (u : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff)
     (hu : Continuous (fun p : ℝ × M => u p.1 p.2)) :
     ContinuousOn
@@ -250,7 +250,7 @@ theorem evolvingLocalizedVolumeDistortion_continuousOn
 theorem hasDerivAt_evolvingLocalizedIntegral
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u : ℝ → M → ℝ) (t : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
@@ -265,9 +265,9 @@ theorem hasDerivAt_evolvingLocalizedIntegral
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => cutoff p.2 ^ 2 * u p.1 p.2) :=
     ((hcutoff.comp contMDiff_snd).pow 2).mul hu
-  have hraw := first_variation_of_volume (I := I) (M := M) hg
+  have hraw := first_variation_of_volume (I := I) (M := M) (t₀ := t) hg
     (FunctionRegularAt.of_contMDiff
-      (fun s x => cutoff x ^ 2 * u s x) hintegrand t)
+      (fun s x => cutoff x ^ 2 * u s x) hintegrand)
   have hderiv : ∀ x : M,
       deriv (fun s => cutoff x ^ 2 * u s x) t =
         cutoff x ^ 2 * deriv (fun s => u s x) t := by
@@ -295,7 +295,7 @@ theorem hasDerivAt_evolvingLocalizedIntegral
 theorem hasDerivAt_evolvingLocalizedL2Mass
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u : ℝ → M → ℝ) (t : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
@@ -337,8 +337,8 @@ theorem hasDerivAt_evolvingLocalizedL2Mass
 
 theorem deriv_evolvingLocalizedL2Mass_continuousOn
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K) {t : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (u : ℝ → M → ℝ) {K : Set ℝ} (hK : IsCompact K)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
@@ -370,12 +370,12 @@ theorem deriv_evolvingLocalizedL2Mass_continuousOn
   refine hintegral.congr ?_
   intro s _
   exact (hasDerivAt_evolvingLocalizedL2Mass
-    (I := I) (M := M) g cutoff u s (hg.at_any s) hcutoff hu).deriv
+    (I := I) (M := M) g cutoff u s hg hcutoff hu).deriv
 
 theorem evolvingLocalizedVolumeDistortion_le
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u : ℝ → M → ℝ) (t B : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff) (hu : Continuous (u t))
     (htrace : ∀ x : M, traceTimeDerivMetric (I := I) g t x ≤ B) :
     evolvingLocalizedVolumeDistortion (I := I) (M := M) g cutoff u t ≤
@@ -411,7 +411,7 @@ theorem evolvingLocalizedVolumeDistortion_le
 theorem neg_evolvingLocalizedVolumeDistortion_le
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u : ℝ → M → ℝ) (t B : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : Continuous cutoff) (hu : Continuous (u t))
     (htrace : ∀ x : M, -traceTimeDerivMetric (I := I) g t x ≤ B) :
     -evolvingLocalizedVolumeDistortion
@@ -450,7 +450,7 @@ theorem neg_evolvingLocalizedVolumeDistortion_le
 theorem deriv_evolvingLocalizedL2Mass_le_of_trace_le
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u : ℝ → M → ℝ) (t B : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞

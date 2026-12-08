@@ -197,7 +197,7 @@ private theorem sum_index_form_integrand_weighted
       (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ) : E) = uPrime t)
     (hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (γ t) (uPrime t) (uPrime t) = 1)
-    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve I M γ)
+    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve E)
     (heDiff : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) γ (e i).toFun t) t)
     (hParallel : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -427,7 +427,7 @@ theorem sum_index_form_weighted_frame_eq_integral
       (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ) : E) = uPrime t)
     (hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (γ t) (uPrime t) (uPrime t) = 1)
-    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve I M γ)
+    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve E)
     (heDiff : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) γ (e i).toFun t) t)
     (hParallel : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -824,7 +824,7 @@ theorem sum_index_form_integrand_eval
     (_huPrimeEq : ∀ t ∈ Set.Icc (0 : ℝ) L,
       (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ) : E) = uPrime t)
     (_hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L, g.inner (γ t) (uPrime t) (uPrime t) = 1)
-    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve I M γ)
+    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve E)
     (_heDiff : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) γ (e i).toFun t) t)
     (_hParallel : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -1099,7 +1099,7 @@ theorem sum_index_form_frame_evaluation
     (huPrimeEq : ∀ t ∈ Set.Icc (0 : ℝ) L,
       (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ) : E) = uPrime t)
     (hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L, g.inner (γ t) (uPrime t) (uPrime t) = 1)
-    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve I M γ)
+    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve E)
     (heDiff : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) γ (e i).toFun t) t)
     (hParallel : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -1168,7 +1168,7 @@ theorem sum_index_form_bound_by_curvature_hypothesis
     (huPrimeEq : ∀ t ∈ Set.Icc (0 : ℝ) L,
       (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ) : E) = uPrime t)
     (hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L, g.inner (γ t) (uPrime t) (uPrime t) = 1)
-    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve I M γ)
+    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve E)
     (heDiff : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) γ (e i).toFun t) t)
     (hParallel : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -1271,7 +1271,7 @@ theorem bonnet_myers_length_le_of_ricci_bound
     (huPrimeEq : ∀ t ∈ Set.Icc (0 : ℝ) L,
       (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ) : E) = uPrime t)
     (hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L, g.inner (γ t) (uPrime t) (uPrime t) = 1)
-    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve I M γ)
+    (e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve E)
     (heDiff : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) γ (e i).toFun t) t)
     (hParallel : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,

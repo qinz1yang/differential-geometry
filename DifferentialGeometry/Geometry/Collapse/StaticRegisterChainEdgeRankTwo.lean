@@ -30,20 +30,20 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
 
 theorem edge_cut_facts_rank_two (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
-    ∀ x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource,
-      (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x =
-        (S.closedStagesAt B hT hεr A zero).A.edge.level →
+    ∀ x : (S.closedStagesAt hT hεr A zero).cut.edgeSource,
+      (S.closedStagesAt hT hεr A zero).cut.edgeHeight x =
+        (S.closedStagesAt hT hεr A zero).A.edge.level →
       Surjective fun v : TangentSpace W.model (x : W.Carrier) =>
-        (mfderiv W.model (𝓡 1) ((S.closedStagesAt B hT hεr A zero).A.edge.restrictProj
-            (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) x v,
-          mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x v) := by
+        (mfderiv W.model (𝓡 1) ((S.closedStagesAt hT hεr A zero).A.edge.restrictProj
+            (S.closedStagesAt hT hεr A zero).cut.edgeBaseOpen) x v,
+          mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt hT hεr A zero).cut.edgeHeight x v) := by
   intro x hx
-  obtain ⟨hp, hx'⟩ := S.rim_point_symm B hT hεr A zero x hx
+  obtain ⟨hp, hx'⟩ := S.rim_point_symm hT hεr A zero x hx
   have hn := R.edpE_numerics hT hNb hcw
   obtain ⟨k, hk⟩ := S.chain.toStageChainWithPlanes.edge_coord_height_surj R.two_le_Δ
     hn.2.2.1 hn.2.2.2.1 hn.2.2.2.2.1 hn.2.2.2.2.2.1 hn.2.2.2.2.2.2.1
@@ -66,27 +66,27 @@ theorem edge_cut_facts_rank_two (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
     (funext fun q => congrArg S.chain.toStageChainWithPlanes.edgeHeightGlobal
       (M.ψ.symm_apply_apply q)) hk
   obtain ⟨u, hu⟩ := S.exists_descended_functional_W A
-    (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen k x
+    (S.closedStagesAt hT hεr A zero).cut.edgeBaseOpen k x
   have hB : Module.finrank ℝ (TangentSpace (𝓡 1)
-      ((S.closedStagesAt B hT hεr A zero).A.edge.restrictProj
-        (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen x)) = 1 := by
+      ((S.closedStagesAt hT hεr A zero).A.edge.restrictProj
+        (S.closedStagesAt hT hεr A zero).cut.edgeBaseOpen x)) = 1 := by
     change Module.finrank ℝ (EuclideanSpace ℝ (Fin 1)) = 1
     simp
   refine DifferentialGeometry.Analysis.LinearAlgebra.surjective_pair_of_comp hB
-    (mfderiv W.model (𝓡 1) ((S.closedStagesAt B hT hεr A zero).A.edge.restrictProj
-      (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) x).toLinearMap
-    (mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x).toLinearMap
+    (mfderiv W.model (𝓡 1) ((S.closedStagesAt hT hεr A zero).A.edge.restrictProj
+      (S.closedStagesAt hT hεr A zero).cut.edgeBaseOpen) x).toLinearMap
+    (mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt hT hεr A zero).cut.edgeHeight x).toLinearMap
     u ?_
   intro r s
   obtain ⟨w, hw1, hw2⟩ := hW r s
-  exact ⟨w, (hu w).trans hw1, (S.edgeHeight_mfderiv B hT hεr A zero x w).trans hw2⟩
+  exact ⟨w, (hu w).trans hw1, (S.edgeHeight_mfderiv hT hεr A zero x w).trans hw2⟩
 
 theorem edgeCutFactsAt3 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr)) :
-    EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
-      (S.closedStagesAt B hT hεr A zero).cut :=
-  S.edgeCutFactsAt2 B hT hεr A zero hNb hcw Htail
-    (S.edge_cut_facts_rank_two B hT hεr A zero hNb hcw)
+    (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
+    EdgeCutFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut :=
+  S.edgeCutFactsAt2 hT hεr A zero hNb hcw Htail
+    (S.edge_cut_facts_rank_two hT hεr A zero hNb hcw)
 
 end At
 

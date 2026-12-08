@@ -43,7 +43,7 @@ private theorem weight_integrable
     (g : SmoothRiemannianMetric I M) (gamma : Real → M)
     {L : Real} (hL : 0 < L)
     (hgamma : ContMDiffOn 𝓘(Real, Real) I 1 gamma (Icc 0 L))
-    (e : Fin (Module.finrank Real E - 1) → SectionAlongCurve I M gamma)
+    (e : Fin (Module.finrank Real E - 1) → SectionAlongCurve E)
     (heDiff : ∀ i, ∀ t ∈ Icc (0 : Real) L,
       DifferentiableAt Real (chartRepAt (I := I) gamma (e i).toFun t) t)
     (hpar : ∀ i, ∀ t ∈ Icc (0 : Real) L,
@@ -150,7 +150,7 @@ private theorem sum_index_weight
       (mfderiv 𝓘(Real, Real) I gamma t 1 : E) = uPrime t)
     (hunit : ∀ t ∈ Icc (0 : Real) L,
       g.inner (gamma t) (uPrime t) (uPrime t) = 1)
-    (e : Fin (Module.finrank Real E - 1) → SectionAlongCurve I M gamma)
+    (e : Fin (Module.finrank Real E - 1) → SectionAlongCurve E)
     (heDiff : ∀ i, ∀ t ∈ Icc (0 : Real) L,
       DifferentiableAt Real (chartRepAt (I := I) gamma (e i).toFun t) t)
     (hpar : ∀ i, ∀ t ∈ Icc (0 : Real) L,
@@ -241,7 +241,7 @@ private theorem smooth_index_nonneg
     (hunit : ∀ t ∈ Icc (0 : Real) L,
       g.inner (gamma t) (mfderiv 𝓘(Real, Real) I gamma t 1)
         (mfderiv 𝓘(Real, Real) I gamma t 1) = 1)
-    (e : Fin (Module.finrank Real E - 1) → SectionAlongCurve I M gamma)
+    (e : Fin (Module.finrank Real E - 1) → SectionAlongCurve E)
     (heDiff : ∀ i, ∀ t ∈ Icc (0 : Real) L,
       DifferentiableAt Real (chartRepAt (I := I) gamma (e i).toFun t) t)
     (hpar : ∀ i, ∀ t ∈ Icc (0 : Real) L,

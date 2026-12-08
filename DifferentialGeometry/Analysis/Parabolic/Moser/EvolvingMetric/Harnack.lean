@@ -43,8 +43,8 @@ theorem localizedSpacetimeMeasure_real_superlevel_le_evolvingLocalizedSuperlevel
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a b level t₀ : ℝ} (hab : a ≤ b)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    {a b level : ℝ} (hab : a ≤ b)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (C : ℝ≥0∞) (hC : C ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a b,
       riemannianVolumeMeasure (I := I) (M := M) q ≤
@@ -116,8 +116,8 @@ theorem localizedSpacetimeMeasure_real_sublevel_le_evolvingLocalizedSublevelMass
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a b level t₀ : ℝ} (hab : a ≤ b)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    {a b level : ℝ} (hab : a ≤ b)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (C : ℝ≥0∞) (hC : C ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a b,
       riemannianVolumeMeasure (I := I) (M := M) q ≤
@@ -142,8 +142,8 @@ theorem exists_localizedSpacetimeMeasure_real_superlevel_le_evolvingLocalizedSup
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a b level t₀ : ℝ} (hab : a ≤ b)
-    (hg : MetricFamilyRegularAt (I := I) g t₀) :
+    {a b level : ℝ} (hab : a ≤ b)
+    (hg : MetricFamilyRegularAt (I := I) g) :
     ∃ C : ℝ≥0∞, C ≠ 0 ∧ C ≠ ⊤ ∧
       (localizedSpacetimeMeasure (I := I) (M := M) cutoff a b).real
           {z | level < u z.1 z.2} ≤
@@ -167,8 +167,8 @@ theorem exists_localizedSpacetimeMeasure_real_sublevel_le_evolvingLocalizedSuble
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    {a b level t₀ : ℝ} (hab : a ≤ b)
-    (hg : MetricFamilyRegularAt (I := I) g t₀) :
+    {a b level : ℝ} (hab : a ≤ b)
+    (hg : MetricFamilyRegularAt (I := I) g) :
     ∃ C : ℝ≥0∞, C ≠ 0 ∧ C ≠ ⊤ ∧
       (localizedSpacetimeMeasure (I := I) (M := M) cutoff a b).real
           {z | u z.1 z.2 < level} ≤
@@ -192,9 +192,9 @@ theorem early_localizedSpacetimeMeasure_centered_log_superlevel_tail_of_evolving
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H W Wdeviation : ℝ) {a τ t₀ r : ℝ}
+    (Ccenter Ctail H W Wdeviation : ℝ) {a τ r : ℝ}
     (haτ : a ≤ τ) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (Cvolume : ℝ≥0∞) (hCvolume : Cvolume ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a τ,
       riemannianVolumeMeasure (I := I) (M := M) q ≤
@@ -258,9 +258,9 @@ theorem late_localizedSpacetimeMeasure_centered_log_sublevel_tail_of_evolving_su
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H W Wdeviation : ℝ) {τ b t₀ r : ℝ}
+    (Ccenter Ctail H W Wdeviation : ℝ) {τ b r : ℝ}
     (hτb : τ ≤ b) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (Cvolume : ℝ≥0∞) (hCvolume : Cvolume ≠ ⊤)
     (hvolume : ∀ t ∈ Icc τ b,
       riemannianVolumeMeasure (I := I) (M := M) q ≤
@@ -324,9 +324,9 @@ theorem early_localizedSpacetimeMeasure_rescaled_log_tail_of_evolving_supersolut
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M ↦ u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H W rate : ℝ) {a τ t₀ r : ℝ}
+    (Ccenter Ctail H W rate : ℝ) {a τ r : ℝ}
     (haτ : a ≤ τ) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (Cvolume : ℝ≥0∞) (hCvolume : Cvolume ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a τ,
       riemannianVolumeMeasure (I := I) (M := M) q ≤
@@ -388,9 +388,9 @@ theorem late_localizedSpacetimeMeasure_log_sublevel_tail_of_exponentialTimeResca
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M ↦ u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H W rate : ℝ) {τ b t₀ r : ℝ}
+    (Ccenter Ctail H W rate : ℝ) {τ b r : ℝ}
     (hτb : τ ≤ b) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (Cvolume : ℝ≥0∞) (hCvolume : Cvolume ≠ ⊤)
     (hvolume : ∀ t ∈ Icc τ b,
       riemannianVolumeMeasure (I := I) (M := M) q ≤
@@ -786,13 +786,13 @@ theorem localizedSpacetimeRpowNorm_le_canonicalEvolvingEarlyBombieriGiustiRevers
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ A b τ C G B lower upper t₀ : ℝ}
+    {p₀ A b τ C G B lower upper : ℝ}
     (V : ℝ≥0∞)
     (hp₀_one : p₀ < 1)
     (hAb : A ≤ b) (hbτ : b < τ)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1304,12 +1304,12 @@ theorem evolving_bombieri_giusti_reciprocal_reverse_bound_of_cutoff_gradient_bou
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ τ c d D C G B lower upper t₀ : ℝ}
+    {p₀ τ c d D C G B lower upper : ℝ}
     (Vfixed Vmoving : ℝ≥0∞)
     (hτc : τ < c) (hcd : c ≤ d) (hdD : d < D)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1488,12 +1488,12 @@ theorem localizedSpacetimeRpowNorm_inv_le_canonicalEvolvingLateBombieriGiustiRev
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ τ c d D C G B lower upper t₀ : ℝ}
+    {p₀ τ c d D C G B lower upper : ℝ}
     (Vfixed Vmoving : ℝ≥0∞)
     (hτc : τ < c) (hcd : c ≤ d) (hdD : d < D)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1558,13 +1558,13 @@ theorem evolving_bombieri_giusti_early_bound_of_log_tail
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ c₀ A b τ C G B lower upper t₀ : ℝ}
+    {p₀ c₀ A b τ C G B lower upper : ℝ}
     (V : ℝ≥0∞)
     (hp₀ : 0 < p₀) (hp₀_one : p₀ < 1) (hc₀ : 0 < c₀)
     (hAb : A ≤ b) (hbτ : b < τ)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1676,13 +1676,13 @@ theorem evolving_bombieri_giusti_late_reciprocal_bound_of_log_tail
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ c₀ τ c d D C G B lower upper t₀ : ℝ}
+    {p₀ c₀ τ c d D C G B lower upper : ℝ}
     (Vfixed Vmoving : ℝ≥0∞)
     (hp₀ : 0 < p₀) (hc₀ : 0 < c₀)
     (hτc : τ < c) (hcd : c ≤ d) (hdD : d < D)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1825,13 +1825,13 @@ theorem evolving_bombieri_giusti_late_reciprocal_bound_of_log_tail_at_level
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ c₀ τ c d D C G B lower upper t₀ : ℝ}
+    {p₀ c₀ τ c d D C G B lower upper : ℝ}
     (Vfixed Vmoving : ℝ≥0∞)
     (hp₀ : 0 < p₀) (hc₀ : 0 < c₀)
     (hτc : τ < c) (hcd : c ≤ d) (hdD : d < D)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -1992,13 +1992,13 @@ theorem inv_le_evolvingBombieriGiustiLatePointwiseFactor_mul_localizedSpacetimeR
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p τ c d D C G B lower upper t₀ : ℝ}
+    {p τ c d D C G B lower upper : ℝ}
     (V : ℝ≥0∞)
     (hp : 0 < p)
     (hτc : τ < c) (hcd : c ≤ d) (hdD : d < D)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -2197,14 +2197,14 @@ theorem evolving_bombieri_giusti_early_bound_exponentialTimeRescale
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
     (Ccenter Ctail H W rate : ℝ)
-    {p₀ A b τ C G B lower upper t₀ : ℝ}
+    {p₀ A b τ C G B lower upper : ℝ}
     (V : ℝ≥0∞)
     (hp₀ : 0 < p₀) (hp₀_one : p₀ < 1)
     (hAb : A ≤ b) (hbτ : b < τ)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hCtail : 0 ≤ Ctail) (hrate : 0 ≤ rate)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -2316,14 +2316,14 @@ theorem evolving_bombieri_giusti_late_reciprocal_bound_exponentialTimeRescale
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
     (Ccenter Ctail H W rate : ℝ)
-    {p₀ τ c d D C G B lower upper t₀ : ℝ}
+    {p₀ τ c d D C G B lower upper : ℝ}
     (V : ℝ≥0∞)
     (hp₀ : 0 < p₀)
     (hτc : τ < c) (hcd : c ≤ d) (hdD : d < D)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (hCtail : 0 ≤ Ctail) (hrate : 0 ≤ rate)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -2571,7 +2571,7 @@ theorem localizedSpacetimeRpowNorm_mul_inv_le_canonicalEvolvingBombieriGiustiCro
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
     (Ccenter Ctail H W rate : ℝ)
-    {p₀ A b τ c d D C G Bearly Blate lower upper t₀ : ℝ}
+    {p₀ A b τ c d D C G Bearly Blate lower upper : ℝ}
     (V : ℝ≥0∞)
     (hp₀ : 0 < p₀) (hp₀_one : p₀ < 1)
     (hAb : A ≤ b) (hbτ : b < τ)
@@ -2580,7 +2580,7 @@ theorem localizedSpacetimeRpowNorm_mul_inv_le_canonicalEvolvingBombieriGiustiCro
     (hBearly : 0 ≤ Bearly) (hBlate : 0 ≤ Blate)
     (hCtail : 0 ≤ Ctail) (hrate : 0 ≤ rate)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -2720,7 +2720,7 @@ theorem localizedSpacetimeRpowNorm_le_canonicalEvolvingBombieriGiustiWeakHarnack
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
     (Ccenter Ctail H W rate : ℝ)
-    {p₀ A b τ c d D C G Bearly Blate lower upper t₀ : ℝ}
+    {p₀ A b τ c d D C G Bearly Blate lower upper : ℝ}
     (V : ℝ≥0∞)
     (hp₀ : 0 < p₀) (hp₀_one : p₀ < 1)
     (hAb : A ≤ b) (hbτ : b < τ)
@@ -2729,7 +2729,7 @@ theorem localizedSpacetimeRpowNorm_le_canonicalEvolvingBombieriGiustiWeakHarnack
     (hBearly : 0 ≤ Bearly) (hBlate : 0 ≤ Blate)
     (hCtail : 0 ≤ Ctail) (hrate : 0 ≤ rate)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -3091,14 +3091,14 @@ theorem evolving_local_boundedness_of_subsolution_of_lt_two_of_volume_le
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p τ c d D C G B outerLower outerUpper lower upper t₀ : ℝ}
+    {p τ c d D C G B outerLower outerUpper lower upper : ℝ}
     (Vfixed Vmoving : ℝ≥0∞)
     (hp : 0 < p) (hp_two : p < 2)
     (hτc : τ < c) (hcd : c ≤ d) (hdD : d < D)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (houter : outerLower < outerUpper) (houterLower : outerUpper ≤ lower)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -3435,14 +3435,14 @@ private theorem evolving_local_boundedness_of_subsolution_of_two_le_of_volume_le
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p τ c d D C G B outerLower outerUpper lower upper t₀ : ℝ}
+    {p τ c d D C G B outerLower outerUpper lower upper : ℝ}
     (Vfixed Vmoving : ℝ≥0∞)
     (hp : 2 ≤ p)
     (hτc : τ < c) (hcd : c ≤ d) (hdD : d < D)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (houter : outerLower < outerUpper) (houterLower : outerUpper ≤ lower)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -3654,14 +3654,14 @@ theorem evolving_local_boundedness_of_subsolution_rpow_of_volume_le
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p τ c d D C G B outerLower outerUpper lower upper t₀ : ℝ}
+    {p τ c d D C G B outerLower outerUpper lower upper : ℝ}
     (Vfixed Vmoving : ℝ≥0∞)
     (hp : 0 < p)
     (hτc : τ < c) (hcd : c ≤ d) (hdD : d < D)
     (hC : 0 ≤ C) (hG : 0 ≤ G) (hB : 0 ≤ B)
     (houter : outerLower < outerUpper) (houterLower : outerUpper ≤ lower)
     (hlowerUpper : lower < upper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
@@ -3784,7 +3784,7 @@ theorem evolving_harnack_on_separated_cylinders
       (fun z : ℝ × M => u z.1 z.2))
     (Ccenter Ctail H W rate : ℝ)
     {p₀ A earlyLower earlyUpper b τ c d D C G Bearly Blate
-      lower upper innerLower innerUpper t₀ : ℝ}
+      lower upper innerLower innerUpper : ℝ}
     (V : ℝ≥0∞)
     (hpos : ∀ t ∈ Icc A D, ∀ x, 0 < u t x)
     (hp₀ : 0 < p₀) (hp₀_one : p₀ < 1)
@@ -3796,7 +3796,7 @@ theorem evolving_harnack_on_separated_cylinders
     (hCtail : 0 ≤ Ctail) (hrate : 0 ≤ rate)
     (hlowerUpper : lower < upper) (hupperInner : upper ≤ innerLower)
     (hinner : innerLower < innerUpper)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞

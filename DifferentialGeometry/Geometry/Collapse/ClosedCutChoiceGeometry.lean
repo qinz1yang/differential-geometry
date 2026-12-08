@@ -39,9 +39,9 @@ namespace ClosedCutChoice
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-  {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
+  {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
 
-def edgeBaseOpens (D : ClosedCutChoice S B) :
+def edgeBaseOpens (D : ClosedCutChoice S) :
     TopologicalSpace.Opens (S.chain.toChain.finalBase 1) :=
   ⟨Subtype.val ⁻¹' D.edgeBaseOpen, by
     obtain ⟨G, hG, hGe⟩ := D.edgeBaseOpen_rel
@@ -50,7 +50,7 @@ def edgeBaseOpens (D : ClosedCutChoice S B) :
     rw [← hGe]
     exact ⟨fun h => ⟨h, x.2⟩, fun h => h.1⟩⟩
 
-def circleBaseOpens (D : ClosedCutChoice S B) :
+def circleBaseOpens (D : ClosedCutChoice S) :
     TopologicalSpace.Opens (S.chain.toChain.finalBase 0) :=
   ⟨Subtype.val ⁻¹' D.circleBaseOpen, by
     obtain ⟨G, hG, hGe⟩ := D.circleBaseOpen_rel
@@ -59,19 +59,19 @@ def circleBaseOpens (D : ClosedCutChoice S B) :
     rw [← hGe]
     exact ⟨fun h => ⟨h, x.2⟩, fun h => h.1⟩⟩
 
-theorem edgeBaseOpens_val (D : ClosedCutChoice S B) :
+theorem edgeBaseOpens_val (D : ClosedCutChoice S) :
     Subtype.val '' (D.edgeBaseOpens : Set (S.chain.toChain.finalBase 1)) =
       D.edgeBaseOpen := by
   rw [edgeBaseOpens, TopologicalSpace.Opens.coe_mk, Subtype.image_preimage_coe,
     inter_eq_right.mpr D.edgeBaseOpen_subset]
 
-theorem circleBaseOpens_val (D : ClosedCutChoice S B) :
+theorem circleBaseOpens_val (D : ClosedCutChoice S) :
     Subtype.val '' (D.circleBaseOpens : Set (S.chain.toChain.finalBase 0)) =
       D.circleBaseOpen := by
   rw [circleBaseOpens, TopologicalSpace.Opens.coe_mk, Subtype.image_preimage_coe,
     inter_eq_right.mpr D.circleBaseOpen_subset]
 
-theorem edgeBase_isManifold (D : ClosedCutChoice S B) (A : SmoothStageBases S) :
+theorem edgeBase_isManifold (D : ClosedCutChoice S) (A : SmoothStageBases S) :
     (let _ := A.edgeChartedSpace1
      IsManifold (𝓡 1) ∞ D.edgeBaseOpens) ∧
       D.C₂ ⊆ Subtype.val '' (D.edgeBaseOpens : Set (S.chain.toChain.finalBase 1)) := by
@@ -82,7 +82,7 @@ theorem edgeBase_isManifold (D : ClosedCutChoice S B) (A : SmoothStageBases S) :
   · rw [edgeBaseOpens_val]
     exact D.edgeBaseOpen_sub
 
-theorem circleBase_isManifold (D : ClosedCutChoice S B) (A : SmoothStageBases S) :
+theorem circleBase_isManifold (D : ClosedCutChoice S) (A : SmoothStageBases S) :
     (let _ := A.circleChartedSpace
      IsManifold (𝓡 2) ∞ D.circleBaseOpens) ∧
       D.C₁ ⊆ Subtype.val '' (D.circleBaseOpens : Set (S.chain.toChain.finalBase 0)) := by

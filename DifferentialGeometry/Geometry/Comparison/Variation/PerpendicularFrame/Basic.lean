@@ -150,7 +150,7 @@ theorem exists_parallel_orthonormal_perp_frame_along_geodesic
     (hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ) : E)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ) : E) = 1) :
-    ∃ e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve I M γ,
+    ∃ e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve E,
       (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
         DifferentiableAt ℝ (chartRepAt (I := I) γ (e i).toFun t) t) ∧
       (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -182,9 +182,9 @@ theorem exists_parallel_orthonormal_perp_frame_along_geodesic
         (I := I) g γ (N := 2) le_rfl (hγ.of_le (by exact_mod_cast le_top))
         (Vfun i) (Vfun j)
         (hVdiff i) (hVdiff j) (hVpar i) (hVpar j) t ht
-    rw [show ((fun i => (⟨fun t => Vfun i t⟩ : SectionAlongCurve I M γ)) i).toFun t = Vfun i t
+    rw [show ((fun i => (⟨fun t => Vfun i t⟩ : SectionAlongCurve E)) i).toFun t = Vfun i t
         from rfl,
-      show ((fun i => (⟨fun t => Vfun i t⟩ : SectionAlongCurve I M γ)) j).toFun t = Vfun j t
+      show ((fun i => (⟨fun t => Vfun i t⟩ : SectionAlongCurve E)) j).toFun t = Vfun j t
         from rfl]
     rw [hconst, hV0 i, hV0 j]
     exact hseed_ON i j
@@ -196,7 +196,7 @@ theorem exists_parallel_orthonormal_perp_frame_along_geodesic
           rw [hV0 i]
           exact hseed_perp i)
         t ht
-    rw [show ((fun i => (⟨fun t => Vfun i t⟩ : SectionAlongCurve I M γ)) i).toFun t = Vfun i t
+    rw [show ((fun i => (⟨fun t => Vfun i t⟩ : SectionAlongCurve E)) i).toFun t = Vfun i t
         from rfl]
     exact hperp
 
@@ -210,7 +210,7 @@ theorem parallel_on_frame_perp_to_geodesic
       (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ) : E) = uPrime t)
     (hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (γ t) (uPrime t) (uPrime t) = 1) :
-    ∃ e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve I M γ,
+    ∃ e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve E,
       (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
         DifferentiableAt ℝ (chartRepAt (I := I) γ (e i).toFun t) t) ∧
       (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -315,7 +315,7 @@ theorem exists_perp_par_pos
     (hgeo : IsGeodesicOn (I := I) g γ (Set.Icc 0 L))
     (hVelocity0 : 0 < g.inner (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ))) :
-    ∃ e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve I M γ,
+    ∃ e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve E,
       (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
         DifferentiableAt ℝ (chartRepAt (I := I) γ (e i).toFun t) t) ∧
       (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -511,7 +511,7 @@ theorem exists_parallel_perp_frame
     (hgeo : IsGeodesicOn (I := I) g γ (Set.Icc 0 L))
     (hUnit0 : g.inner (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ)) = 1) :
-    ∃ e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve I M γ,
+    ∃ e : Fin (Module.finrank ℝ E - 1) → SectionAlongCurve E,
       (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
         DifferentiableAt ℝ (chartRepAt (I := I) γ (e i).toFun t) t) ∧
       (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,

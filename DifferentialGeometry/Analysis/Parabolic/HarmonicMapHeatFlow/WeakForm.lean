@@ -453,8 +453,8 @@ theorem harmonicMapFlowMass_time_continuousOn
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 private theorem functionRegularAt_const_time
-    (f : M → ℝ) (hf : Continuous f) (t₀ : ℝ) :
-    FunctionRegularAt (fun _ : ℝ => f) t₀ := by
+    (f : M → ℝ) (hf : Continuous f) :
+    FunctionRegularAt (fun _ : ℝ => f) := by
   refine
     { hasDerivAt_time := ?_
       continuous_joint := hf.comp continuous_snd
@@ -476,7 +476,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 theorem harmonicMapFlowMass_hasDerivAt
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) (t₀ : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (S T : SmoothCcTensor q 0 1) :
     HasDerivAt
       (fun t => harmonicMapFlowMass (I := I) (M := M) q (g t) S T)
@@ -488,9 +488,9 @@ theorem harmonicMapFlowMass_hasDerivAt
     tensorInnerPointwise (I := I) (M := M) q 0 1 x (S.toFun x) (T.toFun x)
   have hf : Continuous f :=
     SmoothCcTensor.continuous_inner_cross (I := I) (M := M) S T
-  have hreg : FunctionRegularAt (fun _ : ℝ => f) t₀ :=
-    functionRegularAt_const_time f hf t₀
-  have hvar := volume_variation_formula (I := I) (M := M) hg hreg
+  have hreg : FunctionRegularAt (fun _ : ℝ => f) :=
+    functionRegularAt_const_time f hf
+  have hvar := volume_variation_formula (I := I) (M := M) (t₀ := t₀) hg hreg
   have hderiv : ∀ x : M, deriv (fun _ : ℝ => f x) t₀ = 0 := fun x =>
     (hasDerivAt_const (x := t₀) (c := f x)).deriv
   simpa only [harmonicMapFlowMass, f, riemannianMeasureFamily_def, hderiv, zero_add] using hvar

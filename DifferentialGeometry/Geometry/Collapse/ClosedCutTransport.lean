@@ -49,8 +49,8 @@ theorem PieceEmbedding.ofModel_range {W : CompactCarrier.{u}}
 theorem ClosedCutChoice.transport {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
-    (D : ClosedCutChoice S B) :
+    {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
+    (D : ClosedCutChoice S) :
     M.ψ '' D.M₃ = M.ψ '' D.M₂ \ Topology.relInterior (M.ψ '' D.M₂) (M.ψ '' D.edgeSet) ∧
       M.ψ '' frontier D.slimSet = frontier (M.ψ '' D.slimSet) ∧
       (∀ j (T : Set (BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily

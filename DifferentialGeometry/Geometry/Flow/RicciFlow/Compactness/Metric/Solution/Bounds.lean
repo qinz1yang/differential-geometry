@@ -49,8 +49,7 @@ structure SolutionCovariantDerivativeBounds
     (β ψ t0 : Real)
     (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
     (gRef : SmoothRiemannianMetric I M)
-    (D : Nat -> RealTimeInterval)
-    (S : (i : Nat) -> SolutionOn (I := I) (M := M) (D i)) where
+    (D : Nat -> RealTimeInterval) where
   pack : forall K' : Set M, IsCompact K' -> forall N : Nat, 1 <= N ->
     exists U : Set M, IsOpen U /\ K' ⊆ U /\
       exists B : Real -> Real, exists Bmax : Real, exists KShi : Real,
@@ -73,9 +72,7 @@ structure SolutionCovariantDerivativeBounds
 structure SolutionMetricLipschitzBounds
     (K : Set M) (β ψ : Real) (p : Nat)
     (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
-    (gRef : SmoothRiemannianMetric I M)
-    (D : Nat -> RealTimeInterval)
-    (S : (i : Nat) -> SolutionOn (I := I) (M := M) (D i)) where
+    (gRef : SmoothRiemannianMetric I M) where
   pack : forall a : Nat, 1 <= a -> a <= p ->
     exists U : Set M, IsOpen U /\ K ⊆ U /\
       exists B : Real -> Real, exists Bmax : Real, exists Cg : Nat -> Real,
@@ -133,8 +130,8 @@ inductive SolutionWindowCompactness : Type _ where
       (hreg : forall i : Nat, Set.Icc beta psiT ⊆ (D i).regular)
       (H0 : SolutionZeroOrderMetricBounds (I := I) K beta psiT gSeq gRef)
       (hswap : SolutionTimeDerivativeCommutation (I := I) gRef D S)
-      (Hcov : SolutionCovariantDerivativeBounds (I := I) beta psiT t0 gSeq gRef D S)
-      (Hlip : SolutionMetricLipschitzBounds (I := I) K beta psiT p gSeq gRef D S)
+      (Hcov : SolutionCovariantDerivativeBounds (I := I) beta psiT t0 gSeq gRef D)
+      (Hlip : SolutionMetricLipschitzBounds (I := I) K beta psiT p gSeq gRef)
       (hlow : SolutionSubsequenceMetricLowerBound (I := I) beta psiT gSeq gRef)
 
 def HasMetricWindowSubsequence : Prop :=
@@ -157,7 +154,7 @@ theorem exists_uniform_metric_covariant_derivative_bound_for_solution_subsequenc
     (hS : forall i : Nat, IsSolutionOn (I := I) (S i))
     (hmet : forall (i : Nat) (r : Real), (S i).family.metric r = gSeq i r)
     (hreg : forall i : Nat, Set.Icc β ψ ⊆ (D i).regular)
-    (H : SolutionCovariantDerivativeBounds (I := I) β ψ t0 gSeq gRef D S) :
+    (H : SolutionCovariantDerivativeBounds (I := I) β ψ t0 gSeq gRef D) :
     forall rho : Nat -> Nat, forall t, t ∈ Set.Icc β ψ ->
       forall q : Nat, forall K' : Set M, IsCompact K' -> exists C : Real,
         forall k : Nat, forall z, z ∈ K' ->
@@ -270,7 +267,7 @@ theorem hgLipFinSolution
       forall i : Nat, forall s, s ∈ Set.Icc β ψ -> forall t, t ∈ Set.Icc β ψ ->
         forall x, x ∈ K ->
           metricDerivNorm (I := I) 0 (gSeq i s) (gSeq i t) gRef x <= L0 * |s - t|)
-    (H : SolutionMetricLipschitzBounds (I := I) K β ψ p gSeq gRef D S) :
+    (H : SolutionMetricLipschitzBounds (I := I) K β ψ p gSeq gRef) :
     exists L : Real, 0 <= L /\
       forall i : Nat, forall s, s ∈ Set.Icc β ψ -> forall t, t ∈ Set.Icc β ψ ->
         forall a : Nat, a <= p -> forall x, x ∈ K ->
@@ -333,8 +330,8 @@ theorem metricWindowSubsequence_of_solution
     (hreg : forall i : Nat, Set.Icc beta psiT ⊆ (D i).regular)
     (H0 : SolutionZeroOrderMetricBounds (I := I) K beta psiT gSeq gRef)
     (hswap : SolutionTimeDerivativeCommutation (I := I) gRef D S)
-    (Hcov : SolutionCovariantDerivativeBounds (I := I) beta psiT t0 gSeq gRef D S)
-    (Hlip : SolutionMetricLipschitzBounds (I := I) K beta psiT p gSeq gRef D S)
+    (Hcov : SolutionCovariantDerivativeBounds (I := I) beta psiT t0 gSeq gRef D)
+    (Hlip : SolutionMetricLipschitzBounds (I := I) K beta psiT p gSeq gRef)
     (hlow : SolutionSubsequenceMetricLowerBound (I := I) beta psiT gSeq gRef) :
     MetricWindowSubsequence (E := E) (H := H) (I := I) (M := M) K beta psiT p gSeq gRef := by
   classical
