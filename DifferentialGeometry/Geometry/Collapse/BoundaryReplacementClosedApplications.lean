@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictEdgeComparison
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

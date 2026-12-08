@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineH
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelForget
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusio
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
 import all Mathlib.Geometry.Manifold.Submersion
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

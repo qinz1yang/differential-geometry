@@ -36,6 +36,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureScal
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspProductLength
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
 public import DifferentialGeometry.Geometry.Metric.BasicBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
 
 public section
 

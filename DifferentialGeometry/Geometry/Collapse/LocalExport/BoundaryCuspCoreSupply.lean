@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

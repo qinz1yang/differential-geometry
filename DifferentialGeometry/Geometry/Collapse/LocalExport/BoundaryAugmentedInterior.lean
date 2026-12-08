@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
 public import DifferentialGeometry.Topology.Support.Invariant
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

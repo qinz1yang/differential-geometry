@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowOuts
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 public import DifferentialGeometry.Geometry.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidityCore
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

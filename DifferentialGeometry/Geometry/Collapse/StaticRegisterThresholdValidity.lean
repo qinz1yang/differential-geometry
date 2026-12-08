@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
 import all Mathlib.Geometry.Manifold.Submersion
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

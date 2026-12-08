@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEve
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 public section
 

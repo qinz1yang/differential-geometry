@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdVali
 public import DifferentialGeometry.Geometry.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidityCore
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

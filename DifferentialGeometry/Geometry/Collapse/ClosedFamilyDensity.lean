@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidity
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

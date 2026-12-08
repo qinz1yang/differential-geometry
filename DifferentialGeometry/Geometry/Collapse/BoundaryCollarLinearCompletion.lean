@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspReq
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

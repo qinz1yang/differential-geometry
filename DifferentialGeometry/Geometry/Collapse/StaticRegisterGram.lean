@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticBounds
 public import DifferentialGeometry.Analysis.InnerProductSpace.PlanarFrame
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

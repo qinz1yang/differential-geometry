@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
 public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnesses
 import all Mathlib.Geometry.Manifold.Submersion
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

@@ -13,6 +13,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackOne
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 
