@@ -9,7 +9,6 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturba
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Coefficient.L2JetBound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.SmoothCoreIdentification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SecondOrder
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Lifting.LowerScaleCoefficientBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Coefficient.DimensionBound
 public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
 public import Mathlib.Algebra.Order.GroupWithZero.Basic

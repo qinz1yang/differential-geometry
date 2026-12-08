@@ -9,6 +9,8 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Residua
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.CoefficientBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.DerivativePairingBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.CoefficientBounds
 
 @[expose] public section
 

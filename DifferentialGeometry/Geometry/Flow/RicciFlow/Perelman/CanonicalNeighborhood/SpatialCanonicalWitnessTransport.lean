@@ -15,7 +15,6 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
 public import DifferentialGeometry.Topology.Diffeomorph.Partial
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ParabolicRescalingReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelCoveringBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.Defs
 public import DifferentialGeometry.Geometry.Measure.LocalIsometry
