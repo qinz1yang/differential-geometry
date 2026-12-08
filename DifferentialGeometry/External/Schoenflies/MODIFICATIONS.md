@@ -319,3 +319,9 @@ Declaration headers re-expressed for the new API, with the same statement (a ren
 - `StripConstants.lean`, `trimmed(+noncomputable)`
 Statements whose meaning changes: none. Original copyright, license headers, NOTICE and attribution are unchanged.
 
+### 2026-12-08 — structure parameters that no field uses (rc7)
+
+Unused structure parameters are removed (owner decision 2026-12-08); call sites drop the argument. No statement changes meaning.
+- `CrosscutExists.lean`, `exists_isCycleCrosscut`: the argument `v` of `IsCycleCrosscut` dropped
+- `OuterChain.lean`, `IsCycleCrosscut`: parameter `v` removed
+- `OuterChain.lean`, `exists_spliced_cycles`: the argument `v` of `IsCycleCrosscut` dropped
