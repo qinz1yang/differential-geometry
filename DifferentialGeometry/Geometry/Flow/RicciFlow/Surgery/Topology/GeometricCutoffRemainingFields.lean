@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckFields
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapPersistence
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CapPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffGeometryReduction.Defs
 public import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
 public import DifferentialGeometry.Geometry.Neck.PrecisionMonotonicity

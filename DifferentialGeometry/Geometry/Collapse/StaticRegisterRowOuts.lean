@@ -1,9 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparisonApplications
-public import DifferentialGeometry.Geometry.Fibration.HeightComparison
-public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
-public import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeZeroComparisonApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.HeightComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimComparisonList
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 
 @[expose] public section

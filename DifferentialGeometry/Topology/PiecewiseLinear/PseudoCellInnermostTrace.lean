@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCentralTrace
-public import DifferentialGeometry.Topology.Cell.Jordan
+public import DifferentialGeometry.Topology.PiecewiseLinear.Jordan
 
 public section
 

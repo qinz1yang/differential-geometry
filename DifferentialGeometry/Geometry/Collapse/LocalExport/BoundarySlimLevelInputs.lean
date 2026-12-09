@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
-public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+public import DifferentialGeometry.Geometry.Collapse.Fibration.OriginalSlabs
 
 public section
 

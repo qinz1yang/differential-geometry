@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEd
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximationAndZeroShellSplitting
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
 public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
-public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignment
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroRawAlignment
 
 @[expose] public section
 

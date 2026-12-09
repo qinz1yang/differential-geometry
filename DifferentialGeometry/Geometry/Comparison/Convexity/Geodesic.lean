@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.UnitInterval
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-public import DifferentialGeometry.Topology.PathConvex
+public import DifferentialGeometry.Topology.Path.PathConvex
 
 @[expose] public section
 

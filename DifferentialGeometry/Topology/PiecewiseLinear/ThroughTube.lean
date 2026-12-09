@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.PrismEstimate
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionPocket
-public import DifferentialGeometry.Topology.Metric.Frontier
+public import DifferentialGeometry.Topology.MetricSpace.Frontier
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Convex.Caratheodory
@@ -34,10 +34,10 @@ public import Mathlib.Topology.MetricSpace.PartitionOfUnity
 public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.GDelta.Basic
 public import DifferentialGeometry.Analysis.Normed.Affine.AffineSubspace
-public import DifferentialGeometry.Topology.Metric.LocalHalfSpace
+public import DifferentialGeometry.Topology.MetricSpace.LocalHalfSpace
 public import DifferentialGeometry.Topology.PiecewiseLinear.Derived
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
-public import DifferentialGeometry.Topology.GeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalPathGeneralPosition
 public import DifferentialGeometry.Topology.Order.FirstExit
 public import DifferentialGeometry.Topology.Order.LastHit
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed

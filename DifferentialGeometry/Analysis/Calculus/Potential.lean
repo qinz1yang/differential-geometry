@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 public import Mathlib.Analysis.Normed.Module.Alternating.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.ParametricIntervalIntegral
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Components
 public import DifferentialGeometry.Geometry.Metric.SolutionBasic.Defs
 
 @[expose] public section

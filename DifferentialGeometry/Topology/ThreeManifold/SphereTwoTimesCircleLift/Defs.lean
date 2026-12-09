@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanThree
-public import DifferentialGeometry.Topology.StandardModel
+public import DifferentialGeometry.Topology.Manifold.ModelChange.StandardModel
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Defs
 import all Mathlib.Algebra.Group.Basic

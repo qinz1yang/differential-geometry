@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGr
 public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrix
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
-public import DifferentialGeometry.Geometry.Torus.DehnFilling
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
 public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 
 public section

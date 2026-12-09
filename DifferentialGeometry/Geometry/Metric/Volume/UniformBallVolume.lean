@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 public section
 

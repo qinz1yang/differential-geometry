@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-public import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloud
+public import DifferentialGeometry.Geometry.Collapse.Fibration.RetainedMarkerCloud
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 public import DifferentialGeometry.Topology.Support.Invariant
 

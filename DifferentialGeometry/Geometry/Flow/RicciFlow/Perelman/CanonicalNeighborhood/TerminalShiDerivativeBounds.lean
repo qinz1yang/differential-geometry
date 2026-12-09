@@ -2,8 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallBounds
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNotDeterminedByScalarAndRmNormBounds
-
-public import DifferentialGeometry.Analysis.Calculus.Limits.Basic
+public import DifferentialGeometry.Analysis.Asymptotics.Basic
 
 @[expose] public section
 

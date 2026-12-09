@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Cylinder
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
-public import DifferentialGeometry.Geometry.Curvature.RoundSphere
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.RoundSphere
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
 
 public section

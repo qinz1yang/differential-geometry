@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Mul

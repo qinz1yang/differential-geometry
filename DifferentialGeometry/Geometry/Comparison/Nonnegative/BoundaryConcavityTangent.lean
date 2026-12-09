@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
-public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
+public import DifferentialGeometry.Geometry.Geodesic.DistanceBound
 
 @[expose] public section
 

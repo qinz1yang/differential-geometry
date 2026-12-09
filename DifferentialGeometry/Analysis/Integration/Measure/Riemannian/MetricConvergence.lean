@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Convergence
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 @[expose] public section
 

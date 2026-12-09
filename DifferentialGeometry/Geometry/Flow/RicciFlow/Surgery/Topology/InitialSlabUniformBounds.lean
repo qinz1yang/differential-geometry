@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cano
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CompactCurvatureControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.ShortTimeScalarGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShortTimeScalarGeometry
 
 public section
 

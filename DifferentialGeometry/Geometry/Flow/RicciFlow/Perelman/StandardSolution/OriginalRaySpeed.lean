@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Complex.Exponential
-public import DifferentialGeometry.Analysis.Parabolic.Scaling.ScaledSpeed
+public import DifferentialGeometry.Analysis.ODE.Gronwall.ScaledSpeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SpeedBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
 public import DifferentialGeometry.Analysis.Parabolic.Energy.ClockSupportEstimate

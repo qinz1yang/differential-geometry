@@ -12,7 +12,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 
 public section
 

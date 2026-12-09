@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.PuncturedConnected
+public import DifferentialGeometry.Topology.Connected.PuncturedConnected
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 public section

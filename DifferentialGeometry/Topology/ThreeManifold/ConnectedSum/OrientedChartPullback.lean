@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SumLaws
-public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
+public import DifferentialGeometry.Topology.Manifold.Orientation.OrientedChart
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterBranchOuts
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowOuts
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidity
-public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section

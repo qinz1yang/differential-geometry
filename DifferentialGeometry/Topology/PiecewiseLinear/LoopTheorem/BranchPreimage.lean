@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceComponentTo
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
-public import DifferentialGeometry.Topology.ConvexFrontier
+public import DifferentialGeometry.Analysis.Convex.ConvexFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
 public import DifferentialGeometry.Topology.PlanarJordan.Innermost
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology

@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Convergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GramConvergence
-public import DifferentialGeometry.Geometry.Measure.Chart.GramOperator
-public import DifferentialGeometry.Geometry.Measure.Chart.Parametrization
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.GramOperator
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Parametrization
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
 @[expose] public section

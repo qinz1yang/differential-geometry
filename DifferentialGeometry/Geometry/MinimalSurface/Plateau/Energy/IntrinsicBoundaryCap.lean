@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCapRange
 public import DifferentialGeometry.Geometry.Metric.CompactSourceNeighborhood
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
-public import DifferentialGeometry.Geometry.Metric.LoopNeighborhood
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LoopNeighborhood
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 public import DifferentialGeometry.Topology.MetricSpace.BallPasting
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsom
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortConstantComparison
-public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeConstantComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 @[expose] public section

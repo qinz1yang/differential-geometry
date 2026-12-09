@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 
 public section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import DifferentialGeometry.Analysis.Integration.Interpolation.GagliardoNirenbergProduct
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.GagliardoNirenbergProduct
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.TensorRS
 import all Mathlib.Algebra.CharZero.Defs

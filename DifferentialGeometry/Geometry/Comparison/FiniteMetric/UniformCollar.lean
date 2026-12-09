@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 public import DifferentialGeometry.Geometry.Metric.UnitTangent.Compactness
-public import DifferentialGeometry.Topology.Metric.UniformMargin
+public import DifferentialGeometry.Topology.MetricSpace.UniformMargin
 
 public section
 

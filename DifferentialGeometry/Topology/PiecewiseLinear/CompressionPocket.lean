@@ -6,8 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
-public import DifferentialGeometry.Topology.BicollarLocalSide
-public import DifferentialGeometry.Topology.ClosedBallImage
+public import DifferentialGeometry.Topology.Collar.Bicollar.BicollarLocalSide
+public import DifferentialGeometry.Topology.ClosedBall.ClosedBallImage
 public import DifferentialGeometry.Topology.Connected.CompactRegion
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed

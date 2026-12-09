@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
-public import DifferentialGeometry.Geometry.Connection.Variation.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Basic
 public import DifferentialGeometry.Geometry.Coordinates.Connection.ChristoffelTensor
 public import DifferentialGeometry.Geometry.TensorField.OutputLowering
 public import DifferentialGeometry.Geometry.Metric.Family.DualityDerivative

@@ -7,8 +7,8 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.InitialData
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-public import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
-public import DifferentialGeometry.Topology.MonotoneStratification
+public import DifferentialGeometry.Topology.Connected.ConnectedCompactNeighborhood
+public import DifferentialGeometry.Topology.Order.MonotoneStratification
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.EndomorphismScalarization
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstContact
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Reaction

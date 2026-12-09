@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
-public import DifferentialGeometry.Topology.LipschitzComposition
+public import DifferentialGeometry.Topology.MetricSpace.LocallyLipschitzProdComposition
 
 public section
 

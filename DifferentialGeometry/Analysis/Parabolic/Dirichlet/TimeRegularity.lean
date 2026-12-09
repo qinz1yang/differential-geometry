@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationProduct
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeWeight
 
 public section
 

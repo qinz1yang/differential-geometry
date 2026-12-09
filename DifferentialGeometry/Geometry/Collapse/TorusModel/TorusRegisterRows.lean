@@ -1,21 +1,21 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
-public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusStageRecords
-public import DifferentialGeometry.Geometry.Fibration.StageChain
-public import DifferentialGeometry.Geometry.Fibration.StageChainBases
-public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
-public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
-public import DifferentialGeometry.Geometry.Fibration.StageChainWithAdjustmentBound
-public import DifferentialGeometry.Geometry.Fibration.SmoothCutoffTubes
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainBases
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainMarkerPlateaus
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainCircleCharts
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainWithAdjustmentBound
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SmoothCutoffTubes
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularChartFamily
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
-public import DifferentialGeometry.Geometry.Fibration.StageChainRealization
-public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
-public import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBounds
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainRealization
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEZeroFacesStandard
+public import DifferentialGeometry.Geometry.Collapse.Fibration.MarkerCutoffCoordinateBounds
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleSlimFibreProperties
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleSlimLocalTriviality
 
 public section
 

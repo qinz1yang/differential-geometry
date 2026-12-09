@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Connected.SeparatingCollarStrip
-public import DifferentialGeometry.Topology.GraphBandChart
+public import DifferentialGeometry.Topology.GraphBand.GraphBandChart
 
 public section
 

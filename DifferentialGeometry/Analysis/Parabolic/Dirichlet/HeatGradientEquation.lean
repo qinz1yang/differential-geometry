@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatInteriorRegu
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquationChart
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeWeight
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 

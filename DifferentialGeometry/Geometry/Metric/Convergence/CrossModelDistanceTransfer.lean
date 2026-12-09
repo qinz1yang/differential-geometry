@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 public section
 

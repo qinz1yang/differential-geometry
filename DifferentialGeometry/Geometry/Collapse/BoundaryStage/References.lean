@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Maps
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
-public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StagePlaneData
 
 @[expose] public section
 

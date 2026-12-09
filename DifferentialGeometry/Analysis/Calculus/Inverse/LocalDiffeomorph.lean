@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Normed.LinearMap
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractH
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortMeridianRetractH
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepCarrier
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepHeight
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorRegion

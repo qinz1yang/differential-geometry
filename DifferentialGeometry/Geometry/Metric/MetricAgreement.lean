@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 
 @[expose] public section
 

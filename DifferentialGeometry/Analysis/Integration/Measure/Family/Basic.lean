@@ -15,7 +15,7 @@ public import Mathlib.Topology.Compactness.LocallyFinite
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
 public import Mathlib.MeasureTheory.Measure.WithDensity
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FirstVariation
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
 

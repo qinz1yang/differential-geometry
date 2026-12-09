@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-public import DifferentialGeometry.Geometry.Measure.ChartVolume
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.ChartVolume
 
 @[expose] public section
 

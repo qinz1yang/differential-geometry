@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 public section
 

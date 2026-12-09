@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
 public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Metric.Measure.ChartSource
 
 @[expose] public section

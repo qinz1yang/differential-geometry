@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Thurston.FlatPrime
 public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactnessData
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectional
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.NonnegativeSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.NonnegativeClassificationProof
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 

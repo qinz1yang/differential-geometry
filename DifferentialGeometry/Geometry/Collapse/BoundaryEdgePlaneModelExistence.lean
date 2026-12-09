@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTable
-public import DifferentialGeometry.Geometry.Fibration.EdgeCloudApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeCloudApplications
 
 public section
 

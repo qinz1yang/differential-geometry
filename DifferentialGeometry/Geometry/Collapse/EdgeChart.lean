@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
-public import DifferentialGeometry.Geometry.Fibration.BorderWitness
+public import DifferentialGeometry.Geometry.Collapse.Fibration.BorderWitness
 public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
-public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeBuffer
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 public section

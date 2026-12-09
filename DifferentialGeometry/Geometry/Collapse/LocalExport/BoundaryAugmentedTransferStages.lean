@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferCloud
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
-public import DifferentialGeometry.Geometry.Fibration.EdgeGraph
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeGraph
 
 public section
 

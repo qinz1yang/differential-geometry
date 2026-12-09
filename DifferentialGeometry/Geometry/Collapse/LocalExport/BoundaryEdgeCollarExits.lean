@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
-public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircle
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeCollarCircle
 
 public section
 

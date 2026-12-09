@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
-public import DifferentialGeometry.Analysis.PDE.Quasilinear.Linearization
+public import DifferentialGeometry.Analysis.Elliptic.Linearization
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import Mathlib.Analysis.Complex.ReImTopology
 public import Mathlib.Analysis.Convex.Measure
 public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-public import DifferentialGeometry.Topology.StandardModel
+public import DifferentialGeometry.Topology.Manifold.ModelChange.StandardModel
 public import DifferentialGeometry.Geometry.Metric.Comparison.MetricEquivalence
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip

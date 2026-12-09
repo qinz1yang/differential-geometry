@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
 public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.CompactInverse
-public import DifferentialGeometry.Topology.Metric.LipschitzComposition
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzComposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointAffineUpperSupport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMinimizerCapture
@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Convex.CenteredUpperSupport
 public import DifferentialGeometry.Analysis.Convex.AffineSemiconcavity
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointLipschitz
-public import DifferentialGeometry.Topology.LipschitzSwap
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzSwap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientPoleEndpointWeakLaplacian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointLaplacianIntegrability
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.EventualLocalInequality

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Measure.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 public import DifferentialGeometry.Geometry.Metric.Gluing
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

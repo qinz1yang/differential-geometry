@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.Homeomorph.Quotient
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry

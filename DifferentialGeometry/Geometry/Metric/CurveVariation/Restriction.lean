@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
-public import DifferentialGeometry.Topology.LocalLipschitzVariation
+public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzVariation
 
 public section
 

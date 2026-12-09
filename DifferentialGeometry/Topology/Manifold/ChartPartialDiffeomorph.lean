@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 

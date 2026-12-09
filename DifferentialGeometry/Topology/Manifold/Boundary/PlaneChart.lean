@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Calculus
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas

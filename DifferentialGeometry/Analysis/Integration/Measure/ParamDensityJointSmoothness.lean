@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.MeasureTheory.Function.Jacobian
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
+public import DifferentialGeometry.Analysis.Matrix.Determinant
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
 

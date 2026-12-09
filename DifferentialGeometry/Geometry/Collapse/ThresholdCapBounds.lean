@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeCollarCircleApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseRegisterExamples
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterCore

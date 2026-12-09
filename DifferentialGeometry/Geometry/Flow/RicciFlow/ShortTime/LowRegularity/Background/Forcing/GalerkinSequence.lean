@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.TameSolutionProjection
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.Solution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Solution.Pointwise
-public import DifferentialGeometry.Analysis.Parabolic.Galerkin.ProjectedFixedPoint
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.FixedPoint.ProjectedFixedPoint
 import all Mathlib.MeasureTheory.Function.L2Space
 
 public section

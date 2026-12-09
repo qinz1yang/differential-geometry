@@ -1,11 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallImage
-public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.NoncollapsedInjectivityRadius
 public import DifferentialGeometry.Topology.Manifold.BallComplement
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
+
 public section
 
 set_option autoImplicit false

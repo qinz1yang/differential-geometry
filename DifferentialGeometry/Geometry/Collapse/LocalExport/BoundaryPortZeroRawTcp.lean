@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeetingTcp
-public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroRawAlignmentApplications
 public import DifferentialGeometry.Geometry.Collapse.Comparison
 
 public section

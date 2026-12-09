@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 @[expose] public section
 

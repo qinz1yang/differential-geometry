@@ -6,8 +6,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCus
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
-public import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
-public import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeRankTwoSubmersion
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroDomainEstimates
 public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 

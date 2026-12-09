@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Finset.Lattice.Fold
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 public import Mathlib.Order.CompletePartialOrder
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import DifferentialGeometry.Topology.Order.Interval

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFactor
 public import DifferentialGeometry.Geometry.Metric.Splitting.ProductDistance
 public import DifferentialGeometry.Topology.Manifold.AmbientSplitOrientation
 public import DifferentialGeometry.Topology.Manifold.LinearModelChange
-public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OriginalManifold
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier.OriginalManifold
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
-public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
 
 @[expose] public section
 

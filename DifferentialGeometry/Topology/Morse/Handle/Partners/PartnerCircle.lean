@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
 public import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
-public import DifferentialGeometry.Analysis.NormedSpace.OpenImageDimension
+public import DifferentialGeometry.Analysis.Normed.OpenImageDimension
 public import DifferentialGeometry.Topology.Morse.LevelLoop
 public import DifferentialGeometry.Topology.Order.FinsetBounds
 

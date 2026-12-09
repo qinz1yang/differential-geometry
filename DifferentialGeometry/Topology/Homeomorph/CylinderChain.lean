@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Order.Filter.AtTopBot.Archimedean
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
-public import DifferentialGeometry.Topology.ClosedCover
+public import DifferentialGeometry.Topology.ContinuousMap.ClosedCover
 public import DifferentialGeometry.Topology.LocallyFinite.Superlevel
 public import Mathlib.Analysis.Convolution
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier.Basic
 
 @[expose] public section
 

@@ -4,8 +4,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-public import DifferentialGeometry.Analysis.Calculus.QuadraticForm.Coercive
-public import DifferentialGeometry.Analysis.Calculus.QuadraticForm.Comparison
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Coercive
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Comparison
 import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
 
 @[expose] public section

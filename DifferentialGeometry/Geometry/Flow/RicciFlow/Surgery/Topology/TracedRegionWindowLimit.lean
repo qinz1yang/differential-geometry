@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Loca
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalarEvolutionRate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionLocalLimitDepthSchedule
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

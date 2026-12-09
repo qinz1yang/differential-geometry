@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Tactic.Linarith
-public import DifferentialGeometry.Topology.BicollaredComplement
+public import DifferentialGeometry.Topology.Collar.Bicollar.BicollaredComplement
 public import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction

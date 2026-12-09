@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientEndpoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierJoinCost
 public import Mathlib.Topology.Order.LeftRight
-public import DifferentialGeometry.Analysis.Calculus.Continuity.Sandwich
+public import DifferentialGeometry.Topology.Continuous.Sandwich
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Reparametrization
 public import DifferentialGeometry.Analysis.Integration.Integral.MovingEndpointDerivative

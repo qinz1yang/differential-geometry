@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Neck.StandardCap.Distance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
 public import DifferentialGeometry.Geometry.Neck.StandardCap.NormalizedInsertionNorm

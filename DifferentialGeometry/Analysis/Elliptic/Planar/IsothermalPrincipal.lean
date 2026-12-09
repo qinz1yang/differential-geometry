@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.DifferentialForms.PlanarPoincare
+public import DifferentialGeometry.Analysis.Elliptic.Planar.PlanarPoincare
 public import DifferentialGeometry.Analysis.Complex.Beltrami.Conformality
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoordinates
 public import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange

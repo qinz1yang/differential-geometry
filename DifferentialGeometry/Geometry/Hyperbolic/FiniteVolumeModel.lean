@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Measure.VolumeComparison
 public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalDiffeomorph
-public import DifferentialGeometry.Geometry.Riemannian.Covering
+public import DifferentialGeometry.Geometry.Metric.Comparison.Covering
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility

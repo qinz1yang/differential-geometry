@@ -1,0 +1,114 @@
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.RiemannianEDistIsometry
+public import DifferentialGeometry.Geometry.Hyperbolic.HyperbolicInverseComparison
+public import DifferentialGeometry.Topology.Manifold.Embedding
+
+public section
+
+open DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+set_option autoImplicit false
+
+noncomputable section
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Tensor.RSTensor
+open Set TopologicalSpace
+open Manifold DifferentialGeometry.RicciFlow.LongTime
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+theorem comparison
+    (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
+      ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
+        ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H)
+          (Tr' : HyperbolicTruncation H'), Tr.count ≤ Tr'.count →
+        ∀ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
+          riemannianClosedBallOf H.metric o ξ⁻¹ ⊆ U →
+          ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
+          IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
+          (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
+            Geometry.Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3) →
+          ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
+            ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
+            (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
+            ∀ p ∈ riemannianClosedBallOf H.metric o η⁻¹,
+              riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal η)
+    (hHPS01 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
+      (A : CkAtlas (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
+      ∀ (k : ℕ) (ρ ε : ℝ), 0 < ρ → 0 < ε →
+      ∃ R θ δ : ℝ, 0 < R ∧ 0 < θ ∧ 0 < δ ∧ ∃ m : ℕ, ∃ O : Set H.Carrier, IsOpen O ∧ D2 ⊆ O ∧
+        O ⊆ riemannianBallOf H.metric o R ∧
+        ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (e : H.Carrier ≃ H'.Carrier),
+          ContMDiff (𝓡 3) (𝓡 3) ∞ e → ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm →
+          (∀ p, localPullInner H'.metric e p = H.metric.inner p) →
+        ∀ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
+          riemannianBallOf H.metric o (2 * R) ⊆ U → ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
+          IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
+          (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
+            Geometry.Hyperbolic.ckErr H H'.metric 1 f j p < δ) →
+          (∀ p ∈ riemannianBallOf H.metric o R,
+            riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal θ) →
+          (∀ p ∈ O, riemannianEDistOf H.metric p (e.symm (f p)) < ENNReal.ofReal ρ) ∧
+          CkCloseInAtlas A D2 k ε (fun p => e.symm (f p)) ∧
+          e '' O ⊆ f '' (U : Set H.Carrier) ∧
+          ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun p => Function.invFunOn f U (e p)) O ∧
+          (∀ p ∈ O, riemannianEDistOf H.metric p (Function.invFunOn f U (e p)) <
+            ENNReal.ofReal ρ) ∧
+          CkCloseInAtlas A D2 k ε (fun p => Function.invFunOn f U (e p)))
+    (H : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H)
+    (A : CkAtlas (𝓡 3) H.Carrier) (D2 : Set H.Carrier) (hD2 : IsCompact D2)
+    (hD2A : D2 ⊆ A.cover) (k : ℕ) (ρ ε : ℝ) (hρ : 0 < ρ) (hε : 0 < ε) :
+    ∃ R₂ δ : ℝ, 0 < R₂ ∧ 0 < δ ∧ ∃ m : ℕ, ∃ O : Set H.Carrier, IsOpen O ∧ D2 ⊆ O ∧
+      O ⊆ riemannianBallOf H.metric H.basepoint R₂ ∧
+      ∀ {N : Type u} [TopologicalSpace N] [T2Space N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
+        [IsManifold (𝓡 3) ∞ N] (gN : SmoothRiemannianMetric (𝓡 3) N)
+        (U U' : TopologicalSpace.Opens H.Carrier) (f φ : H.Carrier → N) (y₀ : H.Carrier),
+        riemannianBallOf H.metric H.basepoint (2 * R₂ + 2) ⊆ U →
+        riemannianBallOf H.metric y₀ (8 * R₂ + 8) ⊆ U' →
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U → IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U' → IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x) →
+        f H.basepoint = φ y₀ →
+        (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R₂ + 2),
+          Geometry.Hyperbolic.ckErr H gN 1 f j p < δ) →
+        (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric y₀ (8 * R₂ + 8),
+          Geometry.Hyperbolic.ckErr H gN 1 φ j p < δ) →
+        (∀ p ∈ riemannianBallOf H.metric H.basepoint R₂, f p ∈ φ '' (U' : Set H.Carrier)) ∧
+        ∃ e : H.Carrier ≃ H.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
+          ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧ (∀ p, localPullInner H.metric e p = H.metric.inner p) ∧
+          ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun p => e.symm (Function.invFunOn φ U' (f p))) O ∧
+          (∀ p ∈ O, riemannianEDistOf H.metric p (e.symm (Function.invFunOn φ U' (f p))) <
+            ENNReal.ofReal ρ) ∧
+          CkCloseInAtlas A D2 k ε (fun p => e.symm (Function.invFunOn φ U' (f p)))
+    := by
+  obtain ⟨δ₀, R₁, hδ₀, hR₁, m₁, O, hO, hD2O, hOR, hS1⟩ :=
+    exists_isometric_equivalence_close_on_compact hHG06 hHPS01 H H.basepoint A D2 hD2 hD2A k ρ ε hρ hε
+  obtain ⟨δ, hδ, m, hS7⟩ :=
+    inverse_comparison H (2 * R₁ + 1) δ₀ m₁ (by linarith) hδ₀
+  refine ⟨2 * R₁ + 1, δ, by linarith, hδ, m, O, hO, hD2O,
+    hOR.trans (riemannianBallOf_mono H.metric H.basepoint (by linarith)), ?_⟩
+  intro N _ _ _ _ gN U U' f φ y₀ hbU hbU' hfU hfemb hφU' hφemb hbase hckf hckφ
+  let H' : FiniteVolumeHyperbolicModel.{u} := { H with basepoint := y₀ }
+  obtain ⟨hmem, hsm, hck⟩ :=
+    hS7 H' gN U U' f φ hbU hbU' hfU hfemb hφU' hφemb hbase hckf hckφ
+  refine ⟨hmem, ?_⟩
+  let V : Opens H.Carrier := ⟨riemannianBallOf H.metric H.basepoint (2 * R₁ + 1),
+    Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint _⟩
+  have hVU : V ≤ U := fun x hx =>
+    hbU (riemannianBallOf_mono H.metric H.basepoint (by linarith) hx)
+  have hemb := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_comp_invFunOn
+    f φ U V U' hVU hfemb hφemb hmem hsm
+  obtain ⟨e, he, he', hiso, hsmO, hdist, hclose, -⟩ := hS1 H Tr Tr le_rfl V
+    (fun p => Function.invFunOn φ U' (f p))
+    (riemannianBallOf_mono H.metric H.basepoint (by linarith)) hsm hemb
+    (fun j hj p hp => hck j hj p (riemannianBallOf_mono H.metric H.basepoint (by linarith) hp))
+  exact ⟨e, he, he', hiso, hsmO, hdist, hclose⟩
+
+end DifferentialGeometry.RicciFlow.LongTime

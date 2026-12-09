@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyAtSuccessor
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyExistence
-public import DifferentialGeometry.Topology.MetricSpace.RescaledBalls
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaledBalls
 
 public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Geodesic.Jacobi.FlowVariation
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.FlowVariation
 
 public section
 

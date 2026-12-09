@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
-public import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseRegularity
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FiniteJetRealization
 
 @[expose] public section

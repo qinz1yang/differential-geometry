@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Radial
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroAdaptedPhysicalTest
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroRawTcp
-public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroConstantComparison
 
 @[expose] public section
 

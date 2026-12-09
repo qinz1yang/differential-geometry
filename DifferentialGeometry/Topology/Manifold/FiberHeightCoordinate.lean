@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 
 public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ConstCurvature
 public import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison

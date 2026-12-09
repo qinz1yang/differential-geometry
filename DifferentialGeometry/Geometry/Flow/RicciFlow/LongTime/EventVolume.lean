@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolumeCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventSurvivorMap
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
 
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointNeckArmFrontier
-public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingCurve
 public import DifferentialGeometry.Topology.SphereSeparation.PathCrossing
 public import DifferentialGeometry.Topology.SphereSeparation.ProductLevels
 import all Mathlib.Algebra.Group.Basic

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import DifferentialGeometry.Topology.RelativeInterior.RelativeInteriorRemoval
 
 @[expose] public section
 

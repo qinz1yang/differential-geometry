@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Defs
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeUniqueness
 public import Mathlib.RingTheory.Finiteness.Prod
 
 public section

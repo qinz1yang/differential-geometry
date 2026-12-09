@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Smoothness.Tsum
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Tsum
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.SmoothRepresentative
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Regularity.ScalarEigenfunctionJets
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.RankZero

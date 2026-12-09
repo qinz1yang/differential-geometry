@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.IntervalIntegralMonotonicit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit.Defs
 public import DifferentialGeometry.Analysis.Calculus.IntegratedHarnackCalculus
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.LowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.LocalCostBranch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostChartLipComplete
-public import DifferentialGeometry.Geometry.Measure.ManifoldRademacher
+public import DifferentialGeometry.Analysis.Calculus.Rademacher.ManifoldRademacher
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.ParametricIntervalIntegral
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 

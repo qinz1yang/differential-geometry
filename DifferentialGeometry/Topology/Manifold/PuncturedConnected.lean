@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
-public import DifferentialGeometry.Topology.PuncturedConnected
+public import DifferentialGeometry.Topology.Connected.PuncturedConnected
 public import Mathlib.Topology.ClusterPt
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 

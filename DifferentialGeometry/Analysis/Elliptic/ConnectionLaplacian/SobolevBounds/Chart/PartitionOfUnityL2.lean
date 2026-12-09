@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.TensorPullback
 public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
 public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.OperatorNorm
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 

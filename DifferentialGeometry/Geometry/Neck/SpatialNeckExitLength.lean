@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.LocalDiffeomorphPartial
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckCurveLength
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 
 @[expose] public section

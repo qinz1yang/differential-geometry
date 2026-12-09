@@ -16,7 +16,7 @@ public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
-public import DifferentialGeometry.Topology.RegularClosed
+public import DifferentialGeometry.Topology.Sets.RegularClosedDifference
 
 public section
 

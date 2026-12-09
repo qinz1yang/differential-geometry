@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierSeamCollarReduction.Defs
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCarrierSeamCollarReduction.Defs
 public import DifferentialGeometry.Topology.ClosedBall.RadialShell
-public import DifferentialGeometry.Topology.ClosedCover
+public import DifferentialGeometry.Topology.ContinuousMap.ClosedCover
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.ParametricIntervalIntegral
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Comp

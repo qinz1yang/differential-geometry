@@ -2,10 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.StaticCap.Defs
 public import Mathlib.Topology.Constructions
-public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Neck.StandardCap.Distance
 public import DifferentialGeometry.Geometry.Metric.Comparison.RadialLipschitz
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Topology.Manifold.ImmersionRange
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientation

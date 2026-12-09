@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
-public import DifferentialGeometry.Analysis.Calculus.Complex.BranchBounds
+public import DifferentialGeometry.Analysis.Complex.BranchBounds
 
 public section
 

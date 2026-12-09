@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodes
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.AnisotropicJoint
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 public import DifferentialGeometry.Analysis.ODE.IndexForm.ConjugatePoint
 

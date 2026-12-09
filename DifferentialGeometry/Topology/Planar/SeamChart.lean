@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Analysis.Complex.Convex
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 public import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
 public import DifferentialGeometry.Topology.PlanarJordan.Regions
 public import DifferentialGeometry.Topology.PlanarJordan.LocalSides

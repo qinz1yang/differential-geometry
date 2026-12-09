@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-public import DifferentialGeometry.Analysis.Calculus.Normed.BasisBilinear
+public import DifferentialGeometry.Analysis.Normed.BasisBilinear
 
 public section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Geometry.Metric.Basic
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 
 public section
 

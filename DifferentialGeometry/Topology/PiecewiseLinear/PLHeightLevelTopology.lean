@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-public import DifferentialGeometry.Topology.ConvexFrontier
+public import DifferentialGeometry.Analysis.Convex.ConvexFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightLevels
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary

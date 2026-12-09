@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.Endomorphism
+public import DifferentialGeometry.Analysis.FiniteDimensional.Endomorphism
 public import DifferentialGeometry.Topology.Manifold.OpenImmersionPartialDiffeomorph
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

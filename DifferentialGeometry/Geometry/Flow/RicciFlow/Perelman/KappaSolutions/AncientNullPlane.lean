@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 public import DifferentialGeometry.Geometry.Operator.Gradient.Radial
 public import DifferentialGeometry.Topology.Manifold.SmallDiffeomorph
-public import DifferentialGeometry.Topology.Uniform.Evaluation
+public import DifferentialGeometry.Topology.UniformSpace.Evaluation
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Topology.UniformSpace.UniformApproximation

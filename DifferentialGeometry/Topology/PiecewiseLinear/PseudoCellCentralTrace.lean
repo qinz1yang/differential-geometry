@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellChartDisks
-public import DifferentialGeometry.Topology.Plane.Jordan
+public import DifferentialGeometry.Topology.PlanarJordan.Jordan
 
 public section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCaps
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlots
-public import DifferentialGeometry.Geometry.Fibration.StageChainERow
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainERow
 
 public section
 

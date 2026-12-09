@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimArcEndExistence
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.RowFaceGeometry
-public import DifferentialGeometry.Geometry.Collapse.SmoothCompactOneDomainComponents
+public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainComponents
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
 public import DifferentialGeometry.Geometry.Collapse.SlimEndGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimExitChoiceWithFreeEnds

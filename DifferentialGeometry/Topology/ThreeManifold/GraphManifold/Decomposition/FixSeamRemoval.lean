@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.VertexPortLayers
-public import DifferentialGeometry.Topology.ClosedUnion
+public import DifferentialGeometry.Topology.Separation.ClosedUnion
 public import DifferentialGeometry.Topology.Planar.PolygonRounding
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
 public import DifferentialGeometry.Topology.RelativeInterior

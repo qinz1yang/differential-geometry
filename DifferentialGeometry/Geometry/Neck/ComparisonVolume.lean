@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality

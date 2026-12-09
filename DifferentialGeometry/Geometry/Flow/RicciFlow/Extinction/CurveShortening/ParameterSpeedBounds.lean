@@ -1,9 +1,10 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ParameterSpeedBounds
 public import DifferentialGeometry.Analysis.ODE.ScalarParameterDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ArcLengthBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ArcLengthTensorBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParameterDerivatives
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ArcLengthTensorBounds
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ParameterDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RicciDerivativeBounds
 
 public section
@@ -89,17 +90,6 @@ theorem deriv_speed_Ioo (B : RicciBackground (I := I) (M := M) D a b)
     c hc' x t ⟨ht.1.le, htu.le⟩).1
   rw [derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 htu)] at heq
   simpa only [neg_mul] using heq
-
-omit [SigmaCompactSpace M] in
-theorem contDiff_q_slice (G : SolutionFamily (I := I) (M := M)) (c : CurveMap M)
-    {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    {t : ℝ} (ht : t ∈ J) : ContDiff ℝ ∞ (fun x => c.q G x t) := by
-  have hT := c.unitTangent_contMDiff G.metric J hc hi t ht
-  rw [contDiff_iff_contDiffAt]
-  intro x
-  exact ((c.curvatureSq_contDiff G.metric J hc hi t ht).contDiffAt).add
-    (contDiffWithinAt_univ.mp (c.contDiffWithinAt_ricciTangent_slice (G.metric t) J hc
-      (c.unitTangent G.metric) (c.unitTangent G.metric) x t ht hT hT))
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M]
   [I.Boundaryless] in

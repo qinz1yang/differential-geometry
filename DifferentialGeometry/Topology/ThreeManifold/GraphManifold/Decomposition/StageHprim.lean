@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceDisjoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModel
 public import DifferentialGeometry.Topology.Ehresmann.DiskPieceCompactDomain
-public import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
+public import DifferentialGeometry.Topology.ProperMap.FibreNeighborhood
 public import DifferentialGeometry.Topology.RelativeInterior
 
 public section

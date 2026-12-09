@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
-public import DifferentialGeometry.Analysis.Calculus.Smoothness.BanachAlgebra
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.BanachAlgebra
 public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
 
 @[expose] public section

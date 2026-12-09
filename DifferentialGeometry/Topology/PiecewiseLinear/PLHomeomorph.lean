@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 
 public section
 

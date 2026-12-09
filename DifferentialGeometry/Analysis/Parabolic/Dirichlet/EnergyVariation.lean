@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.FiniteDimension
+public import DifferentialGeometry.Analysis.Calculus.FiniteDimensional.FiniteDimension
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Galerkin
 public import DifferentialGeometry.Geometry.Metric.Family.TimeDerivative

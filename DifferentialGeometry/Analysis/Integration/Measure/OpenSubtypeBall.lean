@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 public import DifferentialGeometry.Geometry.Metric.Restriction.Ball
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

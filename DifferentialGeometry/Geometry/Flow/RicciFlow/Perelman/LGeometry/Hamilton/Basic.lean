@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.TraceDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.TerminalVariation
-public import DifferentialGeometry.Analysis.Calculus.Integration.WeightedIdentity
+public import DifferentialGeometry.Analysis.Integration.WeightedIdentity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Norm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Kinetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.ActionIntegrability

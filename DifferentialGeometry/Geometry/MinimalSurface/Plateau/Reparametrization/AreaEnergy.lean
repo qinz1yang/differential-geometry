@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Complex.RiemannMapping.InverseBounda
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Locality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.Interior
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeakJordanHomeomorphism
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.WeakJordanHomeomorphism
 public import DifferentialGeometry.Topology.LoopSpace.DiskBoundaryHomeomorphism
 
 public section

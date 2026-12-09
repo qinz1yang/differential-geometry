@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTo
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsDegrees
-public import DifferentialGeometry.Geometry.Torus.DehnFilling
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
 
 @[expose] public section
 

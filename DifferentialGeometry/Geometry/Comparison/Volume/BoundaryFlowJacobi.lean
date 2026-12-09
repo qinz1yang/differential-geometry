@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Geodesic.Jacobi.FlowVariation
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.FlowVariation
 public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Geometry.Manifold.IntegralCurve.Transform

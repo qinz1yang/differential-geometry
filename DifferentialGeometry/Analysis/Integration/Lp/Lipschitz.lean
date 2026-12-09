@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Rademacher
 public import DifferentialGeometry.Analysis.Integration.Lp.FiniteCover
 public import DifferentialGeometry.Analysis.Integration.Lp.BoundedLinearPairing
 public import DifferentialGeometry.Analysis.Calculus.Derivative.WeakIdentification
-public import DifferentialGeometry.Topology.LocallyLipschitzOperations
+public import DifferentialGeometry.Topology.MetricSpace.LocallyLipschitzOperations
 public import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 
 public section

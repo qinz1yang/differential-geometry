@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

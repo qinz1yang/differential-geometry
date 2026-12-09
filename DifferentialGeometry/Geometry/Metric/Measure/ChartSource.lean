@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Restrict
 public import Mathlib.Topology.Compactness.Lindelof
 public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.OrientedCurvatureAtlas
-public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OrientedContDiffAtlas
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier.OrientedContDiffAtlas
 
 public section
 

@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.LocallyFiniteSeparation
+public import DifferentialGeometry.Topology.LocallyFinite.LocallyFiniteSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
 
 public section

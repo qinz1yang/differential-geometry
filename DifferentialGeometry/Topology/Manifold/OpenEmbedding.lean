@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 
 @[expose] public section
 

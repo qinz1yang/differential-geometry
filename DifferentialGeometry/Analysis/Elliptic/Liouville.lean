@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Conformal.Liouville
+public import DifferentialGeometry.Analysis.Elliptic.LiouvilleIntegralIdentity
 
 public section
 

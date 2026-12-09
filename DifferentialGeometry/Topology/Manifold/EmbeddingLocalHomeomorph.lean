@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 
 public section
 

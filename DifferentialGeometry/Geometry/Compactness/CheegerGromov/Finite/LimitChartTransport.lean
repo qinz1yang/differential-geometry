@@ -29,7 +29,7 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
 public import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier.Basic
 
 @[expose] public section
 

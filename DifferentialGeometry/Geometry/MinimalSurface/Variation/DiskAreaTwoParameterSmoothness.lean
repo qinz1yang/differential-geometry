@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierMajorant
 public import DifferentialGeometry.Geometry.Measure.Area.Positivity
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDerivative
 public import DifferentialGeometry.Geometry.Measure.Area.Pullback
-public import DifferentialGeometry.Analysis.Integration.ParametricIntegral
+public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.ParametricIntegral
 
 public section
 

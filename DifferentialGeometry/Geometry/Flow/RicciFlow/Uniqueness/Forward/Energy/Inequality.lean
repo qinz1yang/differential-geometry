@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.IntegrationByParts
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
-public import DifferentialGeometry.Analysis.Integration.Riemannian.Energy
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Energy
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.BilinearFormBounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 

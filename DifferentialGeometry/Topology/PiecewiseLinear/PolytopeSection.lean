@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.ConvexLevelSet
+public import DifferentialGeometry.Analysis.Convex.ConvexLevelSet
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology

@@ -5,7 +5,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-public import DifferentialGeometry.Topology.CylinderBoundarySide
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CylinderBoundarySide
 
 public section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
 public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
 public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
-public import DifferentialGeometry.Topology.ProperlyDiscontinuousAction
+public import DifferentialGeometry.Topology.GroupAction.ProperlyDiscontinuousAction
 public import DifferentialGeometry.Topology.GroupAction.Quotient
 import all DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 public import DifferentialGeometry.Geometry.Operator.Tensor.CoefficientReindexing
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
-public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basic
 
 @[expose] public section
 

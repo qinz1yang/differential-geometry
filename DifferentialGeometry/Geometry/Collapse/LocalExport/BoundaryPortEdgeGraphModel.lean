@@ -3,8 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEdgeModelTags
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
-public import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
-public import DifferentialGeometry.Geometry.Fibration.BlockGraph
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ModelMarkerPlanes
+public import DifferentialGeometry.Geometry.Collapse.Fibration.BlockGraph
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Bounds
 public import DifferentialGeometry.Topology.FiniteSet
 

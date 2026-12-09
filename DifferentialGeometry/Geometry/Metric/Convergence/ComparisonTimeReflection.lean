@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 @[expose] public section
 

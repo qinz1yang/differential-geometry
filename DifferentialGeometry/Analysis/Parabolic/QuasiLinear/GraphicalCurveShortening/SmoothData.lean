@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurve
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Uniqueness
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
-public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.ParametricFTC
+public import DifferentialGeometry.Analysis.Integration.IntervalIntegral.ParametricFTC
 public import DifferentialGeometry.Analysis.Sobolev.Time.FundamentalTheorem
 public import Mathlib.Analysis.Calculus.FDeriv.WithLp
 

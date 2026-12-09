@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Model
 public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
 public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
-public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basic
 
 @[expose] public section
 

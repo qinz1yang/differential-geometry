@@ -38,7 +38,7 @@ public import Mathlib.Tactic
 public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.Diffeomorph.IntervalGerm
-public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 public import DifferentialGeometry.Topology.ThreeManifold.CutCap

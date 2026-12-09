@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HeatTest
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Coordinates
-public import DifferentialGeometry.Topology.LocallyUniformConvergence
+public import DifferentialGeometry.Topology.UniformConvergence.LocallyUniformConvergence
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section

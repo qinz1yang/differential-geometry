@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactnessData
 public import DifferentialGeometry.Geometry.Curvature.SectionalBoundedBelowStandard
-public import DifferentialGeometry.Geometry.Curvature.Sphere.RoundMetricNonnegative
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.RoundMetricNonnegative
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
 public import DifferentialGeometry.Geometry.Curvature.SectionalBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SectionalLimitReturn

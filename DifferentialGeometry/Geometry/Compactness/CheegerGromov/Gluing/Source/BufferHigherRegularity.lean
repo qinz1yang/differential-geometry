@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Endpoint
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Comparison
 
 public section

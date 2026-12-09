@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTowerNonempty
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 
 public section
 

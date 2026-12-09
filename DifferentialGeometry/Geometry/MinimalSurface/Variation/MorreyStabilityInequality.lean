@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.RegularStabilityInequality
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

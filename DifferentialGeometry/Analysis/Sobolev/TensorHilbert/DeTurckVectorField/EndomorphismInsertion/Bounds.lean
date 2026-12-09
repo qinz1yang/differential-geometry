@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.CovariantDerivative
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.L2Jet.RaisedKoszulNorm
-public import DifferentialGeometry.Analysis.Integration.Interpolation.GagliardoNirenbergProduct
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.GagliardoNirenbergProduct
 
 public section
 

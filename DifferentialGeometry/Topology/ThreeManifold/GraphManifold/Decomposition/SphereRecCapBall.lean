@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
-public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.Endomorphism
+public import DifferentialGeometry.Analysis.FiniteDimensional.Endomorphism
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionBallFace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedPieces

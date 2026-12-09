@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLanding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionExistence
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageGlobal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStage
-public import DifferentialGeometry.Topology.Connectedness.Components
+public import DifferentialGeometry.Topology.Connected.EmbeddingComponents
 
 public section
 

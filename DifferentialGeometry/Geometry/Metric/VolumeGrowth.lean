@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
 
 @[expose] public section

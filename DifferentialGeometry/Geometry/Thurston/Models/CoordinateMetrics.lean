@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Thurston.Atlas
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 public import DifferentialGeometry.Geometry.Metric.Construction.Coframe
 public import Mathlib.Topology.Compactness.LocallyCompact
-public import DifferentialGeometry.Geometry.Metric.Homogeneous
+public import DifferentialGeometry.Geometry.Thurston.Homogeneous
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 public import DifferentialGeometry.Geometry.Thurston.Models
 

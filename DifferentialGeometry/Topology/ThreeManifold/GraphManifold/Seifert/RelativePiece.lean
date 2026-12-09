@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
-public import DifferentialGeometry.Topology.ThreeManifold.Seifert.LocalModels
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LocalModels
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup

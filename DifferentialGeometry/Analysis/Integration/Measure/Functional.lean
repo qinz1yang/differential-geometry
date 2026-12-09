@@ -24,7 +24,7 @@ public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ClosedUnion
+public import DifferentialGeometry.Topology.Separation.ClosedUnion
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Tactic.FinCases
 

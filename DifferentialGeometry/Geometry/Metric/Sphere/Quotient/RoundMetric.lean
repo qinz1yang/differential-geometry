@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Cover
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveCover
-public import DifferentialGeometry.Topology.StandardModel
+public import DifferentialGeometry.Topology.Manifold.ModelChange.StandardModel
 
 @[expose] public section
 

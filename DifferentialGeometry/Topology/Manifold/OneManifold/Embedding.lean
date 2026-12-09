@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.Handle.Manifold
 
 public section

@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
 public import DifferentialGeometry.Topology.Morse.Defs
-public import DifferentialGeometry.Analysis.Calculus.BumpFunction.TwoCenter
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.TwoCenter
 
 @[expose] public section
 

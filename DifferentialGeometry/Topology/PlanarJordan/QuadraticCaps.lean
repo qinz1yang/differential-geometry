@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.FiberwiseHomeomorph
+public import DifferentialGeometry.Topology.Homeomorph.FiberwiseHomeomorph
 public import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
 public import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
 

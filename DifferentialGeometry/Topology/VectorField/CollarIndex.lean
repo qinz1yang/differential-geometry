@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.LocalDegree.DomainComposition
 public import DifferentialGeometry.Topology.LocalDegree.Product
 public import DifferentialGeometry.Topology.LocalDegree.TriangularCoordinateLinear
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 public import DifferentialGeometry.Topology.VectorField.CollarLinearization
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Normed.Matrix.CovectorBilinear
+public import DifferentialGeometry.Analysis.Matrix.CovectorBilinear
 public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
 @[expose] public section

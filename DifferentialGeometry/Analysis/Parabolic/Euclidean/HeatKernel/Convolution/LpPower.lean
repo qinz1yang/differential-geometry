@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.SpecialFunctions.Gaussian.Lp
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Lp
 public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Cancellation
 

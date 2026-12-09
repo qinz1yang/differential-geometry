@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianDensi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineTimeReversal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTimeChartRegularity
-public import DifferentialGeometry.Topology.LocallyLipschitzOperations
+public import DifferentialGeometry.Topology.MetricSpace.LocallyLipschitzOperations
 
 @[expose] public section
 

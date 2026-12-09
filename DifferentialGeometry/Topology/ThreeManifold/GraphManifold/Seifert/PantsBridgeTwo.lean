@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
-public import DifferentialGeometry.Analysis.Calculus.Complex.ArctanDerivative
+public import DifferentialGeometry.Analysis.Complex.ArctanDerivative
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCollars
 public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan

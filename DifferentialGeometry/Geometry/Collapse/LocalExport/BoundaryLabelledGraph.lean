@@ -6,8 +6,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfa
 public import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-public import DifferentialGeometry.Geometry.Fibration.StageChain
-public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainWitness
 
 public section
 

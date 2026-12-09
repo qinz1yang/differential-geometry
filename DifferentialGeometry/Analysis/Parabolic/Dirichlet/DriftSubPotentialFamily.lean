@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.DenseExtension
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.DenseExtension
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.DriftSubPotential

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
 public import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.ContinuousLinearMap
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 public import DifferentialGeometry.Topology.Manifold.LinearModelChange
-public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.DerivativeOrders
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier.DerivativeOrders
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Order.ENatWithTop

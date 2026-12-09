@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Product
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SimplyConnectedSpaceForm
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.ParallelLineSplitting
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
-public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.DevelopingMap
+public import DifferentialGeometry.Geometry.Thurston.SphereLine.DevelopingMap
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

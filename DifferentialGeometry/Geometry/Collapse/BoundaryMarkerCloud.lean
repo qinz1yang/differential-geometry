@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlo
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
-public import DifferentialGeometry.Geometry.Metric.ProjectedMarkerCloud
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ProjectedMarkerCloud
 
 @[expose] public section
 

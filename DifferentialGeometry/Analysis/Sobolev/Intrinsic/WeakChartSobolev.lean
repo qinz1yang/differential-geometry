@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
 public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul

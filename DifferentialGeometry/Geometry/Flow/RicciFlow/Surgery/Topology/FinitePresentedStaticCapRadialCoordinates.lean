@@ -3,7 +3,7 @@ module
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCapWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
-public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.ThreeManifold.LocallyPathConnected
 import all Mathlib.Algebra.Group.Action.Units
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs

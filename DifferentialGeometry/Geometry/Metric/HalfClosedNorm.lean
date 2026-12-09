@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 public import DifferentialGeometry.Geometry.Metric.HalfClosedJets
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
-public import DifferentialGeometry.Topology.ClosureSupremum
+public import DifferentialGeometry.Topology.Order.ClosureSupremum
 
 @[expose] public section
 

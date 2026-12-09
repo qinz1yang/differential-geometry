@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicClosedRange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepExterior
 
 @[expose] public section

@@ -4,7 +4,7 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SpatialMinimum
-public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.AdditiveCost
+public import DifferentialGeometry.Analysis.Calculus.Variation.AdditiveCost
 public import DifferentialGeometry.Analysis.Combinatorics.FinInterval
 public import DifferentialGeometry.Analysis.Integration.Integral.WeightedFamilyLimit
 public import DifferentialGeometry.Analysis.Integration.WeightedActionPartition

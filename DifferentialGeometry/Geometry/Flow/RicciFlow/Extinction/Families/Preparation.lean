@@ -3,11 +3,11 @@ module
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import DifferentialGeometry.Analysis.Calculus.DyadicVelocity
-public import DifferentialGeometry.Analysis.Calculus.IteratedDeriv.Composition
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Composition
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Seam
 public import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.Product
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 public import DifferentialGeometry.Geometry.Metric.ShortGeodesic
 public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
@@ -17,6 +17,7 @@ public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 
 @[expose] public section
 

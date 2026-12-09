@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
-public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeComparisonList
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
-public import DifferentialGeometry.Geometry.Fibration.StageTargets
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageTargets
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
 
 @[expose] public section

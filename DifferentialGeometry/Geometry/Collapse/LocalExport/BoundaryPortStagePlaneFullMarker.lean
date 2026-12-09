@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortModelMarkerPlanes
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStagePlaneTypes
-public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StagePlaneFullMarker
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 public section

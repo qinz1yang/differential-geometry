@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Integration.EntropyJensen
+public import DifferentialGeometry.Analysis.Integration.Entropy.EntropyJensen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.GradientIdentities
 public import Mathlib.Geometry.Manifold.Algebra.Structures
 

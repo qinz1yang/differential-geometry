@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 public section
 

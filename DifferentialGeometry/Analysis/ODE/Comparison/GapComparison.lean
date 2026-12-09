@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
-public import DifferentialGeometry.Analysis.Calculus.Comparison.DiniIntegral
+public import DifferentialGeometry.Analysis.ODE.Comparison.DiniIntegral
 
 public section
 

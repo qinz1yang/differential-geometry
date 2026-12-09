@@ -21,7 +21,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegiona
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimFibreDiffeomorph
-public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+public import DifferentialGeometry.Geometry.Collapse.Fibration.OriginalSlabs
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelStandard
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreConnected

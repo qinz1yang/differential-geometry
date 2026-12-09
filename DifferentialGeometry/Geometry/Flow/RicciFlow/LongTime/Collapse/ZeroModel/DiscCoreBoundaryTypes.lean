@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Zer
 public import DifferentialGeometry.Topology.VectorBundle.DiscBundle.Scaling
 public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceTypes
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
+public import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusZeroModel
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreClosedCell
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrameApplications
 public import DifferentialGeometry.Topology.VectorBundle.TrivialProdDiffeomorph

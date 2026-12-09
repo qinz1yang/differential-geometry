@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
-public import DifferentialGeometry.Topology.Fiber.Preimage
-public import DifferentialGeometry.Topology.Connectedness.Components
+public import DifferentialGeometry.Topology.Subtype.Preimage
+public import DifferentialGeometry.Topology.Connected.EmbeddingComponents
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageGlobal
 

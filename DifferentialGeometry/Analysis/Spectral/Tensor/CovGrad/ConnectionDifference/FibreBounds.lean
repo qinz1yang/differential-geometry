@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturba
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedCovariantTwoTensor
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.KoszulSecondCovariantDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.KoszulCovariantDerivative
-public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Parseval
 public import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
 import all Mathlib.Algebra.CharZero.Defs

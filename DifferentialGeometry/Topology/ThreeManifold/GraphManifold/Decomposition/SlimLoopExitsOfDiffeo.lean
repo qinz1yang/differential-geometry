@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Connected.OpenMap
 public import DifferentialGeometry.Topology.Manifold.Submersion.CircleFiber
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Diffeomorph
 public import DifferentialGeometry.Geometry.Manifold.Diffeomorphism
-public import DifferentialGeometry.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothEmbedding
 
 @[expose] public section
 

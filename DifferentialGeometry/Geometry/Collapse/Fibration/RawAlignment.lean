@@ -1,0 +1,348 @@
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingOverlapComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ActiveSupportBound
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+section RealLine
+
+variable (Y : Type*) [MetricSpace Y]
+
+private theorem realProdFinOneIsometry_apply_fst (z : WithLp 2 (ℝ × Y)) :
+    (realProdFinOneIsometry Y z).fst = EuclideanSpace.single 0 z.fst := rfl
+
+end RealLine
+
+theorem pair {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j : ℕ}
+    (hj : 1 ≤ j) (hj2 : j ≤ 2) :
+    ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∀ C : ℝ, 0 ≤ C → ∃ η : ℝ, 0 < η ∧
+    ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+      [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X),
+      (∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) →
+      ∀ (pi pj : X) (ri rj : ℝ) (hri : 0 < ri) (hrj : 0 < rj),
+      (1 / 2 : ℝ) ≤ rj / ri → rj / ri ≤ 2 → dist pi pj ≤ C * ri →
+      (∀ y, dist y pi < σ⁻¹ * ri → SectionalBoundedBelowAt g y (-(σ * (ri ^ 2)⁻¹))) →
+      (¬ ∃ (W : Type) (mW : MetricSpace W), letI _w := mW
+        ∃ w : W, Nonempty (@KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin (2 + 1)) × W))
+          (mX.rescale ri⁻¹ (inv_pos.mpr hri)) _ pi (WithLp.toLp 2 (0, w)) ν)) →
+      ∀ (A B : Type) [MetricSpace A] [MetricSpace B] (a₀ : A) (b₀ : B) {ε₁ ε₂ : ℝ},
+      ε₁ ≤ η → 3 * ε₂ ≤ σ →
+      ∀ (φ : @KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin j) × A))
+          (mX.rescale rj⁻¹ (inv_pos.mpr hrj)) _ pj (WithLp.toLp 2 (0, a₀)) ε₁)
+        (ψ : @KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin 2) × B))
+          (mX.rescale ri⁻¹ (inv_pos.mpr hri)) _ pi (WithLp.toLp 2 (0, b₀)) ε₂),
+      ∃ Λ : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin j),
+        Λ.comp (ContinuousLinearMap.adjoint Λ) = ContinuousLinearMap.id ℝ _ ∧
+        ∀ x, dist x pi < 1000 * ri →
+          ‖(rj / ri) • (@KleinerLottApprox.toFun X _ (mX.rescale rj⁻¹ (inv_pos.mpr hrj)) _ _ _ _
+              φ x).fst -
+            Λ (@KleinerLottApprox.toFun X _ (mX.rescale ri⁻¹ (inv_pos.mpr hri)) _ _ _ _ ψ x).fst -
+            (rj / ri) • (@KleinerLottApprox.toFun X _ (mX.rescale rj⁻¹ (inv_pos.mpr hrj)) _ _ _ _
+              φ pi).fst‖ < E₀ := by
+  have hjpos : (0 : ℝ) < 1 + 24 * j := by positivity
+  set τ : ℝ := min (1 / 4004) (E₀ / (4 * (1 + 24 * j))) with hτdef
+  have hτ : 0 < τ := lt_min (by norm_num) (by positivity)
+  have hτ1 : τ ≤ 1 / 4004 := min_le_left _ _
+  have hτE : τ ≤ E₀ / (4 * (1 + 24 * j)) := min_le_right _ _
+  have hjR : (j : ℝ) ≤ 2 := by exact_mod_cast hj2
+  have ha : 20 * (j : ℝ) * τ ≤ 1001 := by nlinarith
+  have ha2 : 2 * (1001 : ℝ) ≤ τ⁻¹ := by
+    rw [le_inv_comm₀ (by norm_num) hτ]
+    linarith
+  have hbud : 2 * (1 + 24 * (j : ℝ)) * τ < E₀ := by
+    have h := mul_le_mul_of_nonneg_left hτE (by positivity : (0 : ℝ) ≤ 2 * (1 + 24 * j))
+    have h' : 2 * (1 + 24 * (j : ℝ)) * (E₀ / (4 * (1 + 24 * j))) = E₀ / 2 := by
+      field_simp
+      ring
+    linarith
+  obtain ⟨σ₀, hσ₀, hσ₀1, hprop⟩ :=
+    exists_scaled_raw_coisometry_parameter_riemannian.{0} (E := E3) (H := E3)
+      (I := 𝓘(ℝ, E3)) hj hj2 (by simp) hτ (by linarith) hν hν1 (by norm_num : (0 : ℝ) < 1001)
+      ha ha2
+  refine ⟨min σ₀ (1 / 1000), lt_min hσ₀ (by norm_num), min_le_right _ _, fun C hC => ?_⟩
+  obtain ⟨η, hη, hη'⟩ := hprop C hC
+  refine ⟨η, hη, ?_⟩
+  intro X mX _ _ _ g hmetric pi pj ri rj hri hrj hs1 hs2 hd hsec hno A B _ _ a₀ b₀ ε₁ ε₂ hε₁
+    hε₂ φ ψ
+  have hσ : min σ₀ (1 / 1000) ≤ σ₀ := min_le_left _ _
+  have hs : 0 < rj / ri := div_pos hrj hri
+  have hmetR : ∀ a b, riemannianEDistOf (scaleMetric (ri⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g)
+      a b = ENNReal.ofReal (@dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist a b) :=
+    riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hri
+  have hcR : @CompleteSpace X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toUniformSpace :=
+    (mX.rescale_completeSpace_iff ri⁻¹ (inv_pos.mpr hri)).mpr complete_of_compact
+  have hsecR : ∀ y ∈ @ball X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toPseudoMetricSpace pi σ₀⁻¹,
+      SectionalBoundedBelowAt (scaleMetric (ri⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g) y
+        (-σ₀) := by
+    intro y hy
+    have hy' : dist y pi < (min σ₀ (1 / 1000))⁻¹ * ri := by
+      have h1 : @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist y pi < σ₀⁻¹ := hy
+      rw [MetricSpace.rescale_dist] at h1
+      have h2 : dist y pi < σ₀⁻¹ * ri := by
+        rw [inv_mul_lt_iff₀ hri] at h1
+        linarith
+      have h3 : σ₀⁻¹ ≤ (min σ₀ (1 / 1000))⁻¹ := inv_anti₀ (lt_min hσ₀ (by norm_num)) hσ
+      nlinarith
+    apply (SectionalBoundedBelowAt.scaleMetric_iff (pow_pos (inv_pos.mpr hri) 2)).mpr
+    refine (hsec y hy').mono ?_
+    rw [inv_pow]
+    have hr2 : 0 < (ri ^ 2)⁻¹ := by positivity
+    nlinarith
+  have hm : (mX.rescale ri⁻¹ (inv_pos.mpr hri)).rescale (rj / ri)⁻¹ (inv_pos.mpr hs) =
+      mX.rescale rj⁻¹ (inv_pos.mpr hrj) :=
+    MetricSpace.rescale_inv_ratio mX hri hrj
+  obtain ⟨φ', hφ'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_kleinerLott_of_metric_eq hm.symm φ
+  have hdR : @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist pi pj ≤ C := by
+    rw [MetricSpace.rescale_dist, inv_mul_le_iff₀ hri]
+    linarith
+  obtain ⟨Λ, hΛ, hal⟩ := @hη' X (mX.rescale ri⁻¹ (inv_pos.mpr hri)) _ _ _ hcR
+    (scaleMetric (ri⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g) hmetR pi hsecR hno A B _ _ a₀ b₀
+    pj ε₁ ε₂ (rj / ri) hs hs1 hs2 hdR hε₁ (by linarith) φ' ψ
+  refine ⟨Λ, hΛ, fun x hx => ?_⟩
+  have hε₂pos := @KleinerLottApprox.error_pos X _ (mX.rescale ri⁻¹ (inv_pos.mpr hri)) _ _ _ _ ψ
+  have hxR : @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist x pi < 1000 := by
+    rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hri]
+    linarith
+  have hxτ : x ∈ @ball X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toPseudoMetricSpace pi τ⁻¹ := by
+    change @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist x pi < τ⁻¹
+    linarith
+  have hxψ : x ∈ @ball X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toPseudoMetricSpace pi ε₂⁻¹ := by
+    change @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist x pi < ε₂⁻¹
+    have h1 : (3000 : ℝ) ≤ ε₂⁻¹ := by
+      rw [le_inv_comm₀ (by norm_num) hε₂pos]
+      have := min_le_right σ₀ (1 / 1000)
+      linarith
+    linarith
+  have hψx := @KleinerLottApprox.norm_euclidean_fst_le X B (mX.rescale ri⁻¹ (inv_pos.mpr hri)) _
+    pi b₀ 2 ε₂ ψ x hxψ
+  have hmain := hal x hxτ (by
+    have : ε₂ ≤ 1 := by have := min_le_right σ₀ (1 / 1000); linarith
+    linarith)
+  rw [congrFun hφ' x, congrFun hφ' pi] at hmain
+  exact lt_of_le_of_lt hmain hbud
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+
+section Raw
+
+open Classical in
+def circleRaw
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (j : X) : X → ℝ² :=
+  if hj : j ∈ P.circle.centres then fun x =>
+    letI := (P.circleAdapted j hj).instY
+    (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
+      (P.circleAdapted j hj).split x).fst
+  else 0
+
+open Classical in
+def slimRawFirstCoord (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+    (j : X) : X → ℝ :=
+  if hj : j ∈ L.slim.centres then fun x =>
+    letI := (L.slim.centre j hj).instZ
+    (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
+      (L.slim.centre j hj).split x).fst
+  else 0
+
+open Classical in
+def edgeRaw (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+    (j : X) : X → ℝ :=
+  if hj : j ∈ L.edge.centres then
+    let C := L.edge.chart j hj
+    let hMc : CompleteSpace X := complete_of_compact
+    letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
+    letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
+      radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    letI : CompleteSpace X :=
+      (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
+    letI := C.instY
+    fun x => (C.split.toFun x).fst
+  else 0
+
+theorem exists_edge_split
+    (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
+    (hj : j ∈ L.edge.centres) :
+    ∃ (Y : Type) (mY : MetricSpace Y), letI _y := mY
+      ∃ q : Y, ∃ f : @KleinerLottApprox X (WithLp 2 (ℝ × Y))
+          (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j (WithLp.toLp 2 (0, q)) b,
+        ∀ x, (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
+          f x).fst = edgeRaw L j x := by
+  have hcen := L.edge.chart_center j hj
+  unfold edgeRaw
+  rw [dite_eq_left hj]
+  let C := L.edge.chart j hj
+  let hMc : CompleteSpace X := complete_of_compact
+  let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+  let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+  let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
+  let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
+    radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+  let kR : CompleteSpace X :=
+    (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
+  have hcen' : C.center = j := hcen
+  let _ := C.instY
+  obtain ⟨f, hf⟩ := KleinerLottApprox.exists_of_basepoint_eq hcen' C.split
+  exact ⟨C.Y, C.instY, C.q, f, fun x => by rw [hf]⟩
+
+theorem circleRaw_eq_fst_split
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {j : X} (hj : j ∈ P.circle.centres) (x : X) :
+    circleRaw P j x = letI := (P.circleAdapted j hj).instY
+      (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
+        (P.circleAdapted j hj).split x).fst := by
+  unfold circleRaw
+  rw [dite_eq_left hj]
+
+theorem slimRawFirstCoord_eq_fst_split (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+    {j : X} (hj : j ∈ L.slim.centres) (x : X) :
+    slimRawFirstCoord L j x = letI := (L.slim.centre j hj).instZ
+      (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
+        (L.slim.centre j hj).split x).fst := by
+  unfold slimRawFirstCoord
+  rw [dite_eq_left hj]
+
+end Raw
+
+omit [CompactSpace X] in
+theorem circle_no_three (Cf : CircleFamily 𝓘(ℝ, E3) X ρ hρ β) {i : X}
+    (hi : i ∈ Cf.centres) {ν : ℝ} (hν : 3 * ν ≤ β 3) (hβ3 : β 3 < 1) :
+    ¬ ∃ (W : Type) (mW : MetricSpace W), letI _w := mW
+      ∃ w : W, Nonempty (@KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin (2 + 1)) × W))
+        (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ i (WithLp.toLp 2 (0, w)) ν) := by
+  rintro ⟨W, mW, w, ⟨f⟩⟩
+  have hrank : scaledSplittingRank ρ hρ β i = ((2 : Fin 4) : ℕ) := Cf.centres_subset hi
+  have h := (scaledSplittingRank_eq_iff.mp hrank).2.2 3 (by decide) le_rfl
+  exact h ⟨W, mW, w, ⟨@KleinerLottApprox.weaken X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i)))
+    _ _ _ _ _ _ f hν hβ3⟩⟩
+
+theorem sectional
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ ≤ 1) (hL : σ⁻¹ ≤ Lmax) (i : X) :
+    ∀ y, dist y i < σ⁻¹ * ρ i → SectionalBoundedBelowAt g y (-(σ * (ρ i ^ 2)⁻¹)) := by
+  intro y hy
+  have h := P.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hL i y (by rw [mem_ball]; exact hy)
+  refine h.mono ?_
+  have hri := hρ i
+  have he : ((σ⁻¹ * ρ i) ^ 2)⁻¹ = σ ^ 2 * (ρ i ^ 2)⁻¹ := by
+    field_simp
+  rw [he]
+  have hr2 : 0 < (ρ i ^ 2)⁻¹ := by positivity
+  nlinarith [mul_nonneg (mul_nonneg hσ.le hr2.le) (sub_nonneg.mpr hσ1)]
+
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
+
+theorem exists_raw_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
+    ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
+    ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+      [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+      {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+      {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
+      {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+      (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+        V),
+      0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
+      4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
+      3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 2 ≤ η₂ → β 1 ≤ η₁ → b ≤ η₁ → σ⁻¹ ≤ Lmax →
+      ∀ i ∈ P.circle.centres,
+        (∀ j ∈ P.circle.centres, (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
+          ∃ A : ℝ² →L[ℝ] ℝ², A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
+            ∀ x, dist x i < 1000 * ρ i →
+              ‖(ρ j / ρ i) • circleRaw P j x - A (circleRaw P i x) -
+                (ρ j / ρ i) • circleRaw P j i‖ < E₀) ∧
+        (∀ j ∈ P.slim.centres, (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
+          ∃ A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1),
+            A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
+            ∀ x, dist x i < 1000 * ρ i →
+              ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j x) -
+                A (circleRaw P i x) -
+                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
+                E₀) ∧
+        ∀ j ∈ P.edge.centres, (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
+          ∃ A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1),
+            A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
+            ∀ x, dist x i < 1000 * ρ i →
+              ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j x) -
+                A (circleRaw P i x) -
+                (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ <
+                E₀ := by
+  obtain ⟨σ₂, hσ₂, hσ₂1, h2⟩ := pair hE hν hν1 (j := 2) one_le_two le_rfl
+  obtain ⟨σ₁, hσ₁, hσ₁1, h1⟩ := pair hE hν hν1 (j := 1) le_rfl one_le_two
+  obtain ⟨η₂, hη₂, hk2⟩ := h2 214 (by norm_num)
+  refine ⟨min σ₁ σ₂, lt_min hσ₁ hσ₂, (min_le_right _ _).trans hσ₂1, η₂, hη₂, fun Δ hΔ => ?_⟩
+  obtain ⟨η₁, hη₁, hk1⟩ := h1 (10 + 2000000 * Δ) (by positivity)
+  refine ⟨η₁, hη₁, ?_⟩
+  intro X mX _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V P hΛ hμ hτ
+    hLΛ hLmax he hT hν3 hβ3 hβ2σ hβ2 hβ1 hb hσL i hi
+  have hσ₁' : min σ₁ σ₂ ≤ σ₁ := min_le_left _ _
+  have hσ₂' : min σ₁ σ₂ ≤ σ₂ := min_le_right _ _
+  have hL₁ : σ₁⁻¹ ≤ Lmax := (inv_anti₀ (lt_min hσ₁ hσ₂) hσ₁').trans hσL
+  have hL₂ : σ₂⁻¹ ≤ Lmax := (inv_anti₀ (lt_min hσ₁ hσ₂) hσ₂').trans hσL
+  have hsec₁ := sectional P hσ₁ (by linarith) hL₁ i
+  have hsec₂ := sectional P hσ₂ (by linarith) hL₂ i
+  have hno := circle_no_three P.circle hi hν3 hβ3
+  obtain ⟨-, hcirc, hslim, hedge, -, -⟩ := localChartFamily_support_bounds P hΛ hΔ hμ hτ hLΛ hLmax he hT i
+  let Ai := P.circleAdapted i hi
+  have hψ3 : 3 * β 2 ≤ σ₁ := hβ2σ.trans hσ₁'
+  have hψ3' : 3 * β 2 ≤ σ₂ := hβ2σ.trans hσ₂'
+  refine ⟨fun j hj hmeet => ?_, fun j hj hmeet => ?_, fun j hj hmeet => ?_⟩
+  · obtain ⟨hratio, hdist, -⟩ := hcirc j hj hmeet
+    let Aj := P.circleAdapted j hj
+    obtain ⟨Λ', hΛ', hal⟩ := @hk2 X mX _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j)
+      hratio.1 hratio.2 (by rw [dist_comm]; linarith) hsec₂ hno Aj.Y Ai.Y Aj.instY Ai.instY
+      Aj.a Ai.a (β 2) (β 2) hβ2 hψ3' Aj.split Ai.split
+    refine ⟨Λ', hΛ', fun x hx => ?_⟩
+    rw [circleRaw_eq_fst_split P hj, circleRaw_eq_fst_split P hi, circleRaw_eq_fst_split P hj]
+    exact hal x hx
+  · obtain ⟨-, hratio, hdist, -⟩ := hslim j hj hmeet
+    let Sj := P.slim.centre j hj
+    let _ := Sj.instZ
+    obtain ⟨f, hf⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split Sj.split
+    obtain ⟨Λ', hΛ', hal⟩ := @hk1 X mX _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j)
+      hratio.1 hratio.2 (by rw [dist_comm]; nlinarith [hρ i]) hsec₁ hno Sj.Z Ai.Y Sj.instZ
+      Ai.instY Sj.z Ai.a (β 1) (β 2) hβ1 hψ3 f Ai.split
+    refine ⟨Λ', hΛ', fun x hx => ?_⟩
+    rw [circleRaw_eq_fst_split P hi, slimRawFirstCoord_eq_fst_split P.toLocalChartFamily hj,
+      slimRawFirstCoord_eq_fst_split P.toLocalChartFamily hj]
+    have h := hal x hx
+    rw [hf x, hf i] at h
+    exact h
+  · obtain ⟨hratio, hdist, -⟩ := hedge j hj hmeet
+    obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split P.toLocalChartFamily hj
+    obtain ⟨f', hf'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split f
+    obtain ⟨Λ', hΛ', hal⟩ := @hk1 X mX _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j)
+      hratio.1 hratio.2 (by rw [dist_comm]; nlinarith [hρ i]) hsec₁ hno Y Ai.Y mY Ai.instY
+      q Ai.a b (β 2) hb hψ3 f' Ai.split
+    refine ⟨Λ', hΛ', fun x hx => ?_⟩
+    rw [circleRaw_eq_fst_split P hi, ← hf x, ← hf i]
+    have h := hal x hx
+    rw [hf' x, hf' i] at h
+    exact h
+
+end DifferentialGeometry.Geometry.Collapse

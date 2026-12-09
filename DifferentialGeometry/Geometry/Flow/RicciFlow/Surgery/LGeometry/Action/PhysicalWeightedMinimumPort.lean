@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Topology.Order.WithTop
-public import DifferentialGeometry.Topology.Order.Semicontinuity
+public import DifferentialGeometry.Topology.Semicontinuity.Semicontinuity
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPoleAction

@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Analysis.Distribution.WeakEquation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakEquation
 public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ChartBalance
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Metric.Family.ChartHeatRegularity
 
 public section

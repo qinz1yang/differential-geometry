@@ -8,9 +8,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortRegions
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Existence
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-public import DifferentialGeometry.Geometry.Fibration.StageChain
-public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainWitness
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleSlimRatioSets
 
 @[expose] public section
 

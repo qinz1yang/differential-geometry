@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacesLabelsLa
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutProperness
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbedded
-public import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeRankTwoSubmersion
 
 public section
 

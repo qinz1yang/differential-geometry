@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-public import DifferentialGeometry.Geometry.Manifold.Flow.AdditiveAction
+public import DifferentialGeometry.Topology.Diffeomorph.AdditiveAction
 
 @[expose] public section
 

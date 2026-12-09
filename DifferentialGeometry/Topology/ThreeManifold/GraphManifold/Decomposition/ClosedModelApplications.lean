@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ClosedModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneHalfChart
-public import DifferentialGeometry.Geometry.Submersion.BaseDifferential
+public import DifferentialGeometry.Geometry.Manifold.Submersion.BaseDifferential
 
 public section
 

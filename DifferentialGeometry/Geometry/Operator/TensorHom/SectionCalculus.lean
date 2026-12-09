@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.CovariantCalculus
+public import DifferentialGeometry.Geometry.Operator.TensorHom.CovariantCalculus
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomTensorRSFiberNorm
 

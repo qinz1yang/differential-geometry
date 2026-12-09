@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcision
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
-public import DifferentialGeometry.Topology.Gluing.TwoSided
+public import DifferentialGeometry.Topology.Attachment.TwoSided
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

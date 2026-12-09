@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.Gronwall.Logarithmic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.LimitMetric.Smooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.Bootstrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.GaugeRemoval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions

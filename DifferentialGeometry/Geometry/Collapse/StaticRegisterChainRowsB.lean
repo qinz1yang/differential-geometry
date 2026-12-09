@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
-public import DifferentialGeometry.Geometry.Fibration.StageChainBasesApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainBasesApplications
 
 @[expose] public section
 

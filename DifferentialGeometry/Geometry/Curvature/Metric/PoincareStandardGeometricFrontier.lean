@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectional
-public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ConstCurvature
 public import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 public import DifferentialGeometry.Topology.Manifold.Background

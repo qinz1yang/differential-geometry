@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
 public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 
 public section
 

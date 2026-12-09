@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Topology.MetricSpace.CompactMargin
-public import DifferentialGeometry.Geometry.Submersion.Open
+public import DifferentialGeometry.Geometry.Manifold.Submersion.Open
 
 public section
 

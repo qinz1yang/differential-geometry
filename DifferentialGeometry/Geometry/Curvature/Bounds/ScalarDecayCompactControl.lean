@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ProperMap.Decay
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 public section
 

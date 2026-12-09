@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ClosedCover
+public import DifferentialGeometry.Topology.ContinuousMap.ClosedCover
 public import DifferentialGeometry.Topology.Homotopy.BallPrism
 
 public section

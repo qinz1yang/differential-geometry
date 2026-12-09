@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChart
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeWeight
 
 @[expose] public section
 

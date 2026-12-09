@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBound
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
-public import DifferentialGeometry.Geometry.Fibration.StageStepPoint
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageStepPoint
 
 public section
 

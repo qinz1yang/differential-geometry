@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
 public section

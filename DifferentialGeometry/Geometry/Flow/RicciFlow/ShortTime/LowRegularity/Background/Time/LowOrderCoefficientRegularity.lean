@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.DenseExtension
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.DenseExtension
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LowerScaleBounds
 

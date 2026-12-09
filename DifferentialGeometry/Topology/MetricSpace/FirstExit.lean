@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 
 public section
 

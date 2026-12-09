@@ -25,7 +25,7 @@ public import DifferentialGeometry.Geometry.Metric.ConeChart.Construction
 public import DifferentialGeometry.Geometry.Metric.ConeChart.Coordinates
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 public import DifferentialGeometry.Geometry.Metric.Distance.Topology
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

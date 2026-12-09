@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolutionRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformLifetime
-public import DifferentialGeometry.Geometry.Curvature.DerivativeBounds
+public import DifferentialGeometry.Geometry.Neck.StandardCap.DerivativeBounds
 
 @[expose] public section
 

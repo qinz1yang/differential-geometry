@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 public import DifferentialGeometry.Geometry.Metric.Comparison.ApproximateIsometry
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
+public import DifferentialGeometry.Geometry.Hyperbolic.CoverCkErr
 
 public section
 

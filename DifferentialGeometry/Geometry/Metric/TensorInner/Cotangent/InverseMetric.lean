@@ -4,7 +4,7 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Analysis.Calculus.Deriv.Pi
 public import Mathlib.Analysis.Calculus.Deriv.Prod
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
+public import DifferentialGeometry.Analysis.Matrix.Inverse
 public import DifferentialGeometry.Analysis.LinearAlgebra.MatrixInverseDerivative
 public import Mathlib.LinearAlgebra.Dual.Basis
 public import DifferentialGeometry.Geometry.Metric.Duality

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
-public import DifferentialGeometry.Geometry.Collapse.SmoothCompactOneDomainComponents
+public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainComponents
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageGlobal
 
 public section

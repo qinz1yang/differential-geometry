@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskStation
 public import DifferentialGeometry.Geometry.MinimalSurface.Stability.EveryAreaMinimizer
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskFullJacobiPotential
 public import DifferentialGeometry.Geometry.Submanifold.NormalBundle
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

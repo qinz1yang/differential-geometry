@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.ContinuousOn
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.LimitMetric.Smooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ClosedRegularity
 
 public section

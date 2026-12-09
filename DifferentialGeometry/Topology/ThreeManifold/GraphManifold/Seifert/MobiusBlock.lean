@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
-public import DifferentialGeometry.Analysis.Calculus.Complex.Mul
+public import DifferentialGeometry.Analysis.Complex.Mul
 public import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.Torus.Basic
 

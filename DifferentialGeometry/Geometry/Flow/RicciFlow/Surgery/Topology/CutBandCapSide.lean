@@ -20,7 +20,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 public import DifferentialGeometry.Topology.Connected.CoverBySides
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.PuncturedCapClassification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PuncturedCapClassification
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure

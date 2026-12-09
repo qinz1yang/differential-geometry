@@ -6,12 +6,12 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Metri
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Thurston.Descent
 public import Mathlib.Topology.Compactness.LocallyCompact
-public import DifferentialGeometry.Geometry.Metric.Homogeneous
+public import DifferentialGeometry.Geometry.Thurston.Homogeneous
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismRawRecognition
 public import DifferentialGeometry.Geometry.Thurston.Transport
-public import DifferentialGeometry.Geometry.Metric.ModelAtlas.LocalPullback
+public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
 public import DifferentialGeometry.Geometry.Metric.Completeness.OpenSubset
 public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 public import DifferentialGeometry.Analysis.Integration.Measure.AddHaar.HalfSpace

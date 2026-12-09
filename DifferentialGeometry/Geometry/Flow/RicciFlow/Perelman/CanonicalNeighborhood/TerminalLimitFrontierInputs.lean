@@ -4,10 +4,10 @@ public import DifferentialGeometry.Geometry.Curvature.CompactSectionalBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabFlowBootstrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtensionTerminalInputs
-
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 public import DifferentialGeometry.Analysis.Pinching.Admissible
-public import DifferentialGeometry.Topology.ConnectedExhaustion
+public import DifferentialGeometry.Topology.Exhaustion.ConnectedExhaustion
+
 @[expose] public section
 
 set_option autoImplicit false

@@ -34,7 +34,7 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Attachment.Basic
-public import DifferentialGeometry.Topology.Cell.Coordinates
+public import DifferentialGeometry.Topology.Attachment.Coordinates
 public import DifferentialGeometry.Topology.Handle.SmoothStage
 public import DifferentialGeometry.Topology.Manifold.ClosedBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
@@ -80,7 +80,7 @@ public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.Simplex.NormedBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCellBoundary
 public import DifferentialGeometry.Topology.SimplicialComplex.FaceFiltration

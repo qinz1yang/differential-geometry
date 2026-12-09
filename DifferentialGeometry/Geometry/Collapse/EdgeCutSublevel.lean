@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomain
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdgeCompactDomain
 public import DifferentialGeometry.Topology.Sets.RegularClosed
 
 public section

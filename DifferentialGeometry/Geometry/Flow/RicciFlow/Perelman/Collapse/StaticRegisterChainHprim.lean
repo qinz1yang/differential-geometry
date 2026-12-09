@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Sta
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeZeroFaceExplicit
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdgeZeroFaceExplicit
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.RowFaceGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainSlimFaceLabels
 

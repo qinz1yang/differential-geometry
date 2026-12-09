@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
 public import DifferentialGeometry.Analysis.Complex.Polar
-public import DifferentialGeometry.Analysis.Calculus.Complex.ArctanDerivative
+public import DifferentialGeometry.Analysis.Complex.ArctanDerivative
 
 public section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.BallCurvatureScale
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
-public import DifferentialGeometry.Topology.Metric.LipschitzExtension
+public import DifferentialGeometry.Topology.MetricSpace.TruncatedDistanceLipschitz
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs

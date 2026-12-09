@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveForm
 public import DifferentialGeometry.Topology.PartitionOfUnity.CompactExhaustion
 

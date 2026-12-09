@@ -11,7 +11,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.LpNorm
 public import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
-public import DifferentialGeometry.Analysis.Sobolev.DifferenceQuotient.WeakDerivativeExistence
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivativeExistence
 
 public section
 

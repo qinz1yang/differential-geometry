@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.SphereGermExtension
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
-public import DifferentialGeometry.Topology.Ball.Frontier
+public import DifferentialGeometry.Topology.ClosedBall.Frontier
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

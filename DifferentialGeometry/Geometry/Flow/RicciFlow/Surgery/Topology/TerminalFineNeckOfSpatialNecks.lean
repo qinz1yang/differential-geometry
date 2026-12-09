@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSpatialCanonicalAlternatives
-public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingCurve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChainAxialArms
 public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance

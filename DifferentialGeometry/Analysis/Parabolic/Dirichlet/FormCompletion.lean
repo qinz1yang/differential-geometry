@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.DenseExtension
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.DenseExtension
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormBounds
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
 

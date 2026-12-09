@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
 public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.Defs
-public import DifferentialGeometry.Analysis.Calculus.BumpFunction.Gluing
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Gluing
 public import DifferentialGeometry.Analysis.Calculus.DiffeomorphismExtension
 public import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
 public import Mathlib.Topology.Connected.Separation

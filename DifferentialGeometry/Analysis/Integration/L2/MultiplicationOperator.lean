@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Operators
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Application
+public import DifferentialGeometry.Geometry.Operator.TensorHom.Application
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
-public import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageOneCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkRigidity
+public import DifferentialGeometry.Geometry.Hyperbolic.CkRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
 public import DifferentialGeometry.Geometry.Metric.CkCloseness
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph

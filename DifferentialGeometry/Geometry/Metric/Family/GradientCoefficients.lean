@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Normed.Matrix.InverseCovector
-public import DifferentialGeometry.Analysis.Normed.Matrix.WeightedInverseCovector
+public import DifferentialGeometry.Analysis.Matrix.InverseCovector
+public import DifferentialGeometry.Analysis.Matrix.WeightedInverseCovector
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
 public import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
 public import Mathlib.Topology.UniformSpace.Matrix

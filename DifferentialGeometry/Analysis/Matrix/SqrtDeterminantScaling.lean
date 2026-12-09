@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.Ring
-public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.ScalarInverse
+public import DifferentialGeometry.Analysis.Matrix.ScalarInverse
 
 public section
 

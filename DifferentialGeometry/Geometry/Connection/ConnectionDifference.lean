@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
-public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basic
 
 @[expose] public section
 

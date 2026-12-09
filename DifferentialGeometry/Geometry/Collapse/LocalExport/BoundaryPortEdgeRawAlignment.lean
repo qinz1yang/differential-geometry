@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottAppr
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRaw
-public import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignmentApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeRawAlignmentApplications
 
 @[expose] public section
 

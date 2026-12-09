@@ -3,8 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
 public import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphTube
-public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
-public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TubeLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphApex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 public import DifferentialGeometry.Analysis.Complex.Argument

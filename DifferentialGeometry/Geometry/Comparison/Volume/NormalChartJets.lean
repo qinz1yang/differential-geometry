@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
+public import DifferentialGeometry.Analysis.Matrix.Determinant
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalGramJets
 
 public section

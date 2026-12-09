@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.SphereDegreeReflection
 public import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
 public import DifferentialGeometry.Topology.ThreeManifold.RadialTube
-public import DifferentialGeometry.Topology.Ball.Preservation
+public import DifferentialGeometry.Topology.ClosedBall.Preservation
 import all DifferentialGeometry.Topology.ThreeManifold.RadialTube
 
 @[expose] public section

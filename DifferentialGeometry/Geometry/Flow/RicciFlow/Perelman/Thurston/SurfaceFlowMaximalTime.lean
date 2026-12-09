@@ -1,11 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceFlowExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedScalarUpperBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetricLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.EquivariantRoundMetricLimit
 public import DifferentialGeometry.Geometry.Metric.SurfaceModelChange
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.EquivariantRoundMetric
 
 public section
 

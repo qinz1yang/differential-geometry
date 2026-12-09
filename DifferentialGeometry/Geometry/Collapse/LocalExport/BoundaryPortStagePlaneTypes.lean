@@ -6,9 +6,9 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFir
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageSmallMarkers
-public import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
-public import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
-public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageFirstPruning
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageOneCutoff
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StagePlaneData
 
 @[expose] public section
 

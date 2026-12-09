@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.SourceTangent
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
-public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import DifferentialGeometry.Topology.RelativeInterior.RelativeInteriorRemoval
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
 public section

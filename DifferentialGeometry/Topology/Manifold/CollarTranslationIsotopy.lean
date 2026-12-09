@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Topology.Diffeomorph.Translation
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
 
 public section

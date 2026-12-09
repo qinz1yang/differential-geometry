@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.ClassWidth
 
 @[expose] public section
 

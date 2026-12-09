@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.DenseExtension
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.DenseExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.FirstOrder.Pairing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.FirstOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LowerScaleBounds

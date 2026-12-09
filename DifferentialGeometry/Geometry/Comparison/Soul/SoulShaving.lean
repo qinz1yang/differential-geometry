@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalJacobi
-public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
+public import DifferentialGeometry.Geometry.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 
 @[expose] public section

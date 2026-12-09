@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.SpatialForceIntegrability
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.FirstVariation
-public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
+public import DifferentialGeometry.Analysis.Calculus.Variation.EulerLagrange
 
 @[expose] public section
 

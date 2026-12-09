@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBou
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.CauchyCriterion
 public import DifferentialGeometry.Topology.Manifold.StereographicChart
 public import DifferentialGeometry.Geometry.Neck.GoodPointDerivatives
-public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ConstCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Estimates
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating

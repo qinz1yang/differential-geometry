@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionEdge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatio
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdgeRatio
 
 public section
 

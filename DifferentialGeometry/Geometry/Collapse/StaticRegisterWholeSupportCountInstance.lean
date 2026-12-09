@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
-public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+public import DifferentialGeometry.Geometry.Collapse.Fibration.WholeSupportCount
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 public section

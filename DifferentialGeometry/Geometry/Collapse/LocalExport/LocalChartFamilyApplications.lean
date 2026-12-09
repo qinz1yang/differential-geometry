@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
-public import DifferentialGeometry.Topology.MetricSpace.RescaledBalls
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaledBalls
 
 @[expose] public section
 

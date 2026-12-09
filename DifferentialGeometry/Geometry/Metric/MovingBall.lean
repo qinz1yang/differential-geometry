@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
 public import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
-public import DifferentialGeometry.Topology.Metric.CompactUniformity
+public import DifferentialGeometry.Topology.MetricSpace.CompactUniformity
 
 public section
 

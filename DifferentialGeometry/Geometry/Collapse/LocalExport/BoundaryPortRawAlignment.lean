@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
-public import DifferentialGeometry.Geometry.Fibration.RawAlignment
+public import DifferentialGeometry.Geometry.Collapse.Fibration.RawAlignment
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 
 @[expose] public section

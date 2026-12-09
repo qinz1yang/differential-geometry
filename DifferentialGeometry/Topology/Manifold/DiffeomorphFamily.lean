@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import Mathlib.Analysis.Calculus.FDeriv.Pi
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 
 @[expose] public section
 

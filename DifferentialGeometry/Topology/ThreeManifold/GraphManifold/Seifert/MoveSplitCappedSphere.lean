@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.Unimodular
+public import DifferentialGeometry.Analysis.Matrix.Unimodular
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedStandard
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedTube

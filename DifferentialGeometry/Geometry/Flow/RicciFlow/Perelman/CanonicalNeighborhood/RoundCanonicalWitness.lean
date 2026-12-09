@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness.Defs
-public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ConstCurvature
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonReflexive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Fram
 public import DifferentialGeometry.Analysis.Integration.Measure.ENNRealRatio
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Multiplicity
 public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.CompleteMetricExtension
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement

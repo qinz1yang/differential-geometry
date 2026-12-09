@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ConvexPertu
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
 public import DifferentialGeometry.Analysis.Calculus.Inequalities
-public import DifferentialGeometry.Geometry.Connection.Koszul
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Grid
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantOrderFibreNormBounds
 

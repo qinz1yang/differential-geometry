@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraphPoint
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeZeroComparison
-public import DifferentialGeometry.Geometry.Fibration.EdgeGraph
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeGraph
 
 @[expose] public section
 

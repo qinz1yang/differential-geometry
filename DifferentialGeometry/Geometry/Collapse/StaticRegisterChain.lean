@@ -2,10 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCaps
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlots
-public import DifferentialGeometry.Geometry.Fibration.StageChain
-public import DifferentialGeometry.Geometry.Fibration.EdgePlaneApproximation
-public import DifferentialGeometry.Geometry.Fibration.StageFirstScale
-public import DifferentialGeometry.Geometry.Fibration.StageNearApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgePlaneApproximation
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageFirstScale
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageNearApplications
 
 public section
 

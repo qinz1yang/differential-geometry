@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.PoissonStability
-public import DifferentialGeometry.Analysis.Integration.Riemannian.Energy
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Energy
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceGauge
 public import DifferentialGeometry.Geometry.Metric.Convergence.Bounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs

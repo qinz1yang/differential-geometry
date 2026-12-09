@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.StageChainHorizontalDisks
-public import DifferentialGeometry.Geometry.Fibration.StageChainPieces
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainHorizontalDisks
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainPieces
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainPieces
 
 public section

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-public import DifferentialGeometry.Analysis.PDE.Quasilinear.Linearization
+public import DifferentialGeometry.Analysis.Elliptic.Linearization
 
 public section
 

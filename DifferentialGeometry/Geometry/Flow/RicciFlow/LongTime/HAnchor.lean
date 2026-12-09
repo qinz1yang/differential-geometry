@@ -3,11 +3,11 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
+public import DifferentialGeometry.Geometry.Hyperbolic.RiemannianEDistIsometry
 public import DifferentialGeometry.Geometry.Metric.Pullback.EmbeddingPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Analysis.Asymptotics.DiagonalAccuracy
-public import DifferentialGeometry.Analysis.Calculus.Limits.DiagonalAccuracy
+public import DifferentialGeometry.Analysis.Asymptotics.AntitoneAccuracy
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section

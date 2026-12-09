@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
-public import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
+public import DifferentialGeometry.Geometry.Collapse.Fibration.FirstComparisonList
 public import DifferentialGeometry.Geometry.Metric.ScaleComparison
 
 @[expose] public section

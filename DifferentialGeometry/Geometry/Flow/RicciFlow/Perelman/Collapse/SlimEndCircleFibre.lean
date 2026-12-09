@@ -61,7 +61,7 @@ public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Geometry.Collapse.SlimEndGeometry
-public import DifferentialGeometry.Geometry.Collapse.SmoothCompactOneDomainComponents
+public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainComponents
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
 
 public section

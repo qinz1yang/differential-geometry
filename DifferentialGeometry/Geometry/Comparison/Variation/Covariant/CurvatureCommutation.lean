@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-public import DifferentialGeometry.Analysis.Calculus.ParametricIntervalIntegral
+public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.IntervalSqrt
 
 public section
 

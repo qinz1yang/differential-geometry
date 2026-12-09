@@ -1,14 +1,14 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowScalarCurvatureRate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowPotential
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceFlowPotential
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceScalarRate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceGaugeLimitRoundMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceGaugeLimitRoundMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowMaximalTime
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetricLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.EquivariantRoundMetricLimit
 public import DifferentialGeometry.Geometry.Metric.SurfaceModelChange
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianDerivativeDecay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.EquivariantRoundMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceTracelessHessianDerivativeDecay
 
 public section
 

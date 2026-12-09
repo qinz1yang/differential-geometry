@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Curvature.Convergence.OperatorCone
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Restriction
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section

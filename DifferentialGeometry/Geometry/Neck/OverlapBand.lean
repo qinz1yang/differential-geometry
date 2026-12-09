@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Affine.Interval
 public import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
-public import DifferentialGeometry.Topology.OrderedCollar
+public import DifferentialGeometry.Topology.Collar.OrderedCollar
 
 @[expose] public section
 

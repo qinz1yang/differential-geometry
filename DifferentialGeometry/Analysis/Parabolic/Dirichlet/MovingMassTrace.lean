@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Compa
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEvolution
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
-public import DifferentialGeometry.Analysis.Integration.Bochner.TimeL2
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.TimeL2
 import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedMassTrace
 
 @[expose] public section

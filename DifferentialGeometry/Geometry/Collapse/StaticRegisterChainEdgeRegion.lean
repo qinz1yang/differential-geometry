@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdgeRimRelInt
 public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
-public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
+public import DifferentialGeometry.Analysis.Calculus.Variation.EulerLagrange
 
 public section
 

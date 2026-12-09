@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Measure.MetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVolumeLower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformExistence
-public import DifferentialGeometry.Geometry.Metric.InjectivityRadius
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InjectivityRadius
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section

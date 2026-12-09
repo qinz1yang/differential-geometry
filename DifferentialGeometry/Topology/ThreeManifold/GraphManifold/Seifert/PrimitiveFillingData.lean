@@ -117,7 +117,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
-public import DifferentialGeometry.Geometry.Torus.DehnFilling
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Int.Defs

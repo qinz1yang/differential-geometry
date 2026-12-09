@@ -7,8 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.RateCompar
 public import DifferentialGeometry.Geometry.Comparison.BallVolumeDiameterBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedScalarUpperBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianEvolutionDecay
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceNormalizedMetricScalarRate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceTracelessHessianEvolutionDecay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceNormalizedMetricScalarRate
 
 public section
 

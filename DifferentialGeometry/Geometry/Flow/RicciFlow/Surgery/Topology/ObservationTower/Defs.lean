@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPresentation
-public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Components
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Order.Monoid.Defs
 import all Mathlib.Algebra.Ring.Defs

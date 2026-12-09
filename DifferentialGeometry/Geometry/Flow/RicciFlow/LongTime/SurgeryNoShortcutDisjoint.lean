@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
-public import DifferentialGeometry.Analysis.Calculus.Real.CosineInterpolation
+public import DifferentialGeometry.Analysis.Real.CosineInterpolation
 public import DifferentialGeometry.Analysis.InnerProductSpace.Interpolation
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 public import DifferentialGeometry.Geometry.Geodesic.CompleteMetricMinimizingCurve

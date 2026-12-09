@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section

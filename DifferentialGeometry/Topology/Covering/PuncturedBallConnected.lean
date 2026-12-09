@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Separation.Hausdorff
-public import DifferentialGeometry.Topology.PuncturedConnected
+public import DifferentialGeometry.Topology.Connected.PuncturedConnected
 
 public section
 

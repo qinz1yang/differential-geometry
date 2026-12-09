@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepFun
 public import DifferentialGeometry.Topology.Manifold.Boundary.Collar

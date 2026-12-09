@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
-public import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
+public import DifferentialGeometry.Geometry.Manifold.Submersion.VectorFieldLift
 
 public section
 

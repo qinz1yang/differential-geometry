@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseRegularity
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 public section

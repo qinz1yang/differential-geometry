@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
 public import DifferentialGeometry.Topology.Manifold.Background
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz

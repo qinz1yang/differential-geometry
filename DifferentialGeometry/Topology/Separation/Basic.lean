@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Closure
-public import DifferentialGeometry.Topology.Closure
+public import DifferentialGeometry.Topology.Sets.Closure
 
 public section
 

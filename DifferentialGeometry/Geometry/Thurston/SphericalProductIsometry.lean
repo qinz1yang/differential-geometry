@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Line
 public import DifferentialGeometry.Geometry.Curvature.Product
 public import DifferentialGeometry.Geometry.Curvature.RicciPullback
-public import DifferentialGeometry.Geometry.Curvature.RoundSphere
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.RoundSphere
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDeckProductForm
 
 public section

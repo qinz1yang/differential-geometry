@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.Unimodular
+public import DifferentialGeometry.Analysis.Matrix.Unimodular
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlug
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere

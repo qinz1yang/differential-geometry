@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTran
 public import DifferentialGeometry.Geometry.TensorField.Norm.Operator
 public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 @[expose] public section
 

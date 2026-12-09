@@ -1,12 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
-
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelAlgebra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
-public import DifferentialGeometry.Geometry.Connection.Variation.Coordinates
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Coordinates
 
 @[expose] public section
 

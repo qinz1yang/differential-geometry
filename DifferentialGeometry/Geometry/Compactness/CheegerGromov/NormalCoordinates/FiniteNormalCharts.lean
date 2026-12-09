@@ -50,7 +50,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Separation.Regular
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.NormalCoordinates.FiniteNormalCharts
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.FiniteNormalChartsRotation
 
 public section
 

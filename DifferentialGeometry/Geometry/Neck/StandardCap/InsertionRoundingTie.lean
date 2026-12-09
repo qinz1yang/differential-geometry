@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.InsertionMetric
-public import DifferentialGeometry.Geometry.Metric.RoundingJets
+public import DifferentialGeometry.Geometry.Neck.StandardCap.RoundingJets
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section

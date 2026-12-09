@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BasicModels
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopComplement
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
-public import DifferentialGeometry.Topology.Sublevel
+public import DifferentialGeometry.Topology.LevelSet.Sublevel
 public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 

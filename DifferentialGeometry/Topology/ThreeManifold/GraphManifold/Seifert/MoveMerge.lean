@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
-public import DifferentialGeometry.Geometry.Torus.DehnFilling
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
 public import DifferentialGeometry.Topology.Manifold.OrientationMap
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

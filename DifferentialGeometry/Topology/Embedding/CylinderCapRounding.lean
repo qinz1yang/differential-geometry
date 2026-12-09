@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
 public import DifferentialGeometry.Topology.Embedding.CylinderCap
-public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Field.Basic
 import all Mathlib.Algebra.Group.Basic

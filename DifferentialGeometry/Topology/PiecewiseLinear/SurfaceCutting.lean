@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.BicollarNeighborhood
+public import DifferentialGeometry.Topology.Collar.Bicollar.BicollarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding

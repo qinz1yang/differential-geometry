@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.ConvexStratum
 public import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
-public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
+public import DifferentialGeometry.Geometry.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 
 public section

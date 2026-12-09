@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPhase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSectors
-public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductLift
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Analysis.Calculus.Determinant
 public import DifferentialGeometry.Analysis.Complex.Derivative

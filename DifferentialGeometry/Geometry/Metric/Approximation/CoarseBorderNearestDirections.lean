@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
-public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
+public import DifferentialGeometry.Geometry.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.Hinge.NearestDirections
 public import DifferentialGeometry.Geometry.Comparison.ModelAngle
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound

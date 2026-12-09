@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
-public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ConstCurvature
 public import DifferentialGeometry.Geometry.Exponential.Cartan.Norm
 public import DifferentialGeometry.Geometry.Metric.Polarization
 public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.RadialLog

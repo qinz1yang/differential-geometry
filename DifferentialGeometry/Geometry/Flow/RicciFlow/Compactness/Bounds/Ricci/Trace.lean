@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.IteratedCovariantDerivativeTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
 public import DifferentialGeometry.Geometry.Metric.Trace
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
@@ -31,25 +32,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
-
-omit [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem nablaKRm_eq_iterCov
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : Nat) :
-    nablaKRm04Field (I := I) S t k =
-      iterCov (I := I) (S.metric t) 4 (S.rm04 t) k := by
-  induction k with
-  | zero => rfl
-  | succ k ih =>
-      have hleft := nablaKRm04Field_realizes (I := I) S t k
-      have hleft' :
-          TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-            (4 + k) (leviCivitaConnection (I := I) (S.metric t))
-            (iterCov (I := I) (S.metric t) 4 (S.rm04 t) k)
-            (nablaKRm04Field (I := I) S t (k + 1)) := by
-        simpa [SolutionFamily.family, SolutionFamily.connection, metricCov, ih] using hleft
-      exact Tensor0SBundle.totalNabla0SRealizes_unique (I := I) hleft'
-        (Geometry.Metric.Convergence.iterCov_realizes (I := I) (S.metric t) (S.rm04 t) k)
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem ricTower_normSq_le

@@ -2,11 +2,11 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeBallChartDictionary
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ThreeBallChartDictionary
 public import DifferentialGeometry.Topology.Ehresmann.Interval
 public import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
 public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-public import DifferentialGeometry.Analysis.NormedSpace.RadialExtension
+public import DifferentialGeometry.Analysis.Normed.RadialExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree

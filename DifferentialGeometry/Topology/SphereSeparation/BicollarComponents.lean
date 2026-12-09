@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Algebra.Group.Basic
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarHomotopy
-public import DifferentialGeometry.Topology.Bicollar.Components
+public import DifferentialGeometry.Topology.Collar.Bicollar.Components
 
 public section
 

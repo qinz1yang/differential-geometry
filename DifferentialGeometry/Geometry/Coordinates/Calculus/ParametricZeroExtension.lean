@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-public import DifferentialGeometry.Topology.LipschitzSupport
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzSupport
 
 public section
 

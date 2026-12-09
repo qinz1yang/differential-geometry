@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
+public import DifferentialGeometry.Geometry.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 

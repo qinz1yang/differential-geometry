@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Horn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
 public import DifferentialGeometry.Geometry.Comparison.SpatialNeckSeparation
-public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingCurve
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 
 public section

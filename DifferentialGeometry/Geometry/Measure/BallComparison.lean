@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 public import DifferentialGeometry.Geometry.Measure.LocalIsometry
 public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 public import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

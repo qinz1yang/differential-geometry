@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
-public import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeRankTwoSubmersion
 
 public section
 

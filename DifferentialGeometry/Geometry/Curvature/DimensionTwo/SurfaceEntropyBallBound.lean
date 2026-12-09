@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
 public import DifferentialGeometry.Analysis.Integration.Measure.Entropy
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 @[expose] public section
 

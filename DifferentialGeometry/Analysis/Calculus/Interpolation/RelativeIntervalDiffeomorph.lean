@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Analysis.Calculus.Inverse.IntervalInverseDerivative
-public import DifferentialGeometry.Analysis.Calculus.Diffeomorph.RelativeBox
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeBox
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Topology.Order.Basic
 

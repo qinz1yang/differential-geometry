@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.TietzeExtension
 public import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryIdentity
-public import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarComposition
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 public import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
 

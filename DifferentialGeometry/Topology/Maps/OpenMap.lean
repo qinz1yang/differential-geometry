@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.MetricSpace.Basic
-public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import DifferentialGeometry.Topology.RelativeInterior.RelativeInteriorRemoval
 
 public section
 

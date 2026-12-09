@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaleTrace
-public import DifferentialGeometry.Topology.Metric.Homothety
+public import DifferentialGeometry.Topology.MetricSpace.Homothety
 
 public section
 

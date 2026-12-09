@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeDerivativeHessian
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeSecondWeakDerivative
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeFiniteSum
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section

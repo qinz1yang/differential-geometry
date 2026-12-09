@@ -2,9 +2,9 @@ module
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.MeasureTheory.Function.L2Space
-public import DifferentialGeometry.Analysis.Sobolev.Entropy.Relaxation
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Relaxation
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothEntropyNormalization
-public import DifferentialGeometry.Analysis.Integration.EntropyJensen
+public import DifferentialGeometry.Analysis.Integration.Entropy.EntropyJensen
 public import DifferentialGeometry.Analysis.Integration.L2.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Cutoff
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
 public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 @[expose] public section
 

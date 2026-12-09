@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.CanonicalCurvatureEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.CanonicalCurvatureEvolution
 import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 
 public section

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-public import DifferentialGeometry.Geometry.Bundle.Orientation.TopForm
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.TopForm
 
 public section
 

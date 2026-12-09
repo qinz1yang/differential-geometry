@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
+public import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusZeroModel
 
 public section
 

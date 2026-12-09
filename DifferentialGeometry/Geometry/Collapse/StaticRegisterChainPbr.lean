@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 
 public section

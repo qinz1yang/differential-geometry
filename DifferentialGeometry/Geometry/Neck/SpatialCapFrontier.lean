@@ -14,7 +14,7 @@ public import Mathlib.Order.SetNotation
 public import Mathlib.Data.Set.Lattice.Disjoint
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Order.Filter.Basic
-public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Neck.StandardCap.Distance
 public import DifferentialGeometry.Geometry.Neck.CapProfile
 public import DifferentialGeometry.Geometry.Neck.CompactDomain
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum

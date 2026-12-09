@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitt
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBallTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
-public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff.KleinerLottTransport
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottTransport
 
 public section
 

@@ -1,9 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
-public import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
-public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
-public import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ActiveSupportBound
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageEdgeTest
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageFirstTest
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageSlimTestApplications
 
 @[expose] public section
 

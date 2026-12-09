@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.LoopLipschitz
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.RelativeArea
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.RelativePasting
+public import DifferentialGeometry.Topology.LoopSpace.RelativePasting
 
 public section
 

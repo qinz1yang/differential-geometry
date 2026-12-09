@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfa
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsFromIntervals
-public import DifferentialGeometry.Topology.Continuous.EventuallySection
+public import DifferentialGeometry.Topology.ContinuousMap.EventuallySection
 public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 public import DifferentialGeometry.Topology.Manifold.LocalSection
 public import DifferentialGeometry.Topology.Maps.SaturatedFaces

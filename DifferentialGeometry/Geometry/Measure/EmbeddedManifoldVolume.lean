@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.NullImage
 public import DifferentialGeometry.Geometry.Measure.LocalIsometry
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

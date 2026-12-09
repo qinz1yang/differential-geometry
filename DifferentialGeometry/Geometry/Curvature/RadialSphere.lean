@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-public import DifferentialGeometry.Topology.NormedSphere
+public import DifferentialGeometry.Topology.ClosedBall.NormedSphere
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

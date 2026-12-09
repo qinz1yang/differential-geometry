@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Flow
 public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
-public import DifferentialGeometry.Topology.Sublevel
+public import DifferentialGeometry.Topology.LevelSet.Sublevel
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Topology.Piecewise
 public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
-public import DifferentialGeometry.Topology.PuncturedConnected
+public import DifferentialGeometry.Topology.Connected.PuncturedConnected
 
 @[expose] public section
 

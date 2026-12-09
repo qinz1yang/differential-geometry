@@ -20,7 +20,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 public import DifferentialGeometry.Topology.Connected.CoverBySides
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.PuncturedCapClassification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PuncturedCapClassification
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalCapping
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
@@ -30,7 +30,7 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
-public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Components
 public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
 public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff

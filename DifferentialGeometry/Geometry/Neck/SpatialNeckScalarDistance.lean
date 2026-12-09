@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckCurvatureDistance
 public import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
-public import DifferentialGeometry.Topology.DenseEmbedding
+public import DifferentialGeometry.Topology.Embedding.DenseEmbedding
 
 public section
 

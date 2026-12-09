@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Collapse.DistanceScaleBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspVolumeTransfer
 public import DifferentialGeometry.Analysis.Integration.Measure.ExpDensity
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspVolume
-public import DifferentialGeometry.Analysis.Calculus.Real.Sqrt
+public import DifferentialGeometry.Analysis.Real.Sqrt
 public import Mathlib.MeasureTheory.Measure.RegularityCompacts
 import all DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspVolumeTransfer
 import all Mathlib.Algebra.Group.Basic

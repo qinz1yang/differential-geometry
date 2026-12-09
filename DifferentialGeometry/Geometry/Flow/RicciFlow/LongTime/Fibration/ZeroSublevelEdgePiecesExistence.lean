@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroExclusionFourPieceCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ZeroSublevelEdgePieces
 
 public section

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
-public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainPlateau
 public import DifferentialGeometry.Topology.Support.Invariant
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection

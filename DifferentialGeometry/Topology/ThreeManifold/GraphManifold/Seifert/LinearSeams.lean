@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.Circle
-public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.Unimodular
+public import DifferentialGeometry.Analysis.Matrix.Unimodular
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans

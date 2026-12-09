@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeWeight
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 public section

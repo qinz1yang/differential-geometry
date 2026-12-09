@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.UnitInterval
-public import DifferentialGeometry.Topology.ClosedCover
+public import DifferentialGeometry.Topology.ContinuousMap.ClosedCover
 public import DifferentialGeometry.Topology.Simplex.Skeleton
 
 @[expose] public section

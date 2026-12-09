@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
-public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.RankContinuity
+public import DifferentialGeometry.Analysis.FiniteDimensional.RankContinuity
 
 @[expose] public section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
 public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
 @[expose] public section

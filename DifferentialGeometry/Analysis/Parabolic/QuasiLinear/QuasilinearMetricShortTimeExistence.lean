@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.PrincipalSymbol
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 @[expose] public section
 

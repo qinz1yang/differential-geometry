@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.VelocityComposition
-public import DifferentialGeometry.Topology.Metric.CompactUniformity
+public import DifferentialGeometry.Topology.MetricSpace.CompactUniformity
 
 public section
 

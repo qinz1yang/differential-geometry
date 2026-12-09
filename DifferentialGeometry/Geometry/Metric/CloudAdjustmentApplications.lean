@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSection
-public import DifferentialGeometry.Analysis.NormedSpace.ScaleVanishing
+public import DifferentialGeometry.Analysis.Normed.ScaleVanishing
 public import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
 
 public section

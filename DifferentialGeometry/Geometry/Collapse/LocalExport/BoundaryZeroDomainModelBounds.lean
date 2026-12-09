@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
-public import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroDomainEstimates
 
 public section
 

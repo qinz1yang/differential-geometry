@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Homeomorph.SmallPerturbation
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.Manifold.ModelTransport
 
 public section

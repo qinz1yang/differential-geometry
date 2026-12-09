@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlow
-public import DifferentialGeometry.Topology.FirstHit
+public import DifferentialGeometry.Topology.Order.FirstHit
 public import DifferentialGeometry.Topology.Flow.Lyapunov
 
 public section

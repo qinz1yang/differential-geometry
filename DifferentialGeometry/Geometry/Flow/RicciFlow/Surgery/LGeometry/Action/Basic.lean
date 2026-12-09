@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Even
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
 public import DifferentialGeometry.Topology.Embedding.CompactFrontier
 public import DifferentialGeometry.Topology.Order.InfimumAddition
-public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.WeightedActionLowerBound
+public import DifferentialGeometry.Analysis.Calculus.Variation.WeightedActionLowerBound
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

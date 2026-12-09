@@ -11,12 +11,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ShiCo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
 public import DifferentialGeometry.Geometry.Metric.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MatrixHarnack
-public import DifferentialGeometry.Analysis.Parabolic.Heat.Product
+public import DifferentialGeometry.Analysis.Heat.Product
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.ExponentialBarrier
 public import DifferentialGeometry.Analysis.Spectral.HamiltonBlockCoercivity
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
-
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 public import DifferentialGeometry.Analysis.Calculus.AncientLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface

@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeAffine
 
 @[expose] public section
 

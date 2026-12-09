@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreRetraction
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCoreRetraction
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemCoreRetraction
 
 @[expose] public section

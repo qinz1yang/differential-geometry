@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LocalProduct
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductFactor
 public import DifferentialGeometry.Geometry.Metric.Pullback.Product
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners

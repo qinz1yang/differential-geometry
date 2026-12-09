@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.UniformQuadraticForm
+public import DifferentialGeometry.Analysis.Matrix.UniformQuadraticForm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 

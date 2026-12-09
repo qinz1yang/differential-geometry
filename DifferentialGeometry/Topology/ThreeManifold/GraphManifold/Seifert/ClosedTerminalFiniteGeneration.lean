@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFibre
 public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
-public import DifferentialGeometry.Topology.Algebra.Group.FundamentalGroup.Transfer
+public import DifferentialGeometry.Topology.FundamentalGroup.Transfer
 
 @[expose] public section
 

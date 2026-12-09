@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
 public import DifferentialGeometry.Analysis.Elliptic.Planar.StreamFunction
-public import DifferentialGeometry.Topology.Continuous.PiecewiseBoundary
+public import DifferentialGeometry.Topology.ContinuousMap.PiecewiseBoundary
 
 public section
 

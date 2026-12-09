@@ -4,7 +4,7 @@ public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Topology.Order.ProjIcc
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 

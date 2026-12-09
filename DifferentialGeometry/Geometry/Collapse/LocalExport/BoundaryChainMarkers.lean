@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmooth
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
-public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageSmallMarkers
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section

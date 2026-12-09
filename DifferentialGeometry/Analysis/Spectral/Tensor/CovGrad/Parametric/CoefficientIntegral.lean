@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
-public import DifferentialGeometry.Analysis.Integration.ParametricIntegral
+public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.ParametricIntegral
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic

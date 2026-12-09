@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.LocalLipschitzVariation
+public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzVariation
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicEDist
 
 public section

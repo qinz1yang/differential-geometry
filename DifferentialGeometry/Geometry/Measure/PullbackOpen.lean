@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs

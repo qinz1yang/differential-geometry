@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
-public import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ModelMarkerPlanes
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 
 public section

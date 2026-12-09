@@ -6,7 +6,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ExtremalPoints
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Incidence
-public import DifferentialGeometry.Geometry.Hyperbolic.Geodesic.Displacement
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Displacement
 
 @[expose] public section
 

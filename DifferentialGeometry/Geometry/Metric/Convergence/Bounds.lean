@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
-public import DifferentialGeometry.Analysis.Calculus.Convergence.EventuallyForall
+public import DifferentialGeometry.Topology.Sequences.EventuallyForall
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
 
 public section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBufferSupply
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
-public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeBufferCollar
 
 public section
 

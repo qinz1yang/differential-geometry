@@ -2,11 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.CovariantLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCapMetricLimit
-public import DifferentialGeometry.Geometry.Metric.CompactDoubleCoreCharts
-
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCoreCharts
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
-
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
 @[expose] public section

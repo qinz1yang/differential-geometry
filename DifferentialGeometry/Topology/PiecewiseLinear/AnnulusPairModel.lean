@@ -15,7 +15,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Topology.MetricSpace.PartitionOfUnity
 public import Mathlib.Topology.NatEmbedding
-public import DifferentialGeometry.Topology.BicollaredComplement
+public import DifferentialGeometry.Topology.Collar.Bicollar.BicollaredComplement
 public import DifferentialGeometry.Topology.MetricSpace.BoundedFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RescaledPointedSequence
-public import DifferentialGeometry.Topology.MetricSpace.SpatialPointSelection
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.SpatialPointSelection
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 
 @[expose] public section

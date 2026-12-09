@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.MeasureCast
 public import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
 public import Mathlib.Geometry.Manifold.Instances.Sphere
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 @[expose] public section
 

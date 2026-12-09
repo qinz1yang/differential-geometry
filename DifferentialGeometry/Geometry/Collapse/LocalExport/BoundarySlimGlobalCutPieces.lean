@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArc
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
-public import DifferentialGeometry.Topology.Proper.SignedFunction
+public import DifferentialGeometry.Topology.ProperMap.SignedFunction
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontRow
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimNeighbourFaces

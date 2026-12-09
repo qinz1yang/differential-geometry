@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SimultaneousSlimComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SimultaneousSlimComparisonApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SimultaneousSlimComparisonApplications
 
 public section
 

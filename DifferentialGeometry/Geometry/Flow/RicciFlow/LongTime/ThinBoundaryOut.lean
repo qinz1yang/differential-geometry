@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryCuspLift
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractH
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortMeridianRetractH
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 public section

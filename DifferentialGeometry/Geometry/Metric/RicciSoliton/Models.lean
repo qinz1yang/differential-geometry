@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models.Defs
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Real.Sqrt
-public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ConstCurvature
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound

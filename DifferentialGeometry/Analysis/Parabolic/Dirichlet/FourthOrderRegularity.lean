@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianTimeEquation
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeRestriction
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeRestriction
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSobolevTimeNorm
 
 @[expose] public section

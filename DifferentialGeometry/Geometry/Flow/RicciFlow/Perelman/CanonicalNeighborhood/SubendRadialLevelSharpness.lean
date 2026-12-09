@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Series.MultiplicativeDensity
+public import DifferentialGeometry.Analysis.Sequences.MultiplicativeDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RadialLevelCalibration
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRayLength
 public import DifferentialGeometry.Topology.MetricSpace.RadialSet

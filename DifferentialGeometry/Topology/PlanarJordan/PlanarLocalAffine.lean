@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
 public import DifferentialGeometry.External.Schoenflies.Plane
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
 public section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.GramDifference
-public import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Fiber
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.SecondDerivative
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

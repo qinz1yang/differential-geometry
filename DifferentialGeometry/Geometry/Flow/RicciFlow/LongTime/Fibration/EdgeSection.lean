@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
-public import DifferentialGeometry.Geometry.Fibration.EdgeSection
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeSection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyEdgeDiskSection
 
 public section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Injec
 public import DifferentialGeometry.Geometry.Comparison.ScalarNormalizedRadius
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
-public import DifferentialGeometry.Topology.MetricSpace.SpatialPointSelection
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.SpatialPointSelection
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy

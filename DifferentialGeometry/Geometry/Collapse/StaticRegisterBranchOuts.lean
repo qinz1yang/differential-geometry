@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.EdgeCloudCoverageApplications
-public import DifferentialGeometry.Geometry.Fibration.FirstCloud
-public import DifferentialGeometry.Geometry.Fibration.SlimCloud
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeCloudCoverageApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.FirstCloud
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimCloud
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 
 @[expose] public section

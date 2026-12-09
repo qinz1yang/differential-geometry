@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.StepRetention
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IdentifiedHistoryPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.UniformPinchingPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.UniformPinchingPort
 public import DifferentialGeometry.Analysis.Order.SmallConstants
 
 public section

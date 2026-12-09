@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeCommutation
 
 public section
 

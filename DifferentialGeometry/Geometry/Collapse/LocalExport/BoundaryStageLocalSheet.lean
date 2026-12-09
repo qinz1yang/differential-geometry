@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageRank
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainSubmersionInputs
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 

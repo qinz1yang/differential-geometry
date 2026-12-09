@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
-public import DifferentialGeometry.Topology.PuncturedConnected
+public import DifferentialGeometry.Topology.Connected.PuncturedConnected
 
 public section
 

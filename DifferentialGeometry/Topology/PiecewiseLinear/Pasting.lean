@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.Pasting
+public import DifferentialGeometry.Topology.Maps.Pasting
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
 
 public section

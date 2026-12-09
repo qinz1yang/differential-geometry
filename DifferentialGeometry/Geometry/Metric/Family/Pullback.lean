@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-public import DifferentialGeometry.Topology.StandardModel
+public import DifferentialGeometry.Topology.Manifold.ModelChange.StandardModel
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.LeastRicciScaling
 public import DifferentialGeometry.Geometry.Curvature.LeastRicciTransport
 public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderLeastRicciField
-public import DifferentialGeometry.Geometry.Gradient.ScaledChart
+public import DifferentialGeometry.Geometry.Operator.Gradient.ScaledChart
 public import DifferentialGeometry.Geometry.Metric.RestrictedCylinderHeight
 
 public section

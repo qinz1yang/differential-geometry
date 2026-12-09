@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCus
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
-public import DifferentialGeometry.Topology.Proper.SignedFunction
+public import DifferentialGeometry.Topology.ProperMap.SignedFunction
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFun
 public import DifferentialGeometry.Topology.Sets.Basic
 

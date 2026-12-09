@@ -39,7 +39,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LifetimeInterval
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentInjectivity
-public import DifferentialGeometry.Geometry.Metric.InjectivityRadius
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InjectivityRadius
 public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section

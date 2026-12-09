@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CappingReparam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCutCapTransition
 public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
-public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.ThreeManifold.LocallyPathConnected
 
 public section
 

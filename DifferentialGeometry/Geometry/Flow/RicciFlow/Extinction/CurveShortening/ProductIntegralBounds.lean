@@ -1,8 +1,10 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductIntegralBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureConcentration
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductBackground
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSliceRegularity
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductSliceRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 
 public section
 
@@ -19,79 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
     {D : RealTimeInterval} {a b s u : ℝ}
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-theorem exists_centered_arcLength_eq (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
-    (lambda : ℝ) (hlambda : 0 < lambda) {J : Set ℝ}
-    (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    (x t : ℝ) (ht : t ∈ J) {r : ℝ} (hr : 0 < r) (hlen : r ≤ c.length g lambda t) :
-    ∃ p q : ℝ, p < x ∧ x < q ∧ q ≤ p + 1 ∧
-      c.arcLength g lambda p x t = r / 2 ∧ c.arcLength g lambda x q t = r / 2 ∧
-        c.arcLength g lambda p q t = r := by
-  have hsp := (c.speed_contDiff_of_immersedOn g lambda hlambda hc hi t ht).continuous
-  have hperiod := c.speed_periodic g lambda hc t ht
-  have hlen' : r ≤ ∫ y in (0 : ℝ)..0 + 1, c.speed g lambda y t := by
-    simpa only [ProductCurve.length, ProductCurve.integral, one_mul, zero_add] using hlen
-  obtain ⟨p, q, hpx, hxq, hqp, hleft, hright, hall⟩ :=
-    hperiod.exists_centered_intervalIntegral_eq hsp zero_le_one hr.le hlen' x
-  have hpx' : p < x := by
-    by_contra h
-    have heq : p = x := le_antisymm hpx (le_of_not_gt h)
-    subst p
-    rw [intervalIntegral.integral_same] at hleft
-    linarith
-  have hxq' : x < q := by
-    by_contra h
-    have heq : q = x := le_antisymm (le_of_not_gt h) hxq
-    subst q
-    rw [intervalIntegral.integral_same] at hright
-    linarith
-  exact ⟨p, q, hpx', hxq', hqp, hleft, hright, hall⟩
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-theorem arcLength_le_length (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
-    (lambda : ℝ) (hlambda : 0 < lambda) {J : Set ℝ}
-    (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    (p q t : ℝ) (hqp : q ≤ p + 1) (ht : t ∈ J) :
-    c.arcLength g lambda p q t ≤ c.length g lambda t := by
-  have hspd := (c.speed_contDiff_of_immersedOn g lambda hlambda hc hi t ht).continuous
-  have h := (c.speed_periodic g lambda hc t ht).intervalIntegral_le_period
-    (a := 0) (by simpa only [zero_add] using hspd.intervalIntegrable (μ := volume) 0 1)
-    (fun x => c.speed_nonneg g lambda x t) hqp
-  simpa only [zero_add, ProductCurve.arcLength, ProductCurve.length, ProductCurve.integral, one_mul]
-    using h
-
-omit [CompleteSpace E] [SigmaCompactSpace M] in
-theorem arcTotalCurvature_le_totalCurvature (c : ProductCurve M)
-    (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda) {J : Set ℝ}
-    (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    (p q t : ℝ) (hqp : q ≤ p + 1) (ht : t ∈ J) :
-    c.arcTotalCurvature g lambda p q t ≤ c.totalCurvature g lambda t := by
-  let A : QuotientProductAtlas I M := quotientProductAtlas
-  let _ := A.charts
-  let _ := A.smoothManifold
-  let ghat := fun τ => quotientProductMetric A (g τ) lambda hlambda
-  have hs := c.smoothOn_map A hc
-  have him := (c.map_immersedOn_iff A hc).mpr hi
-  have hsq : Continuous (fun x => c.curvatureSq g lambda x t) := by
-    simpa only [ghat, c.map_curvatureSq_eq A g lambda hlambda hc hi _ t ht] using
-      (c.map.curvatureSq_contDiff ghat J hs him t ht).continuous
-  have hsp := (c.speed_contDiff_of_immersedOn g lambda hlambda hc hi t ht).continuous
-  have hper : Function.Periodic (fun x => c.curvatureSq g lambda x t) 1 := by
-    intro x
-    have h := c.map.curvatureSq_speed_periodic ghat J hs him t ht x
-    simp only [ghat, c.map_curvatureSq_eq A g lambda hlambda hc hi _ t ht,
-      c.map_speed_eq A g lambda hlambda hc _ t ht, c.speed_add_period g lambda hc t ht x] at h
-    exact mul_right_cancel₀ (ne_of_gt (c.speed_pos_of_immersedOn g lambda hlambda hi x t ht)) h
-  have hper' : Function.Periodic (fun x => c.curvature g lambda x t * c.speed g lambda x t) 1 := by
-    intro x
-    simp only [ProductCurve.curvature, hper x, c.speed_add_period g lambda hc t ht x]
-  have h := hper'.intervalIntegral_le_period (a := 0)
-    ((show Continuous (fun x => c.curvature g lambda x t * c.speed g lambda x t) from
-      hsq.sqrt.mul hsp).intervalIntegrable 0 (0 + 1))
-    (fun x => mul_nonneg (Real.sqrt_nonneg _) (c.speed_nonneg g lambda x t)) hqp
-  simpa only [zero_add, ProductCurve.arcTotalCurvature, ProductCurve.totalCurvature,
-    ProductCurve.integral] using h
 
 theorem totalCurvature_add_length_le_exp
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -351,41 +280,5 @@ theorem exists_uniform_curvature_concentration [CompactSpace M]
     hsol C K hC' hK hlen (fun x t ht => by rw [hsq x t ⟨ht.1.le, ht.2⟩]; exact hk x t ht)
     hDR hDDRic hpq (by rwa [hlenEq]) (by rwa [hsq p u ⟨hsu.le, le_rfl⟩])
   exact ⟨v, hv, (hlenEq p v).symm.trans heq, (htcEq p v).symm ▸ htc⟩
-
-omit [CompleteSpace E] [SigmaCompactSpace M] in
-theorem projection_sweptDensity_le_totalCurvature
-    (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
-    (lambda : ℝ) (hlambda : 0 < lambda) {J : Set ℝ}
-    (hc : c.IsSolutionOn g lambda J) (t : ℝ) (ht : t ∈ J) :
-    c.projection.sweptDensity g J t ≤ c.totalCurvature g lambda t := by
-  have hpoint : ∀ x, Real.sqrt (c.projection.normSq g
-        (c.projection.velocity (I := I) J) x t) *
-          c.projection.speed g x t ≤ c.curvature g lambda x t * c.speed g lambda x t := by
-    intro x
-    have hvel : c.projection.velocity (I := I) J x t =
-        (c.curvatureVector g lambda x t).1 := by
-      rw [← hc.equation x t ht]
-      rfl
-    have hnorm : c.projection.normSq g (c.projection.velocity (I := I) J) x t =
-        (g t).inner (c.projection.lift x t)
-          (c.curvatureVector g lambda x t).1 (c.curvatureVector g lambda x t).1 := by
-      simp only [CurveMap.normSq, hvel]
-    have hle : c.projection.normSq g (c.projection.velocity (I := I) J) x t ≤
-        c.curvatureSq g lambda x t := by
-      rw [hnorm, ProductCurve.curvatureSq, ProductCurve.normSq, ProductCurve.inner]
-      nlinarith [sq_nonneg (lambda * (c.curvatureVector g lambda x t).2)]
-    exact mul_le_mul (Real.sqrt_le_sqrt hle) (c.projection_speed_le g lambda x t)
-      (c.projection.speed_nonneg g x t) (c.curvature_nonneg g lambda x t)
-  have hr := c.sliceRegularity_of_immersedOn g lambda hlambda hc.smooth hc.immersed t ht
-  have hint : IntegrableOn (fun x => c.curvature g lambda x t * c.speed g lambda x t)
-      (Ioc (0 : ℝ) 1) volume :=
-    ((hr.curvatureSq_continuous.sqrt.mul hr.speed_continuous).intervalIntegrable 0 1).1
-  have hnn : 0 ≤ᵐ[volume.restrict (Ioc (0 : ℝ) 1)]
-      (fun x => Real.sqrt (c.projection.normSq g (c.projection.velocity (I := I) J) x t) *
-        c.projection.speed g x t) :=
-    ae_of_all _ (fun x => mul_nonneg (Real.sqrt_nonneg _) (c.projection.speed_nonneg g x t))
-  have hle := MeasureTheory.integral_mono_of_nonneg hnn hint (ae_of_all _ hpoint)
-  simpa only [CurveMap.sweptDensity, CurveMap.integral, ProductCurve.totalCurvature,
-    ProductCurve.integral, intervalIntegral.integral_of_le zero_le_one] using hle
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve

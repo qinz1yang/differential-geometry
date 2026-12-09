@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+public import DifferentialGeometry.Geometry.Collapse.Fibration.WholeSupportCount
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 

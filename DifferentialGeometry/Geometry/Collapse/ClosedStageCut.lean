@@ -2,10 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CircleStageProjection
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
-public import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainCutChoice
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.CutCore
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
-public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainSmoothBasesEuclid
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutChoiceGeometry
 public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 public import DifferentialGeometry.Geometry.Collapse.EdgeStageProjection
@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStage
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageGlobal
-public import DifferentialGeometry.Topology.Connectedness.Components
+public import DifferentialGeometry.Topology.Connected.EmbeddingComponents
 
 @[expose] public section
 

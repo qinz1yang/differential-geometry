@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
+public import DifferentialGeometry.Geometry.Hyperbolic.CoverCkErr
 public import DifferentialGeometry.Geometry.Metric.LogBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FlowlineUnique
 public import DifferentialGeometry.Analysis.Calculus.LocalCurve

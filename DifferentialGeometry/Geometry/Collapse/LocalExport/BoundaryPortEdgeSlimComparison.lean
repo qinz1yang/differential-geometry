@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdg
 public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-public import DifferentialGeometry.Geometry.Fibration.EdgeSlimAffineComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeSlimAffineComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 public section

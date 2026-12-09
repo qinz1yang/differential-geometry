@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.CircleRemainderBundle
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleRemainderBundle
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ZeroSublevelEdgePieces
 
 public section

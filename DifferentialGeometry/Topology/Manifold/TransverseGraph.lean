@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Topology.Covering.OrderedFiber
 public import DifferentialGeometry.Topology.Covering.SimplyConnected
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.NeZero

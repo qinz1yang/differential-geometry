@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.LocalAtTarget
-public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import DifferentialGeometry.Topology.RelativeInterior.RelativeInteriorRemoval
 
 public section
 

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Lp.SmoothApprox
 public import Mathlib.Analysis.Normed.Operator.Extend
 public import Mathlib.MeasureTheory.Function.L2Space
-public import DifferentialGeometry.Analysis.Sobolev.DifferenceQuotient.WeakDerivativeExistence
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivativeExistence
 
 public section
 

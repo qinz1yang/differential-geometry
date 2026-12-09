@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CollarLength
+public import DifferentialGeometry.Geometry.Neck.CollarLength
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

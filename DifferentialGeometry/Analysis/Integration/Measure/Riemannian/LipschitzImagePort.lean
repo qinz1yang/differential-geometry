@@ -8,8 +8,8 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evalu
 public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 public import DifferentialGeometry.Topology.FiberBundle.Separation
-public import DifferentialGeometry.Topology.LocallyLipschitzOperations
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.MetricSpace.LocallyLipschitzOperations
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

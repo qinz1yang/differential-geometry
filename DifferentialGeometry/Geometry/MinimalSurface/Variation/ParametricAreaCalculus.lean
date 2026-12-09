@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import DifferentialGeometry.Analysis.Calculus.Variation.ParametricIntegral
 public import Mathlib.Analysis.CStarAlgebra.Classes
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
 public section

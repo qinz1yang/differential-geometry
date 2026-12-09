@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.AdjointBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Polarization
-public import DifferentialGeometry.Analysis.Normed.QuadraticForm.Polarization
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Polarization
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct.Defs
 
 @[expose] public section

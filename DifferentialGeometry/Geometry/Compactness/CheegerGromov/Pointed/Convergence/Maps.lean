@@ -33,7 +33,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Topology.Exhaustion
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
 @[expose] public section

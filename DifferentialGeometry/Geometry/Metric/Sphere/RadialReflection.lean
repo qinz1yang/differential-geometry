@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-public import DifferentialGeometry.Analysis.Calculus.InnerProductSpace.Radial
+public import DifferentialGeometry.Analysis.InnerProductSpace.Radial
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 public import DifferentialGeometry.Topology.Manifold.SphereOrientation
 import all Mathlib.Algebra.CharZero.Defs

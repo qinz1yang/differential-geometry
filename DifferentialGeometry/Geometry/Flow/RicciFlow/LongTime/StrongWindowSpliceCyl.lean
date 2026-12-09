@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeck
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ShrinkingCylinder
 
 @[expose] public section
 

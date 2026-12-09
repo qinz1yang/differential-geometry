@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
-public import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
+public import DifferentialGeometry.Geometry.Normal.NearestNormalProjector
 
 public section
 

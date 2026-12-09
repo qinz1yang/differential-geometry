@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Po
 public import DifferentialGeometry.Geometry.Connection.SourceSectionNaturality
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

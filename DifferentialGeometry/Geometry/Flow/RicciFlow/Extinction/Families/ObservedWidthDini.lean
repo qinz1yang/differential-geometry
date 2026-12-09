@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width.Defs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.SurgeryWidthEvolution
 
 public section
 

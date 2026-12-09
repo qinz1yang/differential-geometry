@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Composition
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.DirichletEnergy.Composition
 
 public section
 

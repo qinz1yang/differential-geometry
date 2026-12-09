@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeRay
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PuncturedConeEnd
+public import DifferentialGeometry.Geometry.Neck.RayNeckConeEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueTracedLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeSectionalCurvature
 

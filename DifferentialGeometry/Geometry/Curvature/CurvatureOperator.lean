@@ -1,10 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.RadialOperator
-public import DifferentialGeometry.Geometry.Curvature.Curvature
+public import DifferentialGeometry.Geometry.Neck.StandardCap.Curvature
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalLowerBounds
-public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ConstCurvature
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
 
 @[expose] public section

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CarrierC1Regularity
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveCompactness
 public import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 public import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
 
 public section

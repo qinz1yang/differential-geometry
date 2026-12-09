@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
-public import DifferentialGeometry.Topology.ClosedCover
+public import DifferentialGeometry.Topology.ContinuousMap.ClosedCover
 
 public section
 

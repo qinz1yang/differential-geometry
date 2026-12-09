@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ClosedRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl
-public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Neck.StandardCap.Distance
 public import DifferentialGeometry.Geometry.Metric.TerminalFamily
 
 public section

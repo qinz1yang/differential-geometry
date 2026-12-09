@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.MetricLocality
 public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 @[expose] public section
 

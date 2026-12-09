@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarH
 public import DifferentialGeometry.Geometry.Metric.BasicBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
-public import DifferentialGeometry.Analysis.Calculus.Approximation.SmoothC2
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.SmoothC2
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Blend
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 

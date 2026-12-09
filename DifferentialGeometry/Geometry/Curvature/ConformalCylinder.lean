@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Conformal
 public import DifferentialGeometry.Geometry.Curvature.Cylinder.ProductMetric
-public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ConstCurvature
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
 public import DifferentialGeometry.Geometry.Operator.Cylinder
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities

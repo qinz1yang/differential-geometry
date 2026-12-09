@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
-public import DifferentialGeometry.Topology.Metric.CompactUniformity
+public import DifferentialGeometry.Topology.MetricSpace.CompactUniformity
 
 @[expose] public section
 

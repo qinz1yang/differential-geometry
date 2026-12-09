@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
 public import DifferentialGeometry.Geometry.Boundary.Normal.InwardCurve
-public import DifferentialGeometry.Geometry.Gradient.Normalized
+public import DifferentialGeometry.Geometry.Operator.Gradient.Normalized
 
 public section
 

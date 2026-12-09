@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingCurve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometry
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckAmbientDistance

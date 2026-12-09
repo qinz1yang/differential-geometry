@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Components
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 public section

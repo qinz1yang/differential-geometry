@@ -21,7 +21,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Surv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
 public import DifferentialGeometry.Geometry.Neck.NormalizedLift
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Hyperbolic.IsometrySmooth
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
+public import DifferentialGeometry.Geometry.Hyperbolic.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlowPkg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPreimage

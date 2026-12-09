@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.Cylinder
 public import DifferentialGeometry.Geometry.Curvature.ConformalScalarImprovement
 public import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
-public import DifferentialGeometry.Geometry.Metric.ConformalEstimates
+public import DifferentialGeometry.Geometry.Neck.StandardCap.ConformalEstimates
 public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 public import DifferentialGeometry.Geometry.Operator.Restriction
 import all Mathlib.Algebra.Group.Basic

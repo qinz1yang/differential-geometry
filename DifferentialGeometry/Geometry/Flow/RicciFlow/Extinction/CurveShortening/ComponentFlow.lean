@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
-public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Components
 
 public section
 

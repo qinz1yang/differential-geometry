@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Topology.Manifold.SmallTransport
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs

@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Topology.Semicontinuity.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
-public import DifferentialGeometry.Analysis.Calculus.Variations.MomentumPrimitive
+public import DifferentialGeometry.Analysis.Calculus.Variation.MomentumPrimitive
 
 @[expose] public section
 

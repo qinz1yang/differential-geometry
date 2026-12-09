@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSur
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontRow
 public import DifferentialGeometry.Topology.Ehresmann.ArcPointDatum
-public import DifferentialGeometry.Topology.Proper.SignedFunction
+public import DifferentialGeometry.Topology.ProperMap.SignedFunction
 
 public section
 

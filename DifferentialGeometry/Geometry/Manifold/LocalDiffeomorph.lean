@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarLinearMap
-public import DifferentialGeometry.Topology.Manifold.InverseFunction.Injective
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Injective
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import Mathlib.Data.Bundle

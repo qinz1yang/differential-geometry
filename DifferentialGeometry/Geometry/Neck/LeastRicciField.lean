@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Gradient.SignedDifference
+public import DifferentialGeometry.Geometry.Operator.Gradient.SignedDifference
 public import DifferentialGeometry.Geometry.Neck.Chart
 public import DifferentialGeometry.Analysis.LinearAlgebra.SelfAdjointEigenvectorUniqueness
 

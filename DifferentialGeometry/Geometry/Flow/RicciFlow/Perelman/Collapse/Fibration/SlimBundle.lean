@@ -1,9 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.SlimPieceDecomposition
-public import DifferentialGeometry.Geometry.Fibration.SlimSubmersion
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimPieceDecomposition
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimSubmersion
 public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
-public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainSlimFibres
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.SlimLevelFibreTypes
 
 public section

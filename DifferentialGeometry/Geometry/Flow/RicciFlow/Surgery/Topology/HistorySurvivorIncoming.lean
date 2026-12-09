@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.PullbackScaling
 public import DifferentialGeometry.Topology.Manifold.OpenCoverLocalDiffeomorph
 public import DifferentialGeometry.Topology.Embedding.Open
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs

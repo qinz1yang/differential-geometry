@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy
-public import DifferentialGeometry.Geometry.Metric.GrowingInitialCylinderCharts
+public import DifferentialGeometry.Geometry.Neck.StandardCap.GrowingInitialCylinderCharts
 public import DifferentialGeometry.Geometry.Neck.CylinderExhaustion
 public import DifferentialGeometry.Topology.Exhaustion
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas

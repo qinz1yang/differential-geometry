@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Logic.Equiv.Prod
-public import DifferentialGeometry.Topology.FiberwiseHomeomorph
+public import DifferentialGeometry.Topology.Homeomorph.FiberwiseHomeomorph
 
 @[expose] public section
 

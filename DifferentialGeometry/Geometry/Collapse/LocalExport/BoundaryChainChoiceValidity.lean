@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
-public import DifferentialGeometry.Geometry.Fibration.StageChainRoughData
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainRoughData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
 

@@ -1,0 +1,561 @@
+module
+
+public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CloudPlaneCoherence
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimGraphModel
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimRank
+public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+section Generic
+
+variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup H] [NormedSpace ℝ H]
+
+private theorem finrank_range_eq_one_of_norm_le_SGP5 (T : ℝ →L[ℝ] H)
+    (hT : ∀ v, ‖v‖ ≤ ‖T v‖) : Module.finrank ℝ T.range = 1 := by
+  have hinj : Function.Injective T := by
+    intro z w hzw
+    have h := hT (z - w)
+    rw [map_sub, hzw, sub_self, norm_zero] at h
+    exact sub_eq_zero.mp (norm_le_zero_iff.mp h)
+  have h := LinearMap.finrank_range_of_inj (f := T.toLinearMap) hinj
+  rw [Module.finrank_self] at h
+  exact h
+
+private theorem hausdorffEDist_ball_le_of_uniform_scaled_coverage_SGP5
+    (S Sh : Set H) (x : H) (hx : x ∈ S) {ri rs Γ sg eg C : ℝ} (hri : 0 < ri)
+    (hSh : Sh = (fun y => ri⁻¹ • y) '' S) (T : E →L[ℝ] H)
+    (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200) (hC : 0 < C)
+    (hsgC : sg < Γ ^ 3 / (100 * C)) (hegΓ : eg < Γ * sg / 100)
+    (hAS1 : 3 * ri / 4 ≤ rs) (hAS2 : rs ≤ 5 * ri / 4)
+    (hcoverage : ∀ {R : ℝ}, 0 < R → R < 1 / 100 →
+      hausdorffDist (Sh ∩ closedBall (ri⁻¹ • x) R)
+        ((fun v => ri⁻¹ • x + T v) '' (univ : Set E) ∩ closedBall (ri⁻¹ • x) R) ≤
+        3 * (2 * eg + C * R ^ 2 / 2)) :
+    hausdorffEDist (S ∩ ball x (sg * rs / Γ))
+      ((AffineSubspace.mk' x T.range : Set H) ∩ ball x (sg * rs / Γ)) ≤
+      ENNReal.ofReal (Γ * (sg * rs)) := by
+  obtain ⟨hrlo, hrhi, hr, hd⟩ := scaled_radius_bounds hsg.le hri hΓ hAS1 hAS2
+  obtain ⟨hRh0, hRh, ht0, ht1, htR0, htR, hbud, hbudt, hslack⟩ :=
+    scaled_parameter_bounds hΓ hΓ1 hsg hsgΓ hC hsgC hegΓ hrlo hrhi
+  exact hausdorffEDist_ball_le_of_scaled_coverage S Sh x hx hri hSh T
+    hRh0 ht0 ht1 ((hcoverage hRh0 hRh).trans_lt hbud)
+    ((hcoverage htR0 htR).trans_lt hbudt) hslack hr hd
+
+end Generic
+
+section Pointwise
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc : ℝ}
+  {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
+  [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
+
+variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+  (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
+
+theorem exists_coordinate_retraction (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
+    ∃ Pc : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ, (∀ z, ‖Pc z‖ ≤ ‖z‖) ∧
+      (∀ u, Pc (sgpFullGraph L Z i sgn c zsgn zc u) = u) ∧
+      ∀ q, L.slim.cutoff i.1 q = 1 →
+        Pc ((ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) q) =
+          (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q := by
+  let f : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →ₗ[ℝ] ℝ :=
+    { toFun := fun z => (z (.inr (.inl i))).fst 0
+      map_add' := fun z w => by simp
+      map_smul' := fun a z => by simp }
+  have hf : ∀ z, ‖f z‖ ≤ 1 * ‖z‖ := by
+    intro z
+    rw [one_mul]
+    calc ‖f z‖ = ‖(z (.inr (.inl i))).fst 0‖ := rfl
+      _ ≤ ‖(z (.inr (.inl i))).fst‖ := PiLp.norm_apply_le _ 0
+      _ ≤ ‖z (.inr (.inl i))‖ := WithLp.norm_fst_le _ _
+      _ ≤ ‖z‖ := PiLp.norm_apply_le _ _
+  refine ⟨f.mkContinuous 1 hf, fun z => ?_, fun u => ?_, fun q hq => ?_⟩
+  · rw [LinearMap.mkContinuous_apply]
+    simpa using hf z
+  · rw [LinearMap.mkContinuous_apply]
+    change (sgpFullGraph L Z i sgn c zsgn zc u (.inr (.inl i))).fst 0 = u
+    rw [sgpFullGraph_own]
+    simp [planeAxis_apply]
+  · rw [LinearMap.mkContinuous_apply]
+    have hi := (Set.Finite.mem_toFinset _).mp i.2
+    have h1 : cgpProjMap L Z (cgpSlimProjectionTags L Z) q (.inr (.inl i)) =
+        cgpGlobalMap L Z q (.inr (.inl i)) :=
+      cgpProjMap_apply_of_mem L Z (slim_marker_mem_cgpSlimProjectionTags L Z i) q
+    have h2 : cgpGlobalMap L Z q (.inr (.inl i)) =
+        WithLp.toLp 2 ((ρ i.1 * L.slim.cutoff i.1 q) • planeAxis ((L.slim.centre i.1 hi).coord q),
+          ρ i.1 * L.slim.cutoff i.1 q) := rfl
+    change (((ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) q) (.inr (.inl i))).fst 0 = _
+    rw [PiLp.smul_apply, h1, h2, hq, mul_one]
+    have hc : (ρ i.1)⁻¹ * (ρ i.1 * (L.slim.centre i.1 hi).coord q) =
+        (L.slim.centre i.1 hi).coord q := by
+      rw [← mul_assoc, inv_mul_cancel₀ (hρ i.1).ne', one_mul]
+    simpa [planeAxis_apply] using hc
+
+theorem scaled_coverage (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+    (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : L.slim.finite_centres.toFinset)
+    (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
+    (hs0 : ∀ k (hk : k ∈ Z.centres), sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k hk →
+      1 ≤ (Z.zero k hk).radius / ρ i.1)
+    (huniq : ∀ k₁ (hk₁ : k₁ ∈ Z.centres) k₂ (hk₂ : k₂ ∈ Z.centres),
+      sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₁ hk₁ → sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₂ hk₂ →
+      k₁ = k₂) {eg : ℝ} (heg : 0 ≤ eg)
+    (hSG : ∀ x ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
+      |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x| ≤ 8 * 10 ^ 5 * Δ →
+      ‖(ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) x - sgpFullGraph L Z i sgn c zsgn zc
+        ((L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ < eg)
+    {p : X} (hp : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
+    (hη : |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
+      7 * (10 ^ 5 * Δ))
+    {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1 / 100) :
+    hausdorffDist ((fun q => (ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) q) '' slimCloudSet L 8 ∩
+        closedBall ((ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) p) R)
+      ((fun v => (ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) p +
+          fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc)
+            ((L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p) v) ''
+          (univ : Set ℝ) ∩
+        closedBall ((ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) p) R) ≤
+      3 * (2 * eg + sgpGraphBound * R ^ 2 / 2) := by
+  have hi := (Set.Finite.mem_toFinset _).mp i.2
+  have hri := hρ i.1
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hG := four_le_sgpGraphBound
+  obtain ⟨Pc, hP, hgraph, hPq⟩ := exists_coordinate_retraction L Z i sgn c zsgn zc
+  have h78 : 7 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by nlinarith only [hΔ0]
+  have hη8 : |(L.slim.centre i.1 hi).coord p| ≤ 8 * 10 ^ 5 * Δ := hη.trans h78
+  have hcutp : L.slim.cutoff i.1 p = 1 := by
+    rw [slimFamily_cutoff_eq L hi]
+    exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hp hη8
+  have hPx := hPq p hcutp
+  have hreg : ∀ u ∈ closedBall (Pc ((ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) p)) R,
+      ContDiffAt ℝ 2 (sgpFullGraph L Z i sgn c zsgn zc) u :=
+    fun u _ => ((contDiff_sgpFullGraph L Z i sgn c zsgn zc).of_le (by simp)).contDiffAt
+  have hsecond : ∀ u ∈ closedBall (Pc ((ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) p)) R,
+      ‖iteratedFDeriv ℝ 2 (sgpFullGraph L Z i sgn c zsgn zc) u‖ ≤ sgpGraphBound :=
+    fun u _ => (full_model_bounds L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0 huniq u).2.2
+  have hlocal : ∀ y ∈ (fun q => (ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) q) '' slimCloudSet L 8 ∩
+      closedBall ((ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) p) R,
+      ∃ q ∈ {q | q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
+        |(L.slim.centre i.1 hi).coord q| ≤ 8 * 10 ^ 5 * Δ},
+        (ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) q = y ∧
+          Pc y = (L.slim.centre i.1 hi).coord q := by
+    rintro y ⟨⟨q, -, rfl⟩, hy⟩
+    have hdist : dist (cgpProjMap L Z (cgpSlimProjectionTags L Z) q) (cgpProjMap L Z (cgpSlimProjectionTags L Z) p) ≤
+        R * ρ i.1 := by
+      rw [mem_closedBall, dist_smul₀, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hri),
+        inv_mul_le_iff₀ hri] at hy
+      simpa only [mul_comm] using hy
+    obtain ⟨hqb, hcutq, -, hηq⟩ := slim_marker_localization L Z hΔ i hp hη hR0.le hR1 hdist
+    exact ⟨q, ⟨hqb, hηq.le⟩, rfl, hPq q hcutq⟩
+  have happrox : ∀ q ∈ {q | q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
+      |(L.slim.centre i.1 hi).coord q| ≤ 8 * 10 ^ 5 * Δ},
+      dist ((ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) q)
+        (sgpFullGraph L Z i sgn c zsgn zc ((L.slim.centre i.1 hi).coord q)) ≤ eg := by
+    intro q hq
+    rw [dist_eq_norm]
+    exact (hSG q hq.1 hq.2).le
+  have hcover : ∀ u ∈ closedBall (Pc ((ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) p)) R,
+      ∃ q ∈ {q | q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
+        |(L.slim.centre i.1 hi).coord q| ≤ 8 * 10 ^ 5 * Δ},
+        (L.slim.centre i.1 hi).coord q = u ∧
+          (ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) q ∈
+            (fun q => (ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) q) '' slimCloudSet L 8 := by
+    intro u hu
+    rw [hPx, mem_closedBall, Real.dist_eq] at hu
+    have hu8 : |u| ≤ 8 * 10 ^ 5 * Δ := by
+      have h1 := abs_sub_abs_le_abs_sub u ((L.slim.centre i.1 hi).coord p)
+      have h2 : (1 : ℝ) / 100 ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ]
+      linarith only [h1, hu, hη, h2, hR1]
+    obtain ⟨q, hq8, hqb, hqu, -⟩ := coordinate_coverage L hΔ0.le i hu8
+    exact ⟨q, ⟨hqb, by rw [hqu]; exact hu8⟩, hqu, ⟨q, hq8, rfl⟩⟩
+  have hk := hausdorffDist_coordinate_graph_coverage_le
+    (fun q => (ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) q) (L.slim.centre i.1 hi).coord
+    {q | q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧ |(L.slim.centre i.1 hi).coord q| ≤ 8 * 10 ^ 5 * Δ}
+    (sgpFullGraph L Z i sgn c zsgn zc) Pc hP hgraph
+    ((fun q => (ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) q) '' slimCloudSet L 8)
+    ((ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) p) ⟨p, ⟨i, hp, hη8⟩, rfl⟩ hR0
+    (by linarith only [hG]) heg hreg hsecond hlocal happrox hcover
+  rw [hPx] at hk
+  exact hk
+
+theorem point (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+    (i : L.slim.finite_centres.toFinset)
+    (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
+    (hs0 : ∀ k (hk : k ∈ Z.centres), sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k hk →
+      1 ≤ (Z.zero k hk).radius / ρ i.1)
+    (huniq : ∀ k₁ (hk₁ : k₁ ∈ Z.centres) k₂ (hk₂ : k₂ ∈ Z.centres),
+      sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₁ hk₁ → sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₂ hk₂ →
+      k₁ = k₂) {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
+    (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (hegΓ : eg < Γ * sg / 100)
+    (hSG : ∀ x ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
+      |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x| ≤ 8 * 10 ^ 5 * Δ →
+      ‖(ρ i.1)⁻¹ • cgpProjMap L Z (cgpSlimProjectionTags L Z) x - sgpFullGraph L Z i sgn c zsgn zc
+        ((L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ < eg)
+    {p : X} (hp : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
+    (hη : |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
+      7 * (10 ^ 5 * Δ)) :
+    Module.finrank ℝ (fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc)
+        ((L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p)).range = 1 ∧
+      ∀ select : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X,
+        (∀ x ∈ cgpProjMap L Z (cgpSlimProjectionTags L Z) '' slimCloudSet L 8,
+          cgpProjMap L Z (cgpSlimProjectionTags L Z) (select x) = x) →
+        hausdorffEDist (cgpProjMap L Z (cgpSlimProjectionTags L Z) '' slimCloudSet L 8 ∩
+            ball (cgpProjMap L Z (cgpSlimProjectionTags L Z) p)
+              (sg * ρ (select (cgpProjMap L Z (cgpSlimProjectionTags L Z) p)) / Γ))
+          ((AffineSubspace.mk' (cgpProjMap L Z (cgpSlimProjectionTags L Z) p)
+              (fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc)
+                ((L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p)).range :
+                Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
+            ball (cgpProjMap L Z (cgpSlimProjectionTags L Z) p)
+              (sg * ρ (select (cgpProjMap L Z (cgpSlimProjectionTags L Z) p)) / Γ)) ≤
+          ENNReal.ofReal (Γ * (sg * ρ (select (cgpProjMap L Z (cgpSlimProjectionTags L Z) p)))) := by
+  have hi := (Set.Finite.mem_toFinset _).mp i.2
+  let F : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) := cgpProjMap L Z (cgpSlimProjectionTags L Z)
+  let Φ : ℝ → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) := sgpFullGraph L Z i sgn c zsgn zc
+  let η : X → ℝ := (L.slim.centre i.1 hi).coord
+  let Tp : ℝ →L[ℝ] BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) := fderiv ℝ Φ (η p)
+  have hri := hρ i.1
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1) hΔ
+  have hG := four_le_sgpGraphBound
+  obtain ⟨hTlow, -⟩ := model_reference L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0 huniq
+    (η p)
+  refine ⟨?_, fun select hselect => ?_⟩
+  · exact finrank_range_eq_one_of_norm_le_SGP5 Tp hTlow
+  have h78 : 7 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by
+    simpa only [mul_assoc] using
+      mul_le_mul_of_nonneg_right (by norm_num : (7 : ℝ) * 10 ^ 5 ≤ 8 * 10 ^ 5) hΔ0.le
+  have hη8 : |η p| ≤ 8 * 10 ^ 5 * Δ := hη.trans h78
+  have hcutp : L.slim.cutoff i.1 p = 1 := by
+    rw [slimFamily_cutoff_eq L hi]
+    exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hp hη8
+  have hp8 : p ∈ slimCloudSet L 8 := ⟨i, hp, hη8⟩
+  have hsel : F (select (F p)) = F p := hselect (F p) ⟨p, hp8, rfl⟩
+  have hmark : 0 < cgpMarker L Z (.inr (.inl i))
+      (F (select (F p))) := by
+    rw [hsel]
+    have h1 : F p (.inr (.inl i)) =
+        cgpGlobalMap L Z p (.inr (.inl i)) :=
+      cgpProjMap_apply_of_mem L Z (slim_marker_mem_cgpSlimProjectionTags L Z i) p
+    change 0 < (F p (.inr (.inl i))).snd
+    rw [h1]
+    change 0 < ρ i.1 * L.slim.cutoff i.1 p
+    rw [hcutp, mul_one]
+    exact hri
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
+    calc Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
+      _ ≤ 1 / 4 := hLΛ.le.trans (by norm_num)
+  obtain ⟨hAS1, hAS2⟩ := (slim_cloud_scale L Z hΔ hΛ hsmall).1 i _ hmark
+  have hcoverage := fun {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1 / 100) =>
+    scaled_coverage L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0 huniq
+      heg.le hSG hp hη hR0 hR1
+  exact hausdorffEDist_ball_le_of_uniform_scaled_coverage_SGP5
+    (F '' slimCloudSet L 8)
+    ((fun q => (ρ i.1)⁻¹ • F q) '' slimCloudSet L 8)
+    (F p) ⟨p, hp8, rfl⟩ hri
+    (Set.image_image (fun y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) => (ρ i.1)⁻¹ • y)
+      F (slimCloudSet L 8)).symm
+    Tp hΓ hΓ1 hsg hsgΓ (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4000) hG)
+    hsgC hegΓ hAS1 hAS2 hcoverage
+
+end Pointwise
+
+section Row
+
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
+
+private theorem exists_plane_field_of_slim_cloud
+    {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+    [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {Γ sg eg : ℝ}
+    {P : LocalChartAtlasWithSlimValueAndZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz}
+    (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+    (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T)
+    (hσs : 0 < σs) (hσ1 : σs < 1 / 100)
+    (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
+    (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (hegΓ : eg < Γ * sg / 100)
+    (hrowP : ∀ i : P.toLocalChartFamily.slim.finite_centres.toFinset, ∃ sgn c zsgn zc : X → ℝ,
+          (∀ j, |sgn j| ≤ 1) ∧ (∀ k, |zsgn k| ≤ 1) ∧
+          (∀ x ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
+            |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x| ≤
+              8 * 10 ^ 5 * Δ →
+            ‖(ρ i.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero
+                (cgpSlimProjectionTags P.toLocalChartFamily P.zero) x -
+              sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc
+                ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ < eg ∧
+            ∀ w : TangentSpace 𝓘(ℝ, E3) x,
+              ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                  (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) x w -
+                fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
+                  ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
+                  (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i.1
+                    ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)‖ ≤
+                eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner x w w)) ∧
+          ∀ p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
+            |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
+              7 * (10 ^ 5 * Δ) →
+            ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
+              cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) p →
+            let Tx := fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
+              ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p)
+            let Pq := Tx.range.orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+              (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
+            Function.Surjective Pq ∧
+            (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+              eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+            (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+              1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
+            ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v))
+    : ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+      slimCloudSet P.toLocalChartFamily 7,
+      ∃ W : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        Module.finrank ℝ W = 1 ∧
+        (∀ select : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+          (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+              slimCloudSet P.toLocalChartFamily 8,
+            cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)
+              (select x) = x) →
+          hausdorffEDist (cgpProjMap P.toLocalChartFamily P.zero
+              (cgpSlimProjectionTags P.toLocalChartFamily P.zero) '' slimCloudSet P.toLocalChartFamily 8 ∩
+              ball x (sg * ρ (select x) / Γ))
+            ((AffineSubspace.mk' x W :
+                Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+              ball x (sg * ρ (select x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (select x)))) ∧
+        ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
+        ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
+          x →
+        let Pq := W.orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+          (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
+        Function.Surjective Pq ∧
+        (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+            (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+          eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+        (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+          1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
+        ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
+    rintro x ⟨p, ⟨i, hp, hηp⟩, rfl⟩
+    have hi := (Set.Finite.mem_toFinset _).mp i.2
+    have hηp' : |(P.slim.centre i.1 hi).coord p| ≤ 7 * (10 ^ 5 * Δ) := by
+      rw [← mul_assoc]
+      exact hηp
+    have hrowi := hrowP i
+    obtain ⟨sgn, c, zsgn, zc, hsgn, hzsgn, hSG, hrk⟩ := hrowi
+    have hs01 := slim_comparison_list P.toLocalChartAtlasWithResidual hΛ hΔ hLΛ he hT hσs.le hσ1.le hi
+    obtain ⟨-, -, -, huniq, hzero01, -⟩ := hs01
+    have hs0 : ∀ k (hk : k ∈ P.zero.centres),
+        sgpZeroMeets P.zero (Δ := Δ) (ρ := ρ) i.1 k hk → 1 ≤ (P.zero.zero k hk).radius / ρ i.1 :=
+      fun k hk hm => (one_le_div_twenty hΔ hT).trans (hzero01 k hk hm).1
+    have hpoint := point P.toLocalChartFamily P.zero hΔ hΛ hLΛ i sgn c zsgn zc hsgn
+      hzsgn hs0 huniq hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ (fun y hy hyη => (hSG y hy hyη).1) hp hηp'
+    have hrkp := hrk p hp hηp'
+    exact ⟨_, hpoint.1, hpoint.2, i, hrkp⟩
+
+theorem exists_rank_one_plane_field {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hΓ : 0 < Γ)
+    (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
+    (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
+    (hegΓ : eg < Γ * sg / 100) :
+    ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
+      ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+        [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+        (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
+        (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
+        (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
+        (P : LocalChartAtlasWithSlimValueAndZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+          εr e T V vs ζ Λz),
+        β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
+        e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
+        0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
+        0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
+        εr < θ / (100 * (1000000 * Δ)) →
+        ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+          (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+              slimCloudSet P.toLocalChartFamily 7, Module.finrank ℝ (plane x) = 1) ∧
+          (∀ select : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+            (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+                slimCloudSet P.toLocalChartFamily 8,
+              cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)
+                (select x) = x) →
+            ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+                slimCloudSet P.toLocalChartFamily 7,
+              hausdorffEDist (cgpProjMap P.toLocalChartFamily P.zero
+                  (cgpSlimProjectionTags P.toLocalChartFamily P.zero) '' slimCloudSet P.toLocalChartFamily 8 ∩
+                  ball x (sg * ρ (select x) / Γ))
+                ((AffineSubspace.mk' x (plane x) :
+                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                  ball x (sg * ρ (select x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (select x)))) ∧
+          ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+              slimCloudSet P.toLocalChartFamily 7,
+            ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
+            ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
+              x →
+            let Pq := (plane x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+              (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
+            Function.Surjective Pq ∧
+            (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+              eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+            (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+              1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
+            ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
+  obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, hrow⟩ := slim_rank hΔ hβ₂ hβ₂1 heg heg1
+  have hθ2 : θ ^ 2 / 10 ^ 6 < 1 / 100 := by
+    have : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
+    rw [div_lt_iff₀ (by norm_num)]
+    linarith only [this]
+  refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
+  intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
+    hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
+  have hrowP := hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε
+    γc βc Lmax τ γ δ εr e T V vs ζ Λz P hβ2 hβ1 hLmax hΛ hLΛ he hT
+    hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
+  have hσ1 : σs < 1 / 100 := hσθ.trans hθ2
+  have hpt := exists_plane_field_of_slim_cloud (P := P) hΔ hΛ hLΛ he hT hσs hσ1 hΓ hΓ1 hsg hsgΓ
+    hsgC heg hegΓ hrowP
+  choose! plane hplane using hpt
+  exact ⟨plane, fun x hx => (hplane x hx).1, fun select hselect x hx =>
+    (hplane x hx).2.1 select hselect, fun x hx => (hplane x hx).2.2⟩
+
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
+
+theorem exists_rank_one_plane_field_of_edge_sections {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hΓ : 0 < Γ)
+    (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
+    (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
+    (hegΓ : eg < Γ * sg / 100) :
+    ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
+      ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+        [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+        (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
+        (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
+        (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+          εr e T V vs ζ Λz),
+        β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
+        e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
+        0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
+        0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
+        εr < θ / (100 * (1000000 * Δ)) →
+        ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+          (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+              slimCloudSet P.toLocalChartFamily 7, Module.finrank ℝ (plane x) = 1) ∧
+          (∀ select : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+            (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+                slimCloudSet P.toLocalChartFamily 8,
+              cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)
+                (select x) = x) →
+            ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+                slimCloudSet P.toLocalChartFamily 7,
+              hausdorffEDist (cgpProjMap P.toLocalChartFamily P.zero
+                  (cgpSlimProjectionTags P.toLocalChartFamily P.zero) '' slimCloudSet P.toLocalChartFamily 8 ∩
+                  ball x (sg * ρ (select x) / Γ))
+                ((AffineSubspace.mk' x (plane x) :
+                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                  ball x (sg * ρ (select x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (select x)))) ∧
+          ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+              slimCloudSet P.toLocalChartFamily 7,
+            ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
+            ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
+              x →
+            let Pq := (plane x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+              (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
+            Function.Surjective Pq ∧
+            (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+              eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+            (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+              1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
+            ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
+  obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, h⟩ :=
+    exists_rank_one_plane_field hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
+  refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
+  intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
+  exact h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
+    P.toLocalChartAtlasWithSlimValueAndZeroShell
+
+theorem lambda_le_quarter {Δ Λ : ℝ} (h : 1000000 * Δ * Λ < 1 / 100000) :
+    Λ * (1000000 * Δ) ≤ 1 / 4 := by
+  rw [mul_comm]
+  linarith
+
+theorem slim_coherence {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+    (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
+    (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
+    (hegΓ : eg < Γ * sg / 100) :
+    ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
+      ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+        [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+        (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
+        (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
+        (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+          εr e T V vs ζ Λz),
+        β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
+        e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
+        0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
+        0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
+        εr < θ / (100 * (1000000 * Δ)) →
+        ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+          ∀ select : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+            (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+                slimCloudSet P.toLocalChartFamily 8,
+              cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)
+                (select x) = x) →
+            ∀ L' : ℝ, 1 ≤ L' → L' * sg ≤ 1 / 5 →
+            Γ < min (1 / (4 * (5 / 3)))
+              (min (1 / (2 * (L' * (5 / 3) + 3))) (1 / (4 * (5 / 3 + 1)))) →
+            ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+                slimCloudSet P.toLocalChartFamily 7,
+            ∀ y ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+                slimCloudSet P.toLocalChartFamily 7,
+              dist y x ≤ L' * max (sg * ρ (select x)) (sg * ρ (select y)) →
+              ‖(plane x)ᗮ.starProjection (y - x)‖ ≤ Γ * (sg * ρ (select x)) ∧
+                ‖(plane x)ᗮ.starProjection - (plane y)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * Γ := by
+  obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, h⟩ :=
+    exists_rank_one_plane_field_of_edge_sections hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
+  refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
+  intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
+    hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
+  have hP := h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
+    hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
+  obtain ⟨plane, hdim, hcloud, -⟩ := hP
+  have hsmall := lambda_le_quarter hLΛ
+  refine ⟨plane, fun select hselect L' hL' hLsg hδsmall => ?_⟩
+  exact slim_cloud P.toLocalChartFamily P.zero hΔ hΛ hsmall select hselect hL' hsg hLsg plane
+    hdim hΓ hδsmall (hcloud select hselect)
+
+end Row
+
+end DifferentialGeometry.Geometry.Collapse

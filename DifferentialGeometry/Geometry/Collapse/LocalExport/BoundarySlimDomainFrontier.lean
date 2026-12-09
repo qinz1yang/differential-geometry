@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFaces
-public import DifferentialGeometry.Topology.Maps.Proper.Frontier
+public import DifferentialGeometry.Topology.ProperMap.Frontier
 
 public section
 

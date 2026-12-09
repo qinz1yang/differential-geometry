@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSublevel
 public import DifferentialGeometry.Topology.Connected.SublevelNeighborhood
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SmoothCutCapTransitionInstance
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransitionInstance
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSeparation

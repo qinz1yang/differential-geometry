@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Pullback
 public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.PullbackDistance
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 public import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
 public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
@@ -11,7 +11,6 @@ public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
-
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section

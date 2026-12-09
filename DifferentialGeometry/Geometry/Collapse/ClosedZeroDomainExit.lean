@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelSelectedSmoothCore
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
-public import DifferentialGeometry.Geometry.Fibration.ZeroDomainDecomposition
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroDomainDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkKernel
 
 @[expose] public section

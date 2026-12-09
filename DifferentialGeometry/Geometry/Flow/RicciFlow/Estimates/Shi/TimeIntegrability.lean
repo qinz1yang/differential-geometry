@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.SqrtIntegrability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.NormJoint
 
 public section

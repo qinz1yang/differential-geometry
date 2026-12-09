@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 public section

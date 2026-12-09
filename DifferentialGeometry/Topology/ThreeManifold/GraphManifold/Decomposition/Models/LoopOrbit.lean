@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Basic.OpenSets
+public import DifferentialGeometry.Topology.Sets.OpenSets
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelSphere
 
 @[expose] public section

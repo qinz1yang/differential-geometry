@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-public import DifferentialGeometry.Topology.Sublevel
+public import DifferentialGeometry.Topology.LevelSet.Sublevel
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

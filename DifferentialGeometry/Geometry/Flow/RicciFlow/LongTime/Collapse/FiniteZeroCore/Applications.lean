@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectionalCarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.NonnegativeSectionalCarrier
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 
 public section

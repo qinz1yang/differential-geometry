@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.EuclideanDisk.FinitePunctures
+public import DifferentialGeometry.Topology.ClosedBall.FinitePunctures
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.CoincidentGermClosure
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FiniteFibers
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileFiniteCriticalSet

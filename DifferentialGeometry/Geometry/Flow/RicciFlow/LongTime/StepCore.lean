@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
+public import DifferentialGeometry.Geometry.Hyperbolic.Comparison
 public import DifferentialGeometry.Geometry.Metric.CompactlySupportedIsotopy
 public import DifferentialGeometry.Geometry.Hyperbolic.CkChartError
 public import DifferentialGeometry.Geometry.Hyperbolic.PullbackErrorEstimate

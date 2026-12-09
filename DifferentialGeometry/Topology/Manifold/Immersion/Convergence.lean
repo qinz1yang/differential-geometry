@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Tactic.Linarith
-public import DifferentialGeometry.Analysis.Calculus.InverseFunction.QuantitativeInjectivity
+public import DifferentialGeometry.Analysis.Calculus.Inverse.QuantitativeInjectivity
 
 public section
 

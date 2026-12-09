@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainNumbers
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
-public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SelectionMeanBounds
 
 @[expose] public section
 

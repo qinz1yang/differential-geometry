@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
 public import DifferentialGeometry.Topology.VectorField.CollarExtension
 public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
-public import DifferentialGeometry.Analysis.Calculus.Real.Elementary
+public import DifferentialGeometry.Analysis.Real.Elementary
 public import DifferentialGeometry.Analysis.Real.StereographicHeight
 
 @[expose] public section

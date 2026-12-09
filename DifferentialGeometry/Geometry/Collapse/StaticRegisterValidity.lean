@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Boundary.ClosedMemberModel
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
+public import DifferentialGeometry.Geometry.Collapse.Fibration.AdjustmentChoice
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterFamilyAdapter
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative

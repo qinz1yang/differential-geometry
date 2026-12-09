@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskFullJacobiPotential
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.MorreyStabilityInequality
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

@@ -1,11 +1,12 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductFamilyExistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductHeightContinuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductLiftInvariants
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductFamilyExistence
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductHeightContinuity
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductLiftInvariants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampCurvatureBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampPersistence
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.RampPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampLength
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
 
 public section
 

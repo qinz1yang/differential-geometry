@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsom
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-public import DifferentialGeometry.Geometry.Fibration.HeightComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.HeightComparison
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 
 @[expose] public section

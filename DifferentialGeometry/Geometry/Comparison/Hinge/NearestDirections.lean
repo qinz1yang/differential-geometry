@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
-public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
+public import DifferentialGeometry.Geometry.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 public import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion

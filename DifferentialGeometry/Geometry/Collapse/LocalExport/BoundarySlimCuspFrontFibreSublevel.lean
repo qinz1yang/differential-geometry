@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBound
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
 public import DifferentialGeometry.Topology.Connected.Frontier
 public import DifferentialGeometry.Topology.Fibration.LocalProductChart
-public import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
+public import DifferentialGeometry.Topology.ProperMap.FibreNeighborhood
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
 
 @[expose] public section

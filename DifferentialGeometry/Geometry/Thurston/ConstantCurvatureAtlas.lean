@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Partia
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 public import DifferentialGeometry.Geometry.Exponential.Cartan.Local
 public import Mathlib.Topology.Compactness.LocallyCompact
-public import DifferentialGeometry.Geometry.Metric.Homogeneous
+public import DifferentialGeometry.Geometry.Thurston.Homogeneous
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential

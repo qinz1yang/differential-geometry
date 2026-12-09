@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.CurvatureDerivativeBounds
 public import Mathlib.Data.Set.Finite.Lattice
 public import DifferentialGeometry.Analysis.Estimates.Bernstein
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Bernstein
@@ -9,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductBernstein
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSecondDerivativeBernstein
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolution
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductSolution
 
 @[expose] public section
 
@@ -578,24 +579,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-theorem arcTotalCurvature_le_mul_arcLength_of_curvature_le [I.Boundaryless]
-    (g : ℝ → SmoothRiemannianMetric I M) (c : CurveMap M) {J : Set ℝ}
-    (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    {p q t K : ℝ} (hpq : p ≤ q) (ht : t ∈ J)
-    (hK : ∀ x ∈ Icc p q, c.curvature g x t ≤ K) :
-    c.arcTotalCurvature g p q t ≤ K * c.arcLength g p q t := by
-  have hspd : Continuous fun x => c.speed g x t :=
-    (c.speed_contDiff g J hc hi t ht).continuous
-  have hcurv : Continuous fun x => c.curvature g x t :=
-    Real.continuous_sqrt.comp (c.curvatureSq_contDiff g J hc hi t ht).continuous
-  have hmono := intervalIntegral.integral_mono_on hpq
-    ((hcurv.mul hspd).intervalIntegrable (μ := volume) p q)
-    ((continuous_const.mul hspd).intervalIntegrable (μ := volume) p q)
-    (fun x hx => mul_le_mul_of_nonneg_right (hK x hx) (c.speed_nonneg g x t))
-  change (∫ x in p..q, c.curvature g x t * c.speed g x t) ≤
-    ∫ x in p..q, K * c.speed g x t at hmono
-  simpa only [arcTotalCurvature, arcLength, intervalIntegral.integral_const_mul] using hmono
 
 variable [T2Space M] [CompactSpace M] [I.Boundaryless]
 variable {D : RealTimeInterval} {a b : ℝ}

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLeastArea
 public import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
-public import DifferentialGeometry.Geometry.Metric.ShortLoopFilling
+public import DifferentialGeometry.Geometry.Measure.Area.ShortLoopFillingFamilies
 
 @[expose] public section
 

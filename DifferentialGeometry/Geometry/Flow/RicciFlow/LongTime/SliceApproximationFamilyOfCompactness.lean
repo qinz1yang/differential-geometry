@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvtLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSequentialCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HPRrev
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hold
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIsometryRigidity
+public import DifferentialGeometry.Geometry.Hyperbolic.NearIsometryRigidity
 public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 
 public section

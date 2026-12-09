@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.C
 public import DifferentialGeometry.Geometry.Metric.TensorInner.ClosedBallTensorNorm
 public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section

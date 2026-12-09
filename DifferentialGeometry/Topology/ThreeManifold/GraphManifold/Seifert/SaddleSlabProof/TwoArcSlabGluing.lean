@@ -118,7 +118,7 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
-public import DifferentialGeometry.Topology.ThreeManifold.Seifert.LocalModels
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LocalModels
 
 public section
 

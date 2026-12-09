@@ -20,9 +20,9 @@ import all Mathlib.Tactic.NormNum.Inv
 import all Mathlib.Tactic.NormNum.Result
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-public import DifferentialGeometry.Geometry.Fibration.StageChain
-public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainWitness
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleSlimRatioSets
 
 @[expose] public section
 

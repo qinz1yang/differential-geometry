@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderLimitRicci
-public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Neck.StandardCap.Distance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Monotonicity
 
 public section

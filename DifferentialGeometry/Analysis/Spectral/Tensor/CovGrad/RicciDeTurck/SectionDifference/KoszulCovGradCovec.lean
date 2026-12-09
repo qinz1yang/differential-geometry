@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
 public import DifferentialGeometry.Geometry.Metric.Basic
-public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 public import DifferentialGeometry.Geometry.TensorField.Defs

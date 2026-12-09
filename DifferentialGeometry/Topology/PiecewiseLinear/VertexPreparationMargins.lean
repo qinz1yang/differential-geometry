@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCores
-public import DifferentialGeometry.Topology.Metric.SeparationMargins
+public import DifferentialGeometry.Topology.MetricSpace.SeparationMargins
 
 public section
 

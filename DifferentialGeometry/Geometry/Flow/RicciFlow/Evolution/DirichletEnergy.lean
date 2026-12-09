@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Equations.VolumeDensity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensityTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared

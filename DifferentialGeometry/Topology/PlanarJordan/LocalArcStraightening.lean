@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import DifferentialGeometry.Topology.DiscreteNeighborhoods
+public import DifferentialGeometry.Topology.MetricSpace.DiscreteNeighborhoods
 public import DifferentialGeometry.Topology.Embedding.RealParameter
 public import DifferentialGeometry.Topology.Homeomorph.UniformGluing
 public import DifferentialGeometry.Topology.Order.DiscreteRange

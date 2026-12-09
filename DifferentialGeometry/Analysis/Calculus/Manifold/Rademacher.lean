@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-public import DifferentialGeometry.Geometry.Measure.ManifoldRademacher
+public import DifferentialGeometry.Analysis.Calculus.Rademacher.ManifoldRademacher
 
 public section
 

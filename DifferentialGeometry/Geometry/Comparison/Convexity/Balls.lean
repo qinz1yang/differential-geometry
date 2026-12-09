@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-public import DifferentialGeometry.Topology.PathConvex
+public import DifferentialGeometry.Topology.Path.PathConvex
 
 public section
 

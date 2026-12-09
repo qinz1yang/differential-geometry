@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Connected.RelativeBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
-public import DifferentialGeometry.Topology.BicollarLocalSide
+public import DifferentialGeometry.Topology.Collar.Bicollar.BicollarLocalSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
 public import Mathlib.Analysis.Complex.OperatorNorm
-public import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Conformal
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.DirichletEnergy.Conformal
 public import Mathlib.Algebra.Module.StablyFree.Basic
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 

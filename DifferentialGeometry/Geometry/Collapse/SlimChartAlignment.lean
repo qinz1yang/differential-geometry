@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximation
-public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimRawAlignment
 
 public section
 

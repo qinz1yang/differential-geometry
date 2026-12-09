@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Complex.RadialExtension
+public import DifferentialGeometry.Analysis.Complex.RadialExtension
 public import DifferentialGeometry.Analysis.Integration.Measure.ComplexSlitPlane
 public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher

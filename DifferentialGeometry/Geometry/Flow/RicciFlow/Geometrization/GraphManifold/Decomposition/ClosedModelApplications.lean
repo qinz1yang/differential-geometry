@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModelApplications
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectionalCarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.NonnegativeSectionalCarrier
 
 public section
 

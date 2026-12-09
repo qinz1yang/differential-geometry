@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedRest
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlockCoreSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
-public import DifferentialGeometry.Topology.DenseEmbedding
+public import DifferentialGeometry.Topology.Embedding.DenseEmbedding
 
 public section
 section x_descaf_design_110_16

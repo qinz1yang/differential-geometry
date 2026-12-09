@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionEdge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeConormalPerturbation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTrace
-public import DifferentialGeometry.Geometry.Fibration.EdgeLevelDisk
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeLevelDisk
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine

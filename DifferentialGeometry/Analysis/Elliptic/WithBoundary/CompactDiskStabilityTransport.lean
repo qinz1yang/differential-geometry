@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Function
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

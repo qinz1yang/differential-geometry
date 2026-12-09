@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import DifferentialGeometry.Analysis.Calculus.Asymptotics
+public import DifferentialGeometry.Analysis.Asymptotics
 public import DifferentialGeometry.Analysis.Calculus.SelectionScaling
 public import DifferentialGeometry.Analysis.Calculus.TendstoAtTop
 

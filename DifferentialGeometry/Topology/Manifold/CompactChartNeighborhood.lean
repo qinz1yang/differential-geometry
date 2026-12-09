@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-public import DifferentialGeometry.Topology.PartialHomeomorph.CompactNeighborhood
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CompactNeighborhood
 
 public section
 

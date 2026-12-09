@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.LocallyFiniteFrontier
+public import DifferentialGeometry.Topology.LocallyFinite.LocallyFiniteFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology

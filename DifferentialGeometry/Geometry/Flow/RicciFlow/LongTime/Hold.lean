@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepWrap
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricImmersion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
+public import DifferentialGeometry.Geometry.Hyperbolic.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlowPkg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 

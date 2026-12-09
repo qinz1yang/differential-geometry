@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 
 public section
 

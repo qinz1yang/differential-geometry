@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainNumbers
-public import DifferentialGeometry.Geometry.Fibration.StageChainWithAdjustmentBound
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainWithAdjustmentBound
 
 @[expose] public section
 

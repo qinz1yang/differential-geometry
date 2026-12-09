@@ -7,11 +7,11 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Data.List.FinRange
-public import DifferentialGeometry.Topology.Cell.Coordinates
+public import DifferentialGeometry.Topology.Attachment.Coordinates
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 public import DifferentialGeometry.Topology.LoopSpace.FreeLoopConjugacy
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
-public import DifferentialGeometry.Topology.Cell.AttachmentFundamentalGroup
+public import DifferentialGeometry.Topology.Attachment.AttachmentFundamentalGroup
 
 @[expose] public section
 

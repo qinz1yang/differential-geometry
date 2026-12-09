@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Lo
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Convergence.TimeLipschitz
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs

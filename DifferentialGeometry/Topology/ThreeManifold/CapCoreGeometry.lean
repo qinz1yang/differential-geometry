@@ -72,7 +72,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.Homeomorph.Quotient
 public import DifferentialGeometry.Geometry.Neck.ScalarSeparation
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SphereBoundarySimplyConnected
 public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold

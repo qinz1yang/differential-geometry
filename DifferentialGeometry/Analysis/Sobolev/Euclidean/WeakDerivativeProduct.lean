@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
 public import DifferentialGeometry.Analysis.Integration.Integral.Prod
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeCommutation
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
 public section

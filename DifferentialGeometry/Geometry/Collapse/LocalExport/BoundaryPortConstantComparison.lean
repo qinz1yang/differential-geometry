@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalCompari
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
-public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ConstantComparison
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RescaledSegments
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 

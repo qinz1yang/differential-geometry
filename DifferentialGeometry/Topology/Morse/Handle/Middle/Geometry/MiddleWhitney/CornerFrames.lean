@@ -11,7 +11,7 @@ public import Mathlib.Topology.TietzeExtension
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CoordSubmersion
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Defs
 public import DifferentialGeometry.Analysis.Matrix.BlockDeterminant
-public import DifferentialGeometry.Geometry.Bundle.Kernel.ConstantRank.ContinuousFrame
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.ContinuousFrame
 public import DifferentialGeometry.Geometry.Bundle.TangentMap
 
 public section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Estimates.FilterBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
 public import DifferentialGeometry.Analysis.Calculus.FiniteMonotone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
-public import DifferentialGeometry.Analysis.Calculus.Asymptotics
+public import DifferentialGeometry.Analysis.Asymptotics
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistoryDistance

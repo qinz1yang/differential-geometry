@@ -7,8 +7,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerC
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ContributorSlot
-public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
-public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import DifferentialGeometry.Geometry.Collapse.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Topology.RelativeInterior.RelativeInteriorRemoval
 
 @[expose] public section
 

@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
-public import DifferentialGeometry.Geometry.Fibration.CircleGramExternalApplications
-public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparisonApplications
-public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleGramExternalApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeZeroComparisonApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroConstantComparison
 
 @[expose] public section
 

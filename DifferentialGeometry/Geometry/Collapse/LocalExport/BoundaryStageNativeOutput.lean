@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
-public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SelectionMeanBounds
 public import DifferentialGeometry.Topology.Compactness.UniformPositivity
 
 @[expose] public section

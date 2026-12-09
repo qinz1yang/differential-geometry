@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
 public import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
 public import DifferentialGeometry.Topology.Diffeomorph.Translation
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

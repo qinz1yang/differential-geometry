@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
-public import DifferentialGeometry.Geometry.Fibration.FirstGraphEdgeGroup
+public import DifferentialGeometry.Geometry.Collapse.Fibration.FirstGraphEdgeGroup
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Analysis.Calculus.Manifold.CompositionBounds

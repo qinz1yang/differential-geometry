@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.AnnularDirections
-public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
+public import DifferentialGeometry.Geometry.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
 public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation

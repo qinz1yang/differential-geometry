@@ -10,7 +10,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.NormNum
 public import Lean.Elab.Tactic.Omega
 public import Mathlib.Tactic.Ring
-public import DifferentialGeometry.Analysis.Calculus.Composition.VanishingHessian
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.VanishingHessian
 
 @[expose] public section
 

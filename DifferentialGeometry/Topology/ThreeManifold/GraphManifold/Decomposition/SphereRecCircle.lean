@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecLift
-public import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
+public import DifferentialGeometry.Topology.ProperMap.FibreNeighborhood
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

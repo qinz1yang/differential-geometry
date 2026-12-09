@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 public import DifferentialGeometry.Topology.Covering.SmoothLift
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 public import DifferentialGeometry.Geometry.Comparison.Volume.PullbackBallVolume
 public import DifferentialGeometry.Analysis.Integration.Measure.MeasureCast
 public import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume

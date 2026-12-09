@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Approximation
 public import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
-public import DifferentialGeometry.Analysis.Calculus.Convolution.Volterra
+public import DifferentialGeometry.Analysis.Integration.Convolution.Volterra
 
 @[expose] public section
 

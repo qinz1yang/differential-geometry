@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import Mathlib.Combinatorics.Graph.Delete
 public import Mathlib.Combinatorics.Graph.Maps
 public import DifferentialGeometry.External.Schoenflies.Curve
-public import DifferentialGeometry.Topology.PathConcatenation
+public import DifferentialGeometry.Topology.Path.PathConcatenation
 
 public section
 

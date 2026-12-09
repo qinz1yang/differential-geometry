@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.MetricPerturbation
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-public import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Fiber
 import all DifferentialGeometry.Geometry.TensorField.Mixed.CovariantTwoTensor
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.ThroughSurgery
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Cutoff.UniformDebit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebit
 
 public section
 

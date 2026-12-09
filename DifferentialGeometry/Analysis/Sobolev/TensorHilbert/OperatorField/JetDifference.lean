@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
-public import DifferentialGeometry.Analysis.Calculus.NormedAlgebra.Bilinear
+public import DifferentialGeometry.Analysis.Normed.Bilinear
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
 public section

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.SecondIntegralDerivativ
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedTangentialTrace
 public import DifferentialGeometry.Analysis.Integration.Measure.WithDensity
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

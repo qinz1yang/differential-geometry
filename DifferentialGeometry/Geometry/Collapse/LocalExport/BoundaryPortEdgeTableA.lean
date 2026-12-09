@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdg
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimMarkers
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimTable
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
-public import DifferentialGeometry.Geometry.Fibration.EdgeCloud
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeCloud
 public import DifferentialGeometry.Geometry.Metric.L2Product
 
 @[expose] public section

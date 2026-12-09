@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.LocalIsometry
 public import DifferentialGeometry.Geometry.Metric.Tensor.IsometryNorm
-public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs

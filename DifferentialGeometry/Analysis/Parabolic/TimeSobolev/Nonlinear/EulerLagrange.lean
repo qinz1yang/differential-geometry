@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
+public import DifferentialGeometry.Analysis.Calculus.Variation.EulerLagrange
 
 @[expose] public section
 

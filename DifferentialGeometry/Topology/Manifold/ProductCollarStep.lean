@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
-public import DifferentialGeometry.Topology.CollarSeparator
+public import DifferentialGeometry.Topology.Collar.CollarSeparator
 public import DifferentialGeometry.Topology.Manifold.CollarStep
 public import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
 

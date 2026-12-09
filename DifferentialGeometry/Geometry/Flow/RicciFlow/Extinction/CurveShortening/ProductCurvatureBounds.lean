@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Data.Finset.Order
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureContractions.Defs
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.CurvatureContractions.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductBackground
 
 public section

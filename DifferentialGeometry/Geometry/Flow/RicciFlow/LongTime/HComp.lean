@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricImmersion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
+public import DifferentialGeometry.Geometry.Hyperbolic.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlowPkg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery

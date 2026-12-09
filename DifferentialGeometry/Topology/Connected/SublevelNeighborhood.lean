@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Compactness.LocallyCompact
-public import DifferentialGeometry.Topology.CompactSetConnectedNeighborhood
+public import DifferentialGeometry.Topology.Connected.CompactSetConnectedNeighborhood
 
 public section
 

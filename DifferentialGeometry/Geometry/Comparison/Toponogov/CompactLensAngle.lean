@@ -4,7 +4,7 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensAngle
 public import DifferentialGeometry.Geometry.Metric.Distance.Topology
-public import DifferentialGeometry.Topology.MetricSpace.ComparisonAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.DistanceLensComparisonAngle
 
 public section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
 public import DifferentialGeometry.Geometry.Comparison.Variation.ArcLengthContinuity
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
-public import DifferentialGeometry.Topology.CompactFamily
+public import DifferentialGeometry.Topology.Compactness.CompactFamily
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeSupport
 public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivative.CompactSupport

@@ -9,8 +9,8 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrMetricVelocity
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-public import DifferentialGeometry.Topology.Metric.Approximation
-public import DifferentialGeometry.Topology.Metric.PiecewiseCurve
+public import DifferentialGeometry.Topology.MetricSpace.Approximation
+public import DifferentialGeometry.Topology.MetricSpace.PiecewiseCurve
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.SpecificLimits.Basic

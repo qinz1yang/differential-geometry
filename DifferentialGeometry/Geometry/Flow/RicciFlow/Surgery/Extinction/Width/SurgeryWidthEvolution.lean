@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Ancestry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.SurgeryWidthEvolution
 import all Mathlib.Algebra.Group.Int.Defs
 import all Mathlib.Algebra.GroupWithZero.NeZero
 import all Mathlib.Algebra.Module.Defs

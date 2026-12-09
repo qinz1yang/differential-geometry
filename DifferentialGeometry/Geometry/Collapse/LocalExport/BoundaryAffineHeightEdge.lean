@@ -12,8 +12,8 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
 public import DifferentialGeometry.Geometry.Metric.LocalIsometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupportTransport
-public import DifferentialGeometry.Geometry.Fibration.RawAlignment
-public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+public import DifferentialGeometry.Geometry.Collapse.Fibration.RawAlignment
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimRawAlignment
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn

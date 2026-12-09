@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Volume
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.Volume
 
 public section
 

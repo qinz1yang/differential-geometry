@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Bounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
-public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimGraphModel
 
 @[expose] public section
 

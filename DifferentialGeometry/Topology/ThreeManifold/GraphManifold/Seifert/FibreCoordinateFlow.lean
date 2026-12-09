@@ -117,7 +117,7 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.OfCompactT2
-public import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
+public import DifferentialGeometry.Geometry.Manifold.Submersion.VectorFieldLift
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

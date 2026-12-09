@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureTransfer
 public import DifferentialGeometry.Geometry.Metric.Pullback.Scaling
 public import DifferentialGeometry.Geometry.Collapse.ThinBoundary
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryMetricTransfer
+public import DifferentialGeometry.Geometry.Hyperbolic.ThinBoundaryMetricTransfer
 public import DifferentialGeometry.Geometry.Hyperbolic.ThinBoundaryDensity
 public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingRegularity

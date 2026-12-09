@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
+public import DifferentialGeometry.Geometry.Collapse.Fibration.DihedralTinyCharts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimFullRow
 
 public section

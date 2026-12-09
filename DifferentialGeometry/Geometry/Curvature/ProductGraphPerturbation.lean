@@ -7,13 +7,13 @@ public import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
 public import DifferentialGeometry.Geometry.Metric.Construction.Immersion
 public import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
-public import DifferentialGeometry.Topology.GraphBandChart
+public import DifferentialGeometry.Topology.GraphBand.GraphBandChart
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 public import DifferentialGeometry.Topology.Manifold.TransverseGraph
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 public section
 

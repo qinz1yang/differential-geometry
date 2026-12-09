@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricConclusions
-public import DifferentialGeometry.Geometry.Metric.StaticRequestTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticRequestTransport
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities

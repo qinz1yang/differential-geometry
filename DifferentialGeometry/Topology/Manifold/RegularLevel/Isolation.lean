@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.Manifol
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 public import DifferentialGeometry.Topology.RelativeInterior
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 public section
 

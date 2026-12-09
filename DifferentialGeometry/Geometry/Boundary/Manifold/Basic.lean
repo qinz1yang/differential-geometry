@@ -7,7 +7,7 @@ public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Geometry.Boundary.Model.Basic
 public import DifferentialGeometry.Geometry.Boundary.Manifold.Defs
-public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.AnisotropicJoint
 
 @[expose] public section
 

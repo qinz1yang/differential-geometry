@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
-public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClauses
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroMeetingClauses
 
 public section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.DerivativeTest
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 public import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates

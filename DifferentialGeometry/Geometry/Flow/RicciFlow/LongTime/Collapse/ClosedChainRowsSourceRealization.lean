@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBa
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterVolumeExit
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCountInstance
-public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeScaleBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedRealization
 
 public section

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.CompactSupportContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartGramContinuity
 public import DifferentialGeometry.Geometry.Metric.Family.ChartGramContinuity
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 public section
 

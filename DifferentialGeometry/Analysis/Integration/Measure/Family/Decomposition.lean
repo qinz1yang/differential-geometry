@@ -14,7 +14,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 public import Mathlib.Topology.Compactness.LocallyFinite
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Defs
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Trace
+public import DifferentialGeometry.Analysis.Matrix.Trace
 
 @[expose] public section
 

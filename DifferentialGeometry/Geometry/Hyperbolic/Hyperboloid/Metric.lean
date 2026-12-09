@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Continuous
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Defs
-public import DifferentialGeometry.Geometry.Lorentz.InnerProduct
+public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Lorentz.InnerProduct
 
 @[expose] public section
 

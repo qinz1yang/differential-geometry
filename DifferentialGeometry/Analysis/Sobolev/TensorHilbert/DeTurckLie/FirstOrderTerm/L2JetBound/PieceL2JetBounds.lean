@@ -21,7 +21,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Lin
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Iterated
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
-public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra

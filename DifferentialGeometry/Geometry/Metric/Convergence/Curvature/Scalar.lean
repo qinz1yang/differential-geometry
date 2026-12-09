@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.MetricDifference
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.CoordinateBounds
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Supremum
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
-public import DifferentialGeometry.Geometry.Curvature.DerivativeBounds
+public import DifferentialGeometry.Geometry.Neck.StandardCap.DerivativeBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 
 public section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampProductLengthEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampWindowData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureDerivativeBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSliceRegularity
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductSliceRegularity
 
 public section
 

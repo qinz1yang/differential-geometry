@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Metric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 @[expose] public section
 

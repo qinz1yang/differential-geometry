@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
-public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Geometry.Collapse.Fibration.GlobalBlockMap
 
 @[expose] public section
 

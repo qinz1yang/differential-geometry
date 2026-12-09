@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Real
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion

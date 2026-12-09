@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
-public import DifferentialGeometry.Topology.Metric.CompactUniformity
+public import DifferentialGeometry.Topology.MetricSpace.CompactUniformity
 
 @[expose] public section
 

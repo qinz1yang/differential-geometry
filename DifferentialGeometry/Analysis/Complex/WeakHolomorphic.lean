@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Complex.Conformal
 public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeCommutation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.WeakDerivative
 
 @[expose] public section

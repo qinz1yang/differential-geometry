@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Order.Ring.Star
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.GroupTheory.Nilpotent
 public import Mathlib.Topology.Algebra.Star.Unitary
-public import DifferentialGeometry.Analysis.NormedRing.CommutatorContraction
+public import DifferentialGeometry.Analysis.Normed.Ring.CommutatorContraction
 public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.BoundedTorsion
 public import DifferentialGeometry.Topology.Algebra.Group.CommutatorContraction
 

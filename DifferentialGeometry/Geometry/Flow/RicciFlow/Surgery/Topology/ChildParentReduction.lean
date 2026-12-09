@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Homotopy.Equiv
 public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.StandardNeckCutCapInstance
 
 public section
 

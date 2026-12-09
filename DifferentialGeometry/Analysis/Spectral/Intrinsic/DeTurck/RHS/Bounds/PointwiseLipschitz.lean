@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
 public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormModelComparison
 public import DifferentialGeometry.Analysis.Spectral.Tensor.PointwiseBundleInstances
-public import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Fiber
 
 @[expose] public section
 

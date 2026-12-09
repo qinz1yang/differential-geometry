@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.EventuallyCircleFibreSaturation
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EventuallyCircleFibreSaturation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimEdgeDecomposition
 
 public section

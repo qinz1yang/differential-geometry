@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
-public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingCurve
 
 public section
 

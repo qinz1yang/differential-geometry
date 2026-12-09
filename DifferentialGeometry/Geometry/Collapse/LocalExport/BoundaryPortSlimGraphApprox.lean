@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSli
 public import DifferentialGeometry.Geometry.Collapse.BoundarySlimOrZeroTags
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimZeroComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-public import DifferentialGeometry.Geometry.Fibration.SlimGraphApprox
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimGraphApprox
 
 @[expose] public section
 

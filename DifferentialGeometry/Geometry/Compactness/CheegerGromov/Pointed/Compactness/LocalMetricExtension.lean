@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.MetricConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 public import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Extension
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Extension
 
 public section
 

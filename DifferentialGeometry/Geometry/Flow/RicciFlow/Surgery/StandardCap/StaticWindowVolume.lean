@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.AlgebraicTopology.SimplicialSet.CoherentIso
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

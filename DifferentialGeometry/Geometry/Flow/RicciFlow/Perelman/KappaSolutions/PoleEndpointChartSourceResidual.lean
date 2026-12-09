@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianInteg
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.CompactTestExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineTimeReversal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSourceResidual
-public import DifferentialGeometry.Topology.LocallyLipschitzOperations
+public import DifferentialGeometry.Topology.MetricSpace.LocallyLipschitzOperations
 
 @[expose] public section
 

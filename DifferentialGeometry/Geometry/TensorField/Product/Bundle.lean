@@ -4,7 +4,7 @@ Modified by: Ziyang Qin
 -/
 module
 
-public import DifferentialGeometry.Analysis.TensorProduct.Fiber
+public import DifferentialGeometry.Geometry.TensorField.Product.Fiber
 public import DifferentialGeometry.Geometry.TensorField.Product.Pretrivialization
 
 @[expose] public section

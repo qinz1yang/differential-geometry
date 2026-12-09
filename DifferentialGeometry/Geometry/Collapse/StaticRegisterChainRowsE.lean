@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRows
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeight
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdpHeight
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
 

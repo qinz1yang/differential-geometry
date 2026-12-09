@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturalit
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
 public import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import Mathlib.Order.CompletePartialOrder
 
 public section

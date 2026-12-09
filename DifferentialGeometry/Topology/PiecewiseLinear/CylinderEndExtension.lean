@@ -10,8 +10,8 @@ public import DifferentialGeometry.Topology.Homeomorph.PlanarSphereExtension
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Topology.DiscreteSubset
 public import DifferentialGeometry.Topology.Homeomorph.SphereExtension
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-public import DifferentialGeometry.Topology.ClosedBallImage
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.ClosedBall.ClosedBallImage
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 public import DifferentialGeometry.Analysis.Sobolev.MetricTarget.WeakCompactness
-public import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarComposition
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 public section

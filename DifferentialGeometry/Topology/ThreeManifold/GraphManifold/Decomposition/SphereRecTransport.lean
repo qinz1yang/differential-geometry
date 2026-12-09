@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Basic.ClosedMap
+public import DifferentialGeometry.Topology.Maps.ClosedMapLeftInverse
 public import DifferentialGeometry.Topology.Manifold.Boundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.SolutionBasic.Defs
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
-public import DifferentialGeometry.Topology.Metric.CompactUniformity
+public import DifferentialGeometry.Topology.MetricSpace.CompactUniformity
 public import DifferentialGeometry.Geometry.Metric.Family.Defs
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 

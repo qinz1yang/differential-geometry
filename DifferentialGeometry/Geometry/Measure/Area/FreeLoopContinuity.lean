@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
 public import DifferentialGeometry.Topology.LoopSpace.Loops
 public import DifferentialGeometry.Topology.LoopSpace.Regular
 public import DifferentialGeometry.Topology.LoopSpace.RegularContractible
-public import DifferentialGeometry.Topology.StandardModel
+public import DifferentialGeometry.Topology.Manifold.ModelChange.StandardModel
 
 public section
 

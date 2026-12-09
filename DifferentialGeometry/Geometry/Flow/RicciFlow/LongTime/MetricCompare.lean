@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
+public import DifferentialGeometry.Geometry.Hyperbolic.CoverCkErr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
 public import DifferentialGeometry.Analysis.Calculus.Inequalities.Elementary
 public import DifferentialGeometry.Analysis.ODE.Gronwall.Backward

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Extend
 public import Mathlib.Topology.Algebra.MvPolynomial
 public import Mathlib.Analysis.Calculus.Deriv.Prod
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
+public import DifferentialGeometry.Analysis.Matrix.Inverse
 public import DifferentialGeometry.Analysis.LinearAlgebra.MatrixInverseDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 

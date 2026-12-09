@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 public import Mathlib.Topology.UniformSpace.UniformEmbedding
 public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative

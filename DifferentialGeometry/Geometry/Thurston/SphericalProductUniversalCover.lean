@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
-public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.UniversalCover
+public import DifferentialGeometry.Geometry.Thurston.SphereLine.UniversalCover
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductDevelopingMap
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductOrientation
 public import DifferentialGeometry.Topology.Attachment.CappingComponents

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Module.Complemented
 public import Mathlib.Dynamics.Flow
 public import Mathlib.Topology.UniformSpace.Dini
-public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
+public import DifferentialGeometry.Geometry.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 public import DifferentialGeometry.Topology.FiberBundle.Separation
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness

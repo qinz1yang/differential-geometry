@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
-public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainSmoothBases
 
 @[expose] public section
 

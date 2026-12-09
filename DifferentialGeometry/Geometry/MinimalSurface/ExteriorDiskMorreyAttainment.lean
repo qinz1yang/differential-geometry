@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskBoundaryDiffeomorphism
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparametrization
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
-public import DifferentialGeometry.Topology.Disk.Diffeomorphism
+public import DifferentialGeometry.Topology.ClosedBall.Diffeomorphism
 
 public section
 

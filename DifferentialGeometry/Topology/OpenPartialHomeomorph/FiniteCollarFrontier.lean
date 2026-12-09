@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
-public import DifferentialGeometry.Topology.CylinderBoundarySide
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CylinderBoundarySide
 
 public section
 

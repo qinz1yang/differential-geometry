@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Dirichlet.PositiveFirstEigenfunction
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.PositiveFirstEigenfunction
 
 public section
 

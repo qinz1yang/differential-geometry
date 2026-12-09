@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.GraphBandComplement
+public import DifferentialGeometry.Topology.GraphBand.GraphBandComplement
 public import DifferentialGeometry.Topology.Manifold.GraphBand
 
 public section

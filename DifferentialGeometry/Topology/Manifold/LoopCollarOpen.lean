@@ -37,7 +37,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic
 public import Mathlib.Topology.Subpath
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree

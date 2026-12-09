@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.Double.NegativeTransition
 public import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
 public import DifferentialGeometry.Topology.VectorField.Pushforward
 public import DifferentialGeometry.Topology.VectorField.Transport
-public import DifferentialGeometry.Geometry.VectorField.DoubleExtension
+public import DifferentialGeometry.Topology.Double.DoubleExtension
 
 @[expose] public section
 

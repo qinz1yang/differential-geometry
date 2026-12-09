@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.DenseExtension
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.DenseExtension
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormBounds
 
 @[expose] public section

@@ -4,9 +4,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimCircle
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.RegularLevelSet
 public import DifferentialGeometry.Geometry.Collapse.SlimArcEnds
-public import DifferentialGeometry.Geometry.Collapse.SmoothCompactOneDomainComponents
-public import DifferentialGeometry.Geometry.Fibration.EdgeSlimDescent
-public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
+public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainComponents
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeSlimDescent
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainSlimFullRow
 public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
 
 public section

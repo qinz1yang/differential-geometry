@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimDerivative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroRawAlignment
-public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimZeroComparison
 
 public section
 

@@ -20,7 +20,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortInteriorMap
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
-public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StagePlaneData
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalModel
 public import DifferentialGeometry.Topology.Support.Invariant
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel

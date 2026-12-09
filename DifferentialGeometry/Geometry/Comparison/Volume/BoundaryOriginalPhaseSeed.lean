@@ -39,7 +39,7 @@ public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.AnisotropicJoint
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPolePositiveFamily
 

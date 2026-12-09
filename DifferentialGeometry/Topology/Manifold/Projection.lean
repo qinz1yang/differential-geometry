@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 
 public section
 

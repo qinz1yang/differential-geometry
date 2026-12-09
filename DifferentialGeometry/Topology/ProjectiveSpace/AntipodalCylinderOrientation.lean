@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Bundle.Orientation.ThreeFrameOrientation
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.ThreeFrameOrientation
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderHalfTurnFrame
 public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 

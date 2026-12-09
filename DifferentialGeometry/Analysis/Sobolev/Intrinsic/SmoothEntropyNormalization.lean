@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Integration.EntropyLp
-public import DifferentialGeometry.Analysis.Integration.EntropyUniform
+public import DifferentialGeometry.Analysis.Integration.Entropy.EntropyLp
+public import DifferentialGeometry.Analysis.Integration.Entropy.EntropyUniform
 public import DifferentialGeometry.Analysis.Integration.L2.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothSobolevBound
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartSobolev

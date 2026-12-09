@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Combinatorics.FiniteChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Algebra.BigOperators.WithTop
-public import DifferentialGeometry.Analysis.Calculus.Parabolic.PhysicalClock
+public import DifferentialGeometry.Analysis.Parabolic.PhysicalClock
 public import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 

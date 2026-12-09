@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphModel
 public import DifferentialGeometry.Geometry.Collapse.BoundarySlimOrZeroTags
-public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StagePlaneFullMarker
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCutoffRatio
 
 public section

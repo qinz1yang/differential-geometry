@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBand
 public import DifferentialGeometry.Topology.ProjectiveSpace.AffineChart
 public import DifferentialGeometry.Topology.Manifold.BallChartOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
+public import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusZeroModel
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreClosedCell
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrameApplications
 public import DifferentialGeometry.Topology.VectorBundle.TrivialProdDiffeomorph

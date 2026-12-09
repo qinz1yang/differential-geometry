@@ -2,9 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.RadialSphere
 public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderSectional
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinderSolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ShrinkingCylinderSolution
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderSliceConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricReference
 import all DifferentialGeometry.Geometry.Curvature.RadialSphere

@@ -6,8 +6,8 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPosit
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureNullity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ParallelLineSplitting
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LocalProduct
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ParallelLineSplitting
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalProduct
 
 public section
 

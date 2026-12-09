@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularChartFamily
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
-public import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainCircleFibration
 
 public section
 

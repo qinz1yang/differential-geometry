@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
-public import DifferentialGeometry.Geometry.Fibration.FirstGraphData
+public import DifferentialGeometry.Geometry.Collapse.Fibration.FirstGraphData
 
 @[expose] public section
 

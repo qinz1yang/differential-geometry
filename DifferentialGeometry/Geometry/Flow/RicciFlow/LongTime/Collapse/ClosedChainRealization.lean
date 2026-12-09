@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainPbr
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeScaleBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterVolumeExit
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCountInstance

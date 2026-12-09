@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.LocalAtTarget
 public import DifferentialGeometry.Topology.Handle.Manifold
-public import DifferentialGeometry.Topology.LocallyPathConnected
+public import DifferentialGeometry.Topology.Connected.LocallyPathConnectedOpenCover
 public import DifferentialGeometry.Topology.VanKampen.EmbeddedCell
 
 @[expose] public section

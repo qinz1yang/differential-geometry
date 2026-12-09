@@ -5,7 +5,7 @@ Authors: Yuan Liao
 -/
 module
 
-public import DifferentialGeometry.Topology.BicollaredComplement
+public import DifferentialGeometry.Topology.Collar.Bicollar.BicollaredComplement
 public import DifferentialGeometry.Topology.MetricSpace.BoundedFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorus
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative

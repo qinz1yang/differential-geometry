@@ -2,8 +2,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AxialLocalization
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PhysicalChartContainment
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PhysicalProjection
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.PhysicalChartContainment
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.PhysicalProjection
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.CompactBounds
 
 public section

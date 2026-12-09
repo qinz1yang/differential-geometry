@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
 public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs

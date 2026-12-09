@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventStep
-public import DifferentialGeometry.Analysis.Calculus.Real.Sqrt
+public import DifferentialGeometry.Analysis.Real.Sqrt
 
 public section
 

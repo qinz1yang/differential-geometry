@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
-public import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseRegularity
 
 public section
 

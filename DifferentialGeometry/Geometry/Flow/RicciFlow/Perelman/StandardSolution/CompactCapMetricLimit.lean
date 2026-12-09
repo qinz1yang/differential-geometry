@@ -4,9 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCapMetricBounds
-public import DifferentialGeometry.Geometry.Metric.CompactDoubleCharts
-public import DifferentialGeometry.Geometry.Metric.Distance
-
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts
+public import DifferentialGeometry.Geometry.Neck.StandardCap.Distance
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 

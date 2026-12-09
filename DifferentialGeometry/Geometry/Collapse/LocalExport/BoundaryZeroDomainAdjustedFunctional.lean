@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainModelBounds
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
-public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopyProfiles
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroDomainIsotopyProfiles
 public import DifferentialGeometry.Topology.Ehresmann.SublevelTransportLevel
 
 @[expose] public section

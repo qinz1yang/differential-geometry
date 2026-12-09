@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.RicciEigenpairUniqueness
 public import DifferentialGeometry.Geometry.Curvature.SmoothRestrictedRoundCylinderLeastRicci
-public import DifferentialGeometry.Geometry.Gradient.CylinderPerturbation
+public import DifferentialGeometry.Geometry.Operator.Gradient.CylinderPerturbation
 
 public section
 

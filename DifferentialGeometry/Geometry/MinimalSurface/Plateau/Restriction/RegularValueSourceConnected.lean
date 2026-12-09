@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.EuclideanDisk.CountablePunctures
+public import DifferentialGeometry.Topology.ClosedBall.CountablePunctures
 public import DifferentialGeometry.Geometry.HarmonicMap.CountableCriticalValues
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FiniteFibers
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction

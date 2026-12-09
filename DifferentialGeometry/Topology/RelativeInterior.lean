@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Constructions
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Topology.Sets.Opens
-public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import DifferentialGeometry.Topology.RelativeInterior.RelativeInteriorRemoval
 
 @[expose] public section
 

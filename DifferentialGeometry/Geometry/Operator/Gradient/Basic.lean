@@ -12,7 +12,7 @@ public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.Metric.Duality
 public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-public import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
+public import DifferentialGeometry.Analysis.Matrix.Entrywise
 
 @[expose] public section
 

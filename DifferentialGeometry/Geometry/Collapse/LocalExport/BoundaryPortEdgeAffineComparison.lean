@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeChartTests
-public import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeAffineComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 public section

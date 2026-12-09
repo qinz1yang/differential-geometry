@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.SliceRegularityImmersed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAngleWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SliceRegularityFrontier
 
@@ -21,22 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace ProductCurve
 
 variable (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem speed_continuous_of_immersedOn {J : Set ℝ} (hlambda : 0 < lambda)
-    (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    (t : ℝ) (ht : t ∈ J) :
-    Continuous (fun x => c.speed g lambda x t) :=
-  (speed_contDiff_of_immersedOn c g lambda hlambda hc hi t ht).continuous
-
-omit [CompleteSpace E] in
-theorem sliceRegularity_of_projectionImmersedOn [SigmaCompactSpace M] [T2Space M]
-    [I.Boundaryless] (hlambda : 0 < lambda) {J : Set ℝ}
-    (hc : c.IsSolutionOn g lambda J) (hi : c.projection.ImmersedOn (I := I) J)
-    (t : ℝ) (ht : t ∈ J) :
-    c.SliceRegularity g lambda t :=
-  ProductCurve.sliceRegularity c g lambda hlambda hc hi t ht
 
 end ProductCurve
 

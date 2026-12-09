@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloud
-public import DifferentialGeometry.Geometry.Fibration.CloudScaleBounds
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CloudScaleBounds
 
 @[expose] public section
 

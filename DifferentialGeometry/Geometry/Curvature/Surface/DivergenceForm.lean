@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
 public import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
-public import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Quadratic
 
 public section
 

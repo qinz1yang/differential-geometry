@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Connected.CoverBySides
 public import DifferentialGeometry.Topology.Manifold.InteriorImage
 public import DifferentialGeometry.Topology.SphereSeparation.NormalChartHalves
 public import DifferentialGeometry.Topology.ThreeManifold.SphereSeparation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SmoothCutCapTransitionInstance
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransitionInstance
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalRegionSublevel
 

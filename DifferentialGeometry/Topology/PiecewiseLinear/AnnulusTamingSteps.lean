@@ -18,7 +18,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
 public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismAnnulusChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.RadialAnnulusSqueeze
 

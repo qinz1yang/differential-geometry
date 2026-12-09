@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Adapte
 public import DifferentialGeometry.Analysis.Calculus.SelectionScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Field.Basic
 import all Mathlib.Algebra.Group.Basic

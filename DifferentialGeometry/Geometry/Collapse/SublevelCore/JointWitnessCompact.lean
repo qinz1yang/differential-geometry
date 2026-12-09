@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.LipschitzLevel
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreIsotopyGeometry
 public import DifferentialGeometry.Topology.Morse.RegularLevel.BandGraphIsotopy
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
-public import DifferentialGeometry.Topology.Sublevel
+public import DifferentialGeometry.Topology.LevelSet.Sublevel
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
 
 public section

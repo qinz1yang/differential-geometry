@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Normed.QuadraticForm.Polarization
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Polarization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalBackwardExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
 public import DifferentialGeometry.Geometry.Curvature.Metric.MetricRicciDifference

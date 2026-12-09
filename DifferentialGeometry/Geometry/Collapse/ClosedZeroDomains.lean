@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.ClosedModelCusp
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
-public import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
-public import DifferentialGeometry.Geometry.Fibration.ZeroDomainDecomposition
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainDihedralInhabitant
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroDomainDecomposition
 
 public section
 

@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximationSequence
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction.FiniteCurvature
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.SmoothCompactness
-public import DifferentialGeometry.Topology.Metric.PathConnected
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCompactness
+public import DifferentialGeometry.Topology.MetricSpace.DistanceSegmentPathConnected
 
 public section
 

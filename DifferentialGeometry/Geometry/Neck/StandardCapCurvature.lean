@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.RadialPositive
-public import DifferentialGeometry.Geometry.Curvature.CurvatureProfiles
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CurvatureProfiles
 
 @[expose] public section
 

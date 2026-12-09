@@ -4,7 +4,7 @@ public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
-public import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
+public import DifferentialGeometry.Geometry.Manifold.Submersion.VectorFieldLift
 
 public section
 

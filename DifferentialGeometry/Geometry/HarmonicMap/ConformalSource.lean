@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 public import Mathlib.Tactic.Module
 public import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
-public import DifferentialGeometry.Analysis.Calculus.Complex.Laplacian
+public import DifferentialGeometry.Analysis.Complex.Laplacian
 
 public section
 

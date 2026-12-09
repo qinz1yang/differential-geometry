@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Integration.EntropyJensen
+public import DifferentialGeometry.Analysis.Integration.Entropy.EntropyJensen
 
 public section
 

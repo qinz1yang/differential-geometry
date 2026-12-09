@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Tactic
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 
 @[expose] public section
 

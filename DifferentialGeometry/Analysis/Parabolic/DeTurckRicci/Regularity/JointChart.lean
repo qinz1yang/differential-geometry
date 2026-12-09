@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
-public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.AnisotropicJoint
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
 

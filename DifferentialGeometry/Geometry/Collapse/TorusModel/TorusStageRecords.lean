@@ -1,12 +1,12 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.StageClouds
-public import DifferentialGeometry.Geometry.Fibration.StageChain
-public import DifferentialGeometry.Geometry.Fibration.StageChainBases
-public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
-public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
-public import DifferentialGeometry.Geometry.Fibration.StageChainWithAdjustmentBound
-public import DifferentialGeometry.Geometry.Fibration.SmoothCutoffTubes
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainBases
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainMarkerPlateaus
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainCircleCharts
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainWithAdjustmentBound
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SmoothCutoffTubes
 
 public section
 

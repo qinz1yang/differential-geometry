@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricEquation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Equations.VolumeDensity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensityTrace
 
 public section
 

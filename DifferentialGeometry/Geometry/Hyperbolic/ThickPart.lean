@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Volume
 public import DifferentialGeometry.Geometry.Hyperbolic.Quotient
 public import DifferentialGeometry.Geometry.Measure.HyperbolicUniversalCover
 public import DifferentialGeometry.Geometry.Metric.Distance.Topology
-public import DifferentialGeometry.Geometry.Metric.GroupAction.Displacement
+public import DifferentialGeometry.Topology.GroupAction.IsometricDisplacement
 
 @[expose] public section
 

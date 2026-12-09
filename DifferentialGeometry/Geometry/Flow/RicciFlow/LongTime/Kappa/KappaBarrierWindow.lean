@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBarrierWindowCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPort
 public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizingGeodesic
-public import DifferentialGeometry.Topology.Order.Semicontinuity
+public import DifferentialGeometry.Topology.Semicontinuity.Semicontinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaReducedLength
 
 @[expose] public section

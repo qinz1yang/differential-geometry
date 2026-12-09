@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
 public import DifferentialGeometry.Topology.Manifold.ModelChangeRoundtrip
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldFlow
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 public section
 

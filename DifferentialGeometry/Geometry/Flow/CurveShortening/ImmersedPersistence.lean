@@ -1,0 +1,122 @@
+module
+
+public import Mathlib.Algebra.Field.Periodic
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.CalculusGeometry
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.Connection
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.LocalExistenceFrontier
+public import DifferentialGeometry.Topology.LoopSpace.LoopFamilyExtension
+public import DifferentialGeometry.Geometry.Bundle.Tangent
+import all DifferentialGeometry.Topology.LoopSpace.LoopFamilyExtension
+
+public section
+
+noncomputable section
+open Bundle Manifold Set Filter
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+theorem curveShorteningImmersedPersistence :
+    CurveShorteningImmersedPersistence (I := I) (M := M) := by
+  intro t₀ T ht c hc hX₀
+  let F : ℝ × ℝ → TangentBundle I M := fun p =>
+    (⟨c.lift p.1 p.2, c.X p.1 p.2⟩ : TangentBundle I M)
+  let U : Set (TangentBundle I M) := {v | v.2 ≠ 0}
+  have hU : IsOpen U := DifferentialGeometry.Geometry.Bundle.isOpen_setOf_tangentBundle_snd_ne_zero (I := I) (M := M)
+  have hF : ContinuousOn F ((Icc (0 : ℝ) 1) ×ˢ Icc t₀ T) :=
+    (CurveMap.Field.smoothOn_X c (Icc t₀ T) hc).continuousOn.mono
+      (Set.prod_mono (subset_univ _) Subset.rfl)
+  obtain ⟨τ, hτpos, hτle, hτ⟩ :=
+    IsCompact.exists_Icc_mapsTo_of_continuousOn isCompact_Icc ht hU hF
+      (fun x _ => hX₀ x)
+  refine ⟨τ, hτpos, hτle, ?_⟩
+  intro x t htI
+  obtain ⟨y, hyI, hyx⟩ := AddCircle.eq_coe_Ico (x : AddCircle (1 : ℝ))
+  have hXper : Function.Periodic (fun z : ℝ => c.X (I := I) z t) 1 := fun z =>
+    have hspace : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun y : ℝ => c.lift y t) :=
+      contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c (Icc t₀ T) hc t
+        ⟨htI.1, by linarith [htI.2, hτle]⟩)
+    CurveMap.X_add_period c t z
+      ((hspace (z + 1)).mdifferentiableAt (by simp))
+  obtain ⟨z, hz⟩ := QuotientAddGroup.mk'_eq_mk' (N := AddSubgroup.zmultiples (1 : ℝ)) |>.mp (by
+    simpa only [QuotientAddGroup.mk'_apply] using hyx.symm)
+  obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp hz.1
+  have hxy : x + (n : ℤ) • (1 : ℝ) = y := by
+    rw [hn]
+    exact hz.2
+  have hXyx : c.X (I := I) x t = c.X (I := I) y t := by
+    rw [← hxy]
+    have harg : x + (n : ℤ) • (1 : ℝ) = x + (n : ℝ) * 1 := by
+      rw [zsmul_eq_mul]
+    rw [harg]
+    exact ((hXper.int_mul n) x).symm
+  rw [hXyx]
+  exact hτ y (⟨hyI.1, hyI.2.le⟩) t htI
+
+namespace CurveMap
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+theorem exists_immersedOn_Icc_superset {a b : ℝ} (hab : a ≤ b)
+    (c : CurveMap M) (hc : c.SmoothOn (I := I) univ)
+    (hi : c.ImmersedOn (I := I) (Icc a b)) :
+    ∃ lo hi : ℝ, lo < a ∧ b < hi ∧ c.ImmersedOn (I := I) (Icc lo hi) := by
+  let F : ℝ × ℝ → TangentBundle I M := fun p =>
+    ⟨c.lift p.1 p.2, c.X p.1 p.2⟩
+  let U : Set (TangentBundle I M) := {v | v.2 ≠ 0}
+  have hU : IsOpen U := DifferentialGeometry.Geometry.Bundle.isOpen_setOf_tangentBundle_snd_ne_zero (I := I) (M := M)
+  have hF : Continuous F := by
+    simpa only [univ_prod_univ, continuousOn_univ] using
+      (Field.smoothOn_X c univ hc).continuousOn
+  have htrace : Icc (0 : ℝ) 1 ×ˢ Icc a b ⊆ F ⁻¹' U :=
+    fun p hp => hi p.1 p.2 hp.2
+  obtain ⟨lo, hi, hlo, hhi, hlarge⟩ :=
+    (isCompact_Icc : IsCompact (Icc (0 : ℝ) 1)).exists_prod_Icc_superset_of_isOpen
+      hab (hU.preimage hF) htrace
+  refine ⟨lo, hi, hlo, hhi, ?_⟩
+  intro x t ht
+  have hspace : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun y : ℝ => c.lift y t) :=
+    contMDiffOn_univ.mp (space_slice_contMDiffOn c univ hc t (mem_univ t))
+  have hper : Function.Periodic (fun y : ℝ => c.X (I := I) y t) 1 :=
+    fun y => X_add_period c t y ((hspace (y + 1)).mdifferentiableAt (by simp))
+  obtain ⟨y, hy, hxy⟩ := hper.exists_mem_Ico₀ (by norm_num) x
+  rw [hxy]
+  exact hlarge (show (y, t) ∈ Icc (0 : ℝ) 1 ×ˢ Icc lo hi from ⟨⟨hy.1, hy.2.le⟩, ht⟩)
+
+end CurveMap
+
+theorem exists_curveShorteningImmersedPersistence_addCircle :
+    ∃ c : CurveMap (AddCircle (1 : ℝ)),
+      c.SmoothOn (I := 𝓘(ℝ, ℝ)) (Icc (0 : ℝ) 1) ∧
+      (∀ x, c.X (I := 𝓘(ℝ, ℝ)) x 0 ≠ 0) ∧
+      ∃ τ, 0 < τ ∧ τ ≤ 1 ∧ c.ImmersedOn (I := 𝓘(ℝ, ℝ)) (Icc 0 (0 + τ)) := by
+  let c : CurveMap (AddCircle (1 : ℝ)) := fun z _ => z
+  have hc : c.SmoothOn (I := 𝓘(ℝ, ℝ)) (Icc (0 : ℝ) 1) := by
+    rw [CurveMap.SmoothOn]
+    change ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞
+      (fun p : ℝ × ℝ => (p.1 : AddCircle (1 : ℝ))) (univ ×ˢ Icc (0 : ℝ) 1)
+    have hfst : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × ℝ => p.1) := by
+      rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+      exact contMDiff_fst
+    exact (AddCircle.contMDiff_coe.comp hfst).contMDiffOn
+  have hX : ∀ x, c.X (I := 𝓘(ℝ, ℝ)) x 0 ≠ 0 := by
+    intro x
+    change (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun y : ℝ => (y : AddCircle (1 : ℝ))) x) 1 ≠ 0
+    intro hzero
+    have hb := (AddCircle.bijective_mfderiv_coe x).1
+    have hL0 : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun y : ℝ => (y : AddCircle (1 : ℝ))) x) 1 =
+        (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun y : ℝ => (y : AddCircle (1 : ℝ))) x) 0 := by
+      rw [hzero, map_zero]
+    exact (one_ne_zero : (1 : ℝ) ≠ 0) (hb hL0)
+  obtain ⟨τ, hτpos, hτle, himm⟩ :=
+    curveShorteningImmersedPersistence (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
+      (by norm_num : (0 : ℝ) < 1) c hc hX
+  exact ⟨c, hc, hX, τ, hτpos, by simpa using hτle, by simpa using himm⟩
+
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.FlatEvaluation
 public import DifferentialGeometry.Geometry.Connection.ConnectionDifferenceNorm
-public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Connection.Convergence.PointwiseBound
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Morse.SublevelInclusion
 public import DifferentialGeometry.Topology.Morse.RegularSublevelBoundary
 public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.VectorField.ExtensionAlongSubmanifold
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Topology.Manifold.BandGlobalization

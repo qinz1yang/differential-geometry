@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
+public import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusZeroModel
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreClosedCell
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrameApplications
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelBalls

@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.LinearAlgebra.RankTwoSurjective
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
-public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
+public import DifferentialGeometry.Topology.RelativeInterior.RelativeInteriorRemoval
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Prod
 import all Mathlib.Algebra.Ring.Defs

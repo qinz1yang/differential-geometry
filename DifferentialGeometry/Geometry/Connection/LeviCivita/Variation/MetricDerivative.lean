@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.FiniteDimension
+public import DifferentialGeometry.Analysis.Calculus.FiniteDimensional.FiniteDimension
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Interior
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszulDerivative
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TimeDerivative

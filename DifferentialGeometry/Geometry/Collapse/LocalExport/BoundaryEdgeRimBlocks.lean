@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
-public import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroDomainEstimates
 
 @[expose] public section
 

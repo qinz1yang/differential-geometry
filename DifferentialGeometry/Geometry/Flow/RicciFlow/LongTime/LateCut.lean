@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreEnd
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreEnd
 public import DifferentialGeometry.Analysis.Calculus.OpenCoreStretch
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

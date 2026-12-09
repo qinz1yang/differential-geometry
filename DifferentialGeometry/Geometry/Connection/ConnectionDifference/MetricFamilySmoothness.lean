@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
-public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.CovariantDerivative
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section

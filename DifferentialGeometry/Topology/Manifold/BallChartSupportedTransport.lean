@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ClosedBallComplement
+public import DifferentialGeometry.Topology.ClosedBall.ClosedBallComplement
 public import DifferentialGeometry.Topology.Manifold.BallChartSupportedIsotopy
 public import DifferentialGeometry.Topology.Manifold.SupportedPointMotion
 import all Mathlib.Algebra.Group.Basic

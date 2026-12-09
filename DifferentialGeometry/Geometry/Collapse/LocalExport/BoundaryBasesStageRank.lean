@@ -1,10 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
-public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.RankContinuity
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CloudManifoldTangent
+public import DifferentialGeometry.Analysis.FiniteDimensional.RankContinuity
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesSubmersion
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionSlim
-public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainSubmersionInputs
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 public section

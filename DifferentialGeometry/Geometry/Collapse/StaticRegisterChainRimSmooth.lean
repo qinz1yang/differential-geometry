@@ -3,8 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimSmoothGen
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdgeRimRelInt
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdgeRimSmoothGen
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 
 public section

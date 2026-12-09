@@ -7,7 +7,7 @@ public import Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup
 public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 public import DifferentialGeometry.Geometry.Thurston.Descent
 public import Mathlib.Topology.Compactness.LocallyCompact
-public import DifferentialGeometry.Geometry.Metric.Homogeneous
+public import DifferentialGeometry.Geometry.Thurston.Homogeneous
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import Mathlib.Analysis.CStarAlgebra.Classes

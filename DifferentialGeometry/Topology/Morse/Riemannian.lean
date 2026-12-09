@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import DifferentialGeometry.Analysis.Integration.CauchyPeak
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
 public import Mathlib.Analysis.InnerProductSpace.NormDet
-public import DifferentialGeometry.Geometry.Metric.MorseGradientNormalForm
+public import DifferentialGeometry.Topology.Morse.MorseGradientNormalForm
 
 @[expose] public section
 

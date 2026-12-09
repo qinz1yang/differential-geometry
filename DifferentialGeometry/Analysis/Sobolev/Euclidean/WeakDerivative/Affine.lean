@@ -3,7 +3,7 @@ module
 public import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeAffine
 public import DifferentialGeometry.External.DeGiorgi.PositivePart
 
 @[expose] public section

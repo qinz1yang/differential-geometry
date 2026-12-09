@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
 public import Mathlib.Analysis.Convex.Contractible
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
-public import DifferentialGeometry.Topology.ConvexFrontier
+public import DifferentialGeometry.Analysis.Convex.ConvexFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
 public import DifferentialGeometry.Topology.PlanarJordan.Innermost
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology

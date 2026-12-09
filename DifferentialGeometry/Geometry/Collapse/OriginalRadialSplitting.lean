@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MetricSegment
 public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
 public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
-public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

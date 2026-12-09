@@ -5,10 +5,10 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 public import DifferentialGeometry.Analysis.Calculus.Resolvent
 public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
-public import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainCutChoice
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.CutCore
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
-public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainSmoothBasesEuclid
 public import DifferentialGeometry.Topology.Manifold.OneManifold.AdaptedChart
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces

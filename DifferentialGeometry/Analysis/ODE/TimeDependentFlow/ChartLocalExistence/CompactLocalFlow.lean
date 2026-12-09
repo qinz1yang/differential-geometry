@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExis
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartFieldLipschitz
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ChartTrivializationDerivative
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 public section
 

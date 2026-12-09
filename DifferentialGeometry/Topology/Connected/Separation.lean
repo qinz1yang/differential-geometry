@@ -11,7 +11,7 @@ public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.Subpath
-public import DifferentialGeometry.Topology.OpenEmbeddingFrontier
+public import DifferentialGeometry.Topology.Embedding.OpenEmbeddingFrontier
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import DifferentialGeometry.Analysis.Calculus.Variations.MomentumPrimitive
+public import DifferentialGeometry.Analysis.Calculus.Variation.MomentumPrimitive
 
 public section
 

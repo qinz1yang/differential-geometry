@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Conjugate.Sard
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Defs
-public import DifferentialGeometry.Geometry.Measure.ChartNull
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.ChartNull
 
 @[expose] public section
 

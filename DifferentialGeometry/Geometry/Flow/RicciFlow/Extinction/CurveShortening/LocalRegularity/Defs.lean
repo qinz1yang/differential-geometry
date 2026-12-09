@@ -1,8 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.LocalRegularity.Defs
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.Product
 public import Mathlib.MeasureTheory.Integral.MeanInequalities
 public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 
 @[expose] public section
 
@@ -20,31 +22,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 namespace CurveMap
 
-def arcLength (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) (p q t : ℝ) : ℝ :=
-  ∫ x in p..q, c.speed g x t
-
-def arcTotalCurvature (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
-    (p q t : ℝ) : ℝ :=
-  ∫ x in p..q, c.curvature g x t * c.speed g x t
-
-def arcEnergy (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) (p q t : ℝ) : ℝ :=
-  ∫ x in p..q, c.curvatureSq g x t * c.speed g x t
-
-structure SliceRegularity (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) (t : ℝ) : Prop where
-  speed_continuous : Continuous fun x => c.speed g x t
-  curvatureSq_continuous : Continuous fun x => c.curvatureSq g x t
-  curvatureSq_speed_periodic : Function.Periodic (fun x => c.curvatureSq g x t * c.speed g x t) 1
-
 end CurveMap
 
 namespace ProductCurve
-
-structure SliceRegularity (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
-    (lambda t : ℝ) : Prop where
-  speed_continuous : Continuous fun x => c.speed g lambda x t
-  curvatureSq_continuous : Continuous fun x => c.curvatureSq g lambda x t
-  curvatureSq_speed_periodic :
-    Function.Periodic (fun x => c.curvatureSq g lambda x t * c.speed g lambda x t) 1
 
 end ProductCurve
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
-public import DifferentialGeometry.Topology.Closure
+public import DifferentialGeometry.Topology.Sets.Closure
 
 public section
 

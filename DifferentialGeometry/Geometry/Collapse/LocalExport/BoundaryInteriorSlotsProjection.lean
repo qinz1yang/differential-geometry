@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
-public import DifferentialGeometry.Geometry.Fibration.StageTargets
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageTargets
 
 public section
 

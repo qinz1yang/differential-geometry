@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Topology.Connected.TotallyDisconnected
-public import DifferentialGeometry.Analysis.LinearAlgebra.EuclideanDeck
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanDeck
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffinePrimitiveCharacter
 public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach

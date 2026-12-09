@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Composition
 public import DifferentialGeometry.Topology.LoopSpace.CircleParameter
 public import DifferentialGeometry.Topology.UniformConvergence
-public import DifferentialGeometry.Geometry.Metric.CurveEnergy.CircleCompactness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.CurveEnergyCircleCompactness
 
 public section
 

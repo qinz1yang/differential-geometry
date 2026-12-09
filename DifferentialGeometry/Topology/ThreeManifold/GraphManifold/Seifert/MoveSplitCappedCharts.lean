@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
-public import DifferentialGeometry.Topology.Manifold.InverseFunction.Injective
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Injective
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Algebra.Order.Star.Real

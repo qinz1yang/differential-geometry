@@ -59,7 +59,7 @@ public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Bounds.Source.BackwardCurvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ShrinkingCylinder
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.GroupWithZero.NeZero
 import all Mathlib.Algebra.Order.ZeroLEOne

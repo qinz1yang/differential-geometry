@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-public import DifferentialGeometry.Topology.Manifold.ShortGeodesicDeepChart
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepChart
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 @[expose] public section

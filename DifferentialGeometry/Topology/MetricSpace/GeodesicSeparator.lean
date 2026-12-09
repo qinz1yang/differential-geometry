@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Topology.Compactness.ConvergentFamily
 public import DifferentialGeometry.Topology.Embedding.Frontier
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 
 public section
 

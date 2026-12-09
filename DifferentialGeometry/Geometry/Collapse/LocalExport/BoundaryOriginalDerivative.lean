@@ -13,8 +13,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlo
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortInteriorMap
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
-public import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
-public import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
+public import DifferentialGeometry.Geometry.Collapse.Fibration.BlockBudgetsApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.GlobalDerivative
 public import DifferentialGeometry.Geometry.Metric.BlockMapDerivative
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.FiniteSet

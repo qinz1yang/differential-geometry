@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.EMetricSpace.Lipschitz
-public import DifferentialGeometry.Topology.LocalLipschitzVariation
+public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzVariation
 
 public section
 

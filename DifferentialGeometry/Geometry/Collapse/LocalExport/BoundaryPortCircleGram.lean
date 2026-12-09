@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstComparisonList
-public import DifferentialGeometry.Geometry.Fibration.CircleGram
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleGram
 public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 
 @[expose] public section

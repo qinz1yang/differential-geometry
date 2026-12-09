@@ -5,8 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.OpenCover
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-public import DifferentialGeometry.Topology.SigmaCompactOpen
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Constructions

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimExitExistenceWithFreeEnds
-public import DifferentialGeometry.Geometry.Collapse.SmoothCompactOneDomainComponents
+public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainComponents
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
 public import DifferentialGeometry.Geometry.Collapse.SlimEndGeometry
 public import DifferentialGeometry.Analysis.Analytic.CompactlySupportedLaplaceTransform

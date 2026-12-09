@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Sets.Disjoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointShell
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimRegions
-public import DifferentialGeometry.Topology.Maps.RelativeInterior
+public import DifferentialGeometry.Topology.RelativeInterior.RelativeInterior
 public import DifferentialGeometry.Topology.RelativeInterior
 
 public section

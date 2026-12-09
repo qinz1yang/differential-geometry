@@ -19,7 +19,7 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Orientation
 public import Mathlib.Tactic.NormNum
-public import DifferentialGeometry.Topology.GeneralLinearGroupConnected
+public import DifferentialGeometry.Topology.Algebra.Matrix.GeneralLinearGroupConnected
 
 @[expose] public section
 

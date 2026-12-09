@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Order.Field.Pi
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Nonsingular
 public import Mathlib.Topology.Instances.Matrix
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
+public import DifferentialGeometry.Analysis.Matrix.Inverse
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame

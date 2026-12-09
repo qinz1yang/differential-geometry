@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
-public import DifferentialGeometry.Analysis.Calculus.Integral.ExponentialConvolution
+public import DifferentialGeometry.Analysis.Integration.Convolution.ExponentialConvolution
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelRegularity
 
 @[expose] public section

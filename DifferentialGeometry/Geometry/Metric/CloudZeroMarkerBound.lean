@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.NormedSpace.ScaleVanishing
+public import DifferentialGeometry.Analysis.Normed.ScaleVanishing
 public import DifferentialGeometry.Geometry.Metric.CloudStagePreservation
 
 public section

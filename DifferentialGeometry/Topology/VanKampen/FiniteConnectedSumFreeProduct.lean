@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ConnectedSum.FiniteFundamentalGroup
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteFundamentalGroup
 
 public section
 

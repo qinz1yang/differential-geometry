@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotient
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 import all DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
 import all DifferentialGeometry.Geometry.Metric.DistancePullback
-import all DifferentialGeometry.Topology.VectorBundle.ProjectiveSpace.Tautological
+import all DifferentialGeometry.Topology.ProjectiveSpace.Tautological
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -212,7 +212,7 @@ theorem exists_dihedralEndCone (ε : ℝ) (hε : 0 < ε) (p : dihedralEndCarrier
 open _root_.Bundle DifferentialGeometry.Topology.VectorBundle
 
 abbrev EndFiber := RealProjectiveTautologicalFiber (A := EuclideanSpace ℝ (Fin 3))
-open private tautologicalSectionTrivializationInv_apply from DifferentialGeometry.Topology.VectorBundle.ProjectiveSpace.Tautological
+open private tautologicalSectionTrivializationInv_apply from DifferentialGeometry.Topology.ProjectiveSpace.Tautological
 local instance dihedralEndTautologicalContinuous : IsContinuousRiemannianBundle ℝ EndFiber := by
   refine ⟨fun p => innerSL ℝ, ?_, fun p v w => rfl⟩
   rw [continuous_iff_continuousAt]

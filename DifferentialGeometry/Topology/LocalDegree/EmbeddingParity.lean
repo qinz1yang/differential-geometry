@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.LocalDegree.EmbeddingComposition
 public import DifferentialGeometry.Topology.LocalDegree.InjectiveDeterminantSign
 public import DifferentialGeometry.Topology.LocalDegree.InjectiveOrientationCharacter

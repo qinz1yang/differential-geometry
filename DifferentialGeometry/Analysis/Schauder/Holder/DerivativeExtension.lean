@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Smoothness.Closure
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Closure
 public import Mathlib.Topology.MetricSpace.Holder
 public import Mathlib.Topology.ExtendFrom
 public import Mathlib.Topology.UniformSpace.Cauchy

@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 public import DifferentialGeometry.Geometry.TensorField.Defs

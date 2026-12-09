@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
-public import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageOneCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedCoreOfCompactModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedCoreOfSublevel
 

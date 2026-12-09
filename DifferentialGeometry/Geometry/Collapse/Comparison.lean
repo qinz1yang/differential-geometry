@@ -1,18 +1,18 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.RawAlignmentFullPackage
+public import DifferentialGeometry.Geometry.Collapse.Fibration.RawAlignmentFullPackage
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
-public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
-public import DifferentialGeometry.Geometry.Fibration.ZeroSlimComparison
-public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimZeroComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroSlimComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroConstantComparison
 public import DifferentialGeometry.Analysis.Calculus.AffineCompositionStability
-public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
-public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
-public import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
-public import DifferentialGeometry.Geometry.Fibration.StageChainChartEdge
+public import DifferentialGeometry.Geometry.Collapse.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Geometry.Collapse.Fibration.GraphModelBlocks
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainChartCircle
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainChartEdge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
 
 @[expose] public section

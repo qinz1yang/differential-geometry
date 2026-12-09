@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.Associated
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.ConvexFamily
 public import DifferentialGeometry.Geometry.LieGroup.Representation.InvariantSet
-public import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
+public import DifferentialGeometry.Topology.Connected.ConnectedCompactNeighborhood
 
 public section
 

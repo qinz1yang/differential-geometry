@@ -4,7 +4,7 @@ public import Mathlib.Analysis.ODE.Gronwall
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.MixedLipschitz
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Regularity.SmallTimeSmoothness
-public import DifferentialGeometry.Analysis.ProjectedContractionFixedPoint
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.FixedPoint.ProjectedContractionFixedPoint
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Existence.Quasilinear
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.Driver
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.DeTurckEnergy

@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.ClosedBallImage
+public import DifferentialGeometry.Topology.ClosedBall.ClosedBallImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
 
 public section

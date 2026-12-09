@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.AffineMarkerSpectr
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.CollarSupportGeometry
-public import DifferentialGeometry.Topology.CompactIntervalPartition
+public import DifferentialGeometry.Topology.Order.CompactIntervalPartition
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSeparation
 public import DifferentialGeometry.Topology.Order.FiniteIntervalCover
 public import Mathlib.Analysis.Normed.Group.Basic

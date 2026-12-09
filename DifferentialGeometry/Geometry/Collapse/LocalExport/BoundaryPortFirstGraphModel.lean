@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
-public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
+public import DifferentialGeometry.Geometry.Collapse.Fibration.FirstGraphModel
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 

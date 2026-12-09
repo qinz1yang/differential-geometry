@@ -32,7 +32,7 @@ public import DifferentialGeometry.Geometry.Exponential.NormalBall.Defs
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-public import DifferentialGeometry.Geometry.Connection.Koszul.Lipschitz
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Lipschitz
 
 public section
 

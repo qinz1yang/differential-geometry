@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAnchor
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIsometryRigidity
+public import DifferentialGeometry.Geometry.Hyperbolic.NearIsometryRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproxAmbientIsotopy
 
 public section

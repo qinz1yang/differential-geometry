@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryComponentCount
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.VolumeGrowth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ScalarLowerVolumeGrowth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 public import DifferentialGeometry.Analysis.Estimates.ExponentialSums
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching

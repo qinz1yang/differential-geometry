@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
+public import DifferentialGeometry.Analysis.Matrix.Entrywise
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
 public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.Defs

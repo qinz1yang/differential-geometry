@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.ClosedBallImage
+public import DifferentialGeometry.Topology.ClosedBall.ClosedBallImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 public import DifferentialGeometry.Topology.Connected.Separation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereComplement

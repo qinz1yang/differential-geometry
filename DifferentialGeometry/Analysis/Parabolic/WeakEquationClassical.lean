@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeClassical
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeClassical
 public import Mathlib.RingTheory.Finiteness.Prod
 
 public section

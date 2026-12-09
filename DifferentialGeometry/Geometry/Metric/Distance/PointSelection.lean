@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-public import DifferentialGeometry.Topology.Metric.PointSelection
+public import DifferentialGeometry.Topology.MetricSpace.BallGrowthSelection
 
 public section
 

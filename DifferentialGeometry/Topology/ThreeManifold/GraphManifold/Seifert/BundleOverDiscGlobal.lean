@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDisc
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
 public import DifferentialGeometry.Topology.Covering.CircleLift
-public import DifferentialGeometry.Topology.Uniform.LebesgueNumber
+public import DifferentialGeometry.Topology.UniformSpace.LebesgueNumber
 
 @[expose] public section
 

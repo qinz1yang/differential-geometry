@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleSlimLocalTriviality
 
 public section
 

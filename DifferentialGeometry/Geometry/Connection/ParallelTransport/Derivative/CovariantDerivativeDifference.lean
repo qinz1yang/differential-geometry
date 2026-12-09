@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
-public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basic
 
 public section
 

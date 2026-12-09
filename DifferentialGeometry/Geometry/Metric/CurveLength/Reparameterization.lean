@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Geometry.TensorField.Defs

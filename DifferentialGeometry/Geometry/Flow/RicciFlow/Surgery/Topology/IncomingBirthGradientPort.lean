@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Intr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTensorContinuity
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.ShortTimeScalarGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShortTimeScalarGeometry
 
 public section
 

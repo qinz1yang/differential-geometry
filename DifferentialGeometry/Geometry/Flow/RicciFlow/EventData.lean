@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
-public import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
+public import DifferentialGeometry.Geometry.Neck.ConformalCoordinate
 public import DifferentialGeometry.Geometry.Neck.CapCoordinates
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Connected.LocallyConnected
@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import Mathlib.Analysis.Normed.Module.Connected
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 
 public section
 

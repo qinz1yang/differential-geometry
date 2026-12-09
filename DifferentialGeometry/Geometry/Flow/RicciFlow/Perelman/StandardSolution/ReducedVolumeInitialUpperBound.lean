@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricCompa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionDilation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierJoinCost
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeMonotonicity
-public import DifferentialGeometry.Analysis.Calculus.Variations.Semicontinuity
+public import DifferentialGeometry.Analysis.Calculus.Variation.Semicontinuity
 public import DifferentialGeometry.Analysis.Integration.Measure.LiminfIntegral
 
 @[expose] public section

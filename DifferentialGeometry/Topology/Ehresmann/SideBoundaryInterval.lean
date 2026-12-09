@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Analysis.Calculus.SmoothSign
 public import DifferentialGeometry.Topology.Ehresmann.HorizontalLift
 

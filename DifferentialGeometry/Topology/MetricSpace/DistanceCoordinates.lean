@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
-public import DifferentialGeometry.Analysis.NormedSpace.OpenImageDimension
+public import DifferentialGeometry.Analysis.Normed.OpenImageDimension
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.CompactFlowExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MixedCurvatureBounds
-public import DifferentialGeometry.Geometry.Curvature.CompactDoubleCurvature
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCurvature
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section

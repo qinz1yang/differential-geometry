@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.ChartLipschitz
-public import DifferentialGeometry.Topology.LocallyLipschitzOperations
+public import DifferentialGeometry.Topology.MetricSpace.LocallyLipschitzOperations
 
 public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.VectorBundle.ProjectiveSpace.Tautological
+public import DifferentialGeometry.Topology.ProjectiveSpace.Tautological
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
 public import DifferentialGeometry.Topology.Covering.NonSimplyConnectedQuotient
 

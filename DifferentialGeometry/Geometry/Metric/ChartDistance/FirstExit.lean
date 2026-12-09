@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 
 public section

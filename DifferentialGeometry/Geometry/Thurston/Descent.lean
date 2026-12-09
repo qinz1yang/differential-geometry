@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Group.MinimalAxioms
 public import DifferentialGeometry.Geometry.Metric.Quotient
 public import DifferentialGeometry.Geometry.Thurston.Atlas
 public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
-public import DifferentialGeometry.Geometry.Metric.ModelAtlas.LocalPullback
+public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
 public import DifferentialGeometry.Geometry.Metric.Pullback.Descent
 public import DifferentialGeometry.Topology.Covering.Quotient
 public import DifferentialGeometry.Topology.Manifold.AffineAction

@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BackgroundBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductGeometry
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Product.Background
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductBackground
 
 public section
 

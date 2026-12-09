@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Bootstrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureBootstrap
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductEmbedding
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductEmbedding
 
 public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeRawAlignment
-public import DifferentialGeometry.Geometry.Fibration.EdgeChartTests
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeChartTests
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RescaledSegments
 
 public section

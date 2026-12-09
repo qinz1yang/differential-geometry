@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalN
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CompactCurvatureControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.ShortTimeScalarGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShortTimeScalarGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.MinimumPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRegularCrossingRecenter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialVolume

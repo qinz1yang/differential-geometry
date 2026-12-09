@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
-public import DifferentialGeometry.Topology.MetricSpace.NoncollapsedHausdorffDimension
+public import DifferentialGeometry.Geometry.Metric.Approximation.NoncollapsedHausdorffDimension
 public import DifferentialGeometry.Geometry.Comparison.StrainerVolumeEstimate
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution

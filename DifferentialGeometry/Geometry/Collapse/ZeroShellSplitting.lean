@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroShellSplitting
-public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClausesApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroMeetingClausesApplications
 
 @[expose] public section
 

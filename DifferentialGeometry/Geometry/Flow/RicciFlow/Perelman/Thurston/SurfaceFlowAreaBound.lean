@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBou
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBallBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceScalarOdeBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceScalarOdeBound
 
 @[expose] public section
 

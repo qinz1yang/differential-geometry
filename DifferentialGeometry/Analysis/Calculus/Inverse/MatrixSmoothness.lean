@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
+public import DifferentialGeometry.Analysis.Matrix.Determinant
 
 public section
 

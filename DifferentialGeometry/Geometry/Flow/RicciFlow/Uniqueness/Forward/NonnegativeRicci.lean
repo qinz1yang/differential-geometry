@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Riemannian
-public import DifferentialGeometry.Analysis.Integration.Integral.VolumeGrowth
+public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeGrowth
 public import DifferentialGeometry.Geometry.Connection.Convergence.ReferenceBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricFirstOrder

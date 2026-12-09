@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
-public import DifferentialGeometry.Analysis.Calculus.Deriv.Mobius
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Mobius
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Analysis.Complex.NormSq

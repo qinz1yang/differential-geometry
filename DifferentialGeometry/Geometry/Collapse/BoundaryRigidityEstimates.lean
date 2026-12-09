@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
-public import DifferentialGeometry.Geometry.Fibration.StageTargets
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageTargets
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 public import DifferentialGeometry.Geometry.Metric.BlockMap.DisjointSum

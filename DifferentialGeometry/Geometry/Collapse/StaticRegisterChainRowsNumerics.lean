@@ -3,11 +3,11 @@ module
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsE
 public import DifferentialGeometry.Geometry.Collapse.ClosedChainRowsGeometry
 public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
-public import DifferentialGeometry.Geometry.Fibration.StageChainZeroDomainExtraction
-public import DifferentialGeometry.Geometry.Fibration.EdgeBaseTotal
-public import DifferentialGeometry.Geometry.Fibration.EdgeHeightProperties
-public import DifferentialGeometry.Geometry.Fibration.EdgeDiskBundleSublevel
-public import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainZeroDomainExtraction
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeBaseTotal
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeHeightProperties
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeDiskBundleSublevel
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleRemainderFibreConstancy
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
 
 public section

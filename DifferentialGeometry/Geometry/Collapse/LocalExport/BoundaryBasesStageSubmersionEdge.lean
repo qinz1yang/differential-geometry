@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeChartTests
-public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeConstantComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion

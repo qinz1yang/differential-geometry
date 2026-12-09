@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Homeomorph
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Vanishing
-public import DifferentialGeometry.Topology.OpenCoverInduction
+public import DifferentialGeometry.Topology.OpenCover.OpenCoverInduction
 
 public section
 

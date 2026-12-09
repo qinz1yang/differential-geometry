@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainPieces
-public import DifferentialGeometry.Geometry.Fibration.ReplacementExclusions
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ReplacementExclusions
 
 public section
 

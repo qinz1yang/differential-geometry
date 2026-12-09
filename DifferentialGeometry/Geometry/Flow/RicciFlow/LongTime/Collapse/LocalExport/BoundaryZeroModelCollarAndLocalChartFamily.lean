@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Order.ENNRealMargin
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
-public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff.KleinerLottTransport
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottTransport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative

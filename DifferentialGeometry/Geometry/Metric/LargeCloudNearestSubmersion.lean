@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedSectionGra
 public import DifferentialGeometry.Geometry.Metric.ZeroSetCloudProximity
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRescaledCoverage
 public import DifferentialGeometry.Topology.Manifold.BufferedNormalGraphSubmersion
-public import DifferentialGeometry.Topology.Manifold.NearestSubmersionGluing
+public import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestSubmersionGluing
 
 public section
 

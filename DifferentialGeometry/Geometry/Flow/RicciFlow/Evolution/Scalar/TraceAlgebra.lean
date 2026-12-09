@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Basic
-public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.TraceInequalities
+public import DifferentialGeometry.Analysis.Matrix.TraceInequalities
 
 @[expose] public section
 

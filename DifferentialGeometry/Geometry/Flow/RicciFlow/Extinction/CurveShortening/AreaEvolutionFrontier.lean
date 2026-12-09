@@ -1,8 +1,9 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolutionFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
 public import DifferentialGeometry.Analysis.Calculus.SlopeLimits
-public import DifferentialGeometry.Analysis.Calculus.Limits.Quotient
+public import DifferentialGeometry.Analysis.Asymptotics.Quotient
 
 @[expose] public section
 
@@ -120,25 +121,6 @@ theorem rfs_csf_embedded_area_of_rfs_csf_immersed_area
             -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
               (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) :=
   fun B hdim γ hγ hi hctr => h B hdim γ hγ hi hctr
-
-omit [CompleteSpace E] hNonempty in
-theorem rfs_csf_boundary_isotopy_of_velocityExtension_exists
-    (hvel : ∀ (a' b' : ℝ) (γ : ℝ → ContinuousFreeLoop M),
-      (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a' b') →
-      (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a' b') →
-      (∀ t ∈ Icc a' b', Topology.IsEmbedding (γ t)) →
-      LoopFamilyVelocityExtension (I := I) a' b' γ)
-    (γ : ℝ → ContinuousFreeLoop M)
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
-    (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (γ t))
-    (t₀ : ℝ) (ht₀ : t₀ ∈ Icc a b) :
-      ∃ ε > 0, ∃ Φ : ℝ → Diffeomorph I I M M ∞,
-        ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : M × ℝ => Φ p.2 p.1)
-          (univ ×ˢ (Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε))) ∧
-        (∀ p, Φ t₀ p = p) ∧
-        ∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z, Φ t (γ t₀ z) = γ t z := by
-  exact rfs_csf_boundary_isotopy_of_velocityExtension a b γ t₀ ht₀ (hvel a b γ hγ hi hemb)
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem not_minimalDiskAreaVariation_of_eventually_diskArea_eq

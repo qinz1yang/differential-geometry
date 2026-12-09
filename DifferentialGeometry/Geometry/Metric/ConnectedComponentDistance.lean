@@ -21,7 +21,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Topology.Manifold.ConnectedComponent
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
 
 @[expose] public section

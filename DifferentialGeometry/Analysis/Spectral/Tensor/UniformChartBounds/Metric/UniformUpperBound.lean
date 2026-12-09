@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Function.Jacobian
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.UniformQuadraticForm
+public import DifferentialGeometry.Analysis.Matrix.UniformQuadraticForm
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 

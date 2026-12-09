@@ -6,8 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalAction
-public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.BlockMinimizer
-public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.PathSplitting
+public import DifferentialGeometry.Analysis.Calculus.Variation.BlockMinimizer
+public import DifferentialGeometry.Analysis.Calculus.Variation.PathSplitting
 public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticComparison
 public import DifferentialGeometry.Topology.Compactness.DiagonalSubsequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Extended

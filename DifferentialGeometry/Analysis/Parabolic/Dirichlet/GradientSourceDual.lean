@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCutoff
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeCutoff
 
 public section
 

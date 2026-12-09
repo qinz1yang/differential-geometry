@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Composition.VanishingHessian
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.VanishingHessian
 public import DifferentialGeometry.Analysis.Calculus.Inverse.PuncturedHessian
 public import DifferentialGeometry.Analysis.Complex.NormalizedGradient
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGraphHessian

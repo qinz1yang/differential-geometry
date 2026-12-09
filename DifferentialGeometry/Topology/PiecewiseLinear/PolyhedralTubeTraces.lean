@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
 public import DifferentialGeometry.Topology.PiecewiseLinear.TransversePlaneCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
-public import DifferentialGeometry.Topology.LocalSeparation
+public import DifferentialGeometry.Topology.Separation.LocalSeparation
 
 public section
 

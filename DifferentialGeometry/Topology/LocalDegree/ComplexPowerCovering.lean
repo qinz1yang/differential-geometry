@@ -8,7 +8,7 @@ public import Mathlib.Topology.Algebra.Module.Determinant
 public import DifferentialGeometry.Topology.LocalDegree.BallBoundaryHomotopy
 public import DifferentialGeometry.Topology.LocalDegree.Determinant
 public import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
-public import DifferentialGeometry.Topology.PuncturedConnected
+public import DifferentialGeometry.Topology.Connected.PuncturedConnected
 public import DifferentialGeometry.Geometry.Metric.CloudCrossData
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 

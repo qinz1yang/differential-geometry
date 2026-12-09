@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Analysis.Convex.GaugeRescale
-public import DifferentialGeometry.Topology.ClosedBallImage
+public import DifferentialGeometry.Topology.ClosedBall.ClosedBallImage
 public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
 public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
 

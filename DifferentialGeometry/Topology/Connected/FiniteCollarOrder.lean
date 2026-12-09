@@ -3,7 +3,7 @@ module
 public import Mathlib.Order.SuccPred.Fin
 public import DifferentialGeometry.Topology.Connected.Frontier
 public import DifferentialGeometry.Topology.Embedding.Frontier
-public import DifferentialGeometry.Topology.OrderedSeparatingCollars
+public import DifferentialGeometry.Topology.Collar.OrderedSeparatingCollars
 
 public section
 

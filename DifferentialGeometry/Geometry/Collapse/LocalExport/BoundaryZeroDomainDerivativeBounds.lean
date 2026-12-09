@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainED
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainZeroDomains
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainAdjustedFunctional
-public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopySupported
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroDomainIsotopySupported
 public import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainBindingMap
 

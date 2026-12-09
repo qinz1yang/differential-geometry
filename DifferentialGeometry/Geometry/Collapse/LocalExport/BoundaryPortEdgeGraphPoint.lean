@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraphBlocks
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeSlimComparison
 public import DifferentialGeometry.Geometry.Collapse.BoundarySlimOrZeroTags
-public import DifferentialGeometry.Geometry.Fibration.EdgeGraphPoint
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeGraphPoint
 
 @[expose] public section
 

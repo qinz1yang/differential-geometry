@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Manifold.ConnectedSum.Collar
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamCollar
 
 @[expose] public section
 

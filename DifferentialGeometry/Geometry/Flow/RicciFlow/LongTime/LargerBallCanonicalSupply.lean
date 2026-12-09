@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
-public import DifferentialGeometry.Analysis.Estimation.Accuracy
+public import DifferentialGeometry.Analysis.Estimates.Accuracy
 
 @[expose] public section
 

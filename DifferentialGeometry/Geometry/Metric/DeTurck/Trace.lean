@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
-public import DifferentialGeometry.Analysis.Normed.Matrix.InverseConjugation
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basic
+public import DifferentialGeometry.Analysis.Matrix.InverseConjugation
 
 @[expose] public section
 

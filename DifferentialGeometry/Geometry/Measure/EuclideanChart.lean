@@ -1,9 +1,9 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-public import DifferentialGeometry.Geometry.Measure.ChartVolume
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.ChartVolume
 public import DifferentialGeometry.Geometry.Metric.EuclideanChart
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedTubeSy
 public import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapExhaustiveness
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapDecomposition
-public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.ThreeManifold.LocallyPathConnected
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSat
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRatio
-public import DifferentialGeometry.Topology.Proper.SignedFunction
+public import DifferentialGeometry.Topology.ProperMap.SignedFunction
 public import DifferentialGeometry.Topology.Connected.DomainTrichotomy
 
 public section

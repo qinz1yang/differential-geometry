@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalRigidity
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderModelEvolution
 public import DifferentialGeometry.Topology.Covering.CylindricalModel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ShrinkingCylinder
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs

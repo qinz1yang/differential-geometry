@@ -6,7 +6,7 @@ public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
-public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.UniformQuadraticForm
+public import DifferentialGeometry.Analysis.Matrix.UniformQuadraticForm
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
 
 public section

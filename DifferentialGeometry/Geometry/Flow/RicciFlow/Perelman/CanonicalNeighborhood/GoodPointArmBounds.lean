@@ -54,7 +54,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkingCylinderNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCurvatureBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonDistanceConvergence
-public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingCurve
 public import DifferentialGeometry.Topology.Manifold.OrientationLimit
 public import Mathlib.Analysis.SpecificLimits.Basic
 

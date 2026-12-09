@@ -6,7 +6,7 @@ Authors: Bennett Chow, OpenAI
 module
 
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
 public import DifferentialGeometry.Topology.Manifold.TransverseDerivative
 
 public section

@@ -2,9 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.LocalIsometry
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ConstCurvature
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 import all Mathlib.Algebra.EuclideanDomain.Basic
 import all Mathlib.Algebra.EuclideanDomain.Field
 import all Mathlib.Algebra.Group.Basic

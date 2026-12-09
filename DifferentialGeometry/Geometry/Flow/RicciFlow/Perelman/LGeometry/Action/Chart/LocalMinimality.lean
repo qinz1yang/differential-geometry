@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
-public import DifferentialGeometry.Topology.Manifold.CurveChart.SegmentReplacement
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.SegmentReplacement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.ActionDensity
 public import DifferentialGeometry.Analysis.Calculus.Variation.Restriction
 

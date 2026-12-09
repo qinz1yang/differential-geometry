@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Stability
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

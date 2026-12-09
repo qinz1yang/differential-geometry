@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-public import DifferentialGeometry.Geometry.Metric.ConformalChart
+public import DifferentialGeometry.Geometry.Neck.StandardCap.ConformalChart
 public import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
 public import DifferentialGeometry.Geometry.Metric.Construction.ConvexCombination
 public import DifferentialGeometry.Geometry.Metric.Gluing

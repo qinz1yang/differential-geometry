@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductWindowSmoothness
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductWindowSmoothness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.QuotientProductRicciBackground
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.Topology.Order.OrderClosed
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-public import DifferentialGeometry.Geometry.Metric.VolumeDensity
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumeDensity
 
 @[expose] public section
 

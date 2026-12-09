@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow
-public import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
+public import DifferentialGeometry.Geometry.Manifold.Submersion.VectorFieldLift
 
 public section
 

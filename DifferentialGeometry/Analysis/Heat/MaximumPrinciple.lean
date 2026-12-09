@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.Trivial
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 public import DifferentialGeometry.Geometry.Operator.HessianExtrema
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 public section

@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
-
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.HamiltonEquation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MIdentities
@@ -15,7 +14,7 @@ import all Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.Laplacian.HeatCommutator
 public import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
-public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.ScalarInverse
+public import DifferentialGeometry.Analysis.Matrix.ScalarInverse
 public import DifferentialGeometry.Analysis.Normed.FiniteSum
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.ComponentBounds
 

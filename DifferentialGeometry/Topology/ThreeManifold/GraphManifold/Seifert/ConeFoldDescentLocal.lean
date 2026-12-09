@@ -7,8 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTube
 import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
-public import DifferentialGeometry.Analysis.Calculus.LogLift
-
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LogLift
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
 @[expose] public section

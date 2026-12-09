@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
-public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.DeckGroup
+public import DifferentialGeometry.Geometry.Thurston.SphereLine.DeckGroup
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import Mathlib.Analysis.Normed.Affine.Isometry

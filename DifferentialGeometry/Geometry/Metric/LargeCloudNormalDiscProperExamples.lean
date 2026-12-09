@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.LargeCloudNormalDiscExamples
-public import DifferentialGeometry.Topology.Manifold.NormalDiscProper
+public import DifferentialGeometry.Geometry.Normal.NormalDiscProper
 
 public section
 

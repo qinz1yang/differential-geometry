@@ -8,12 +8,10 @@ public import DifferentialGeometry.Analysis.Real.Reciprocal
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Analysis.Calculus.Derivative
-
-public import DifferentialGeometry.Topology.Continuous.Eventually
+public import DifferentialGeometry.Topology.ContinuousMap.Eventually
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Analysis.Normed.Group.Continuity
-
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 
 @[expose] public section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Compactness.ConvergentFamily
 public import DifferentialGeometry.Topology.Embedding.Frontier
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 
 public section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
-public import DifferentialGeometry.Analysis.Laplacian.Poincare
+public import DifferentialGeometry.Analysis.Elliptic.Poincare
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Field.Basic
 import all Mathlib.Algebra.Group.Basic

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
 public import DifferentialGeometry.Geometry.Measure.EuclideanChart
 public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
-public import DifferentialGeometry.Topology.LocalLipschitzVariation
+public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzVariation
 
 @[expose] public section
 

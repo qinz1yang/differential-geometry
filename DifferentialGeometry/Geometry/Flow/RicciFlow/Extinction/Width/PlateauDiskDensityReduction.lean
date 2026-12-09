@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MinimalDiskAreaVariationReduction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDiskDensitySmoothTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauFrontierMinimality
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonDiskAreaApproximation
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauDiskDensitySmoothTrace
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauFrontierMinimality
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauUpperComparisonDiskAreaApproximation
 
 public section
 

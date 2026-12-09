@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.HolderNorm
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Supremum
-public import DifferentialGeometry.Analysis.Calculus.Convolution.Approximation
+public import DifferentialGeometry.Analysis.Integration.Convolution.HolderMoment
 
 @[expose] public section
 

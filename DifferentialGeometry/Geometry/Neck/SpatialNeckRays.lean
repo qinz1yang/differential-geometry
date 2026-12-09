@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardSubsequence
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval
 public import DifferentialGeometry.Geometry.Metric.Convergence.EndRayCompactBalls
-public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingCurve
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckAmbientDistance
 import all Mathlib.Data.Nat.Find
 public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm

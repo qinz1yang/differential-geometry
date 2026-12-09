@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.PullbackEvaluationChainRule
 public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DiagonalChainRule
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RicciTimeContinuity
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow

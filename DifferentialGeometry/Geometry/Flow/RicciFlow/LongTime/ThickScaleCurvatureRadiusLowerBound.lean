@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSectionalLowerBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Pinching
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleLowerBound
+public import DifferentialGeometry.Geometry.Collapse.ThickScaleLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
 
 public section

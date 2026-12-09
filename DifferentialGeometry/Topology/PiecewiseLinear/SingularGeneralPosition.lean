@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.SeparatedMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition
-public import DifferentialGeometry.Topology.DoublePointSet
+public import DifferentialGeometry.Topology.Maps.DoublePointSet
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition.Defs
 
 public section

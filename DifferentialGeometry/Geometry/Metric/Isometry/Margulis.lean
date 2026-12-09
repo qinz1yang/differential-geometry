@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Ring.Lemmas
 public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.DiscreteSubset
-public import DifferentialGeometry.Analysis.NormedRing.Zassenhaus
+public import DifferentialGeometry.Analysis.Normed.Ring.Zassenhaus
 public import DifferentialGeometry.Geometry.Metric.Isometry.SmallDisplacement
 
 public section

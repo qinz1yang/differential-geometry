@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BoundaryFrameReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappingCompletion
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.StandardNeckCutCapInstance
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi

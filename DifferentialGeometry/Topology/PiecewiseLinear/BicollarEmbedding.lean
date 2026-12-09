@@ -5,8 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.BicollarNeighborhood
-public import DifferentialGeometry.Topology.OpenEmbeddingFrontier
+public import DifferentialGeometry.Topology.Collar.Bicollar.BicollarNeighborhood
+public import DifferentialGeometry.Topology.Embedding.OpenEmbeddingFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn

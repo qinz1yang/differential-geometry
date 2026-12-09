@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalSmoothC
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalAncientConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ScalarCoordinates
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
-public import DifferentialGeometry.Topology.Uniform.Evaluation
+public import DifferentialGeometry.Topology.UniformSpace.Evaluation
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

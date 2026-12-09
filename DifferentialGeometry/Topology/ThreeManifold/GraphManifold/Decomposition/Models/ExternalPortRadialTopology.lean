@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortCusps
 public import DifferentialGeometry.Topology.RelativeInterior
-public import DifferentialGeometry.Topology.Sublevel
+public import DifferentialGeometry.Topology.LevelSet.Sublevel
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.AnisotropicJoint
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Pullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens

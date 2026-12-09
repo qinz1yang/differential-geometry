@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Lim
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCompactness
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.OrientedChart
 public import DifferentialGeometry.Topology.Manifold.OrientedChartTransition
-public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OrientedContDiffAtlas
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier.OrientedContDiffAtlas
 
 public section
 

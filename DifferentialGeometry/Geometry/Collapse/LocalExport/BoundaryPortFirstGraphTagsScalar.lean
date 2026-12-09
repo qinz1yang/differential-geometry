@@ -3,8 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
-public import DifferentialGeometry.Geometry.Fibration.FirstGraphTags
-public import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
+public import DifferentialGeometry.Geometry.Collapse.Fibration.FirstGraphTags
+public import DifferentialGeometry.Geometry.Collapse.Fibration.FirstGraphTagsScalar
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Analysis.Calculus.Manifold.CompositionBounds

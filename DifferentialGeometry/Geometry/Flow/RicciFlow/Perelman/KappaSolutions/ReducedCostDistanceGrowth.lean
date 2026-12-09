@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
 public import DifferentialGeometry.Analysis.Calculus.WeightedDerivativeBound
-public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral
+public import DifferentialGeometry.Analysis.Integration.IntervalIntegral
 
 @[expose] public section
 

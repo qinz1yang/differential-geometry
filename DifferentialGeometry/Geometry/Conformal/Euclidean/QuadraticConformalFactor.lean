@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.TotallySplit
 public import Mathlib.Tactic.Ext
 public import DifferentialGeometry.Geometry.Conformal.Euclidean.CoordinateDependence
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Quadratic
 
 @[expose] public section
 

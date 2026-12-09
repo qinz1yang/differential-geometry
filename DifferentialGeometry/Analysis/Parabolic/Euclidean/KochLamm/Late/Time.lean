@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Exponents
-public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral
+public import DifferentialGeometry.Analysis.Integration.IntervalIntegral
 
 public section
 

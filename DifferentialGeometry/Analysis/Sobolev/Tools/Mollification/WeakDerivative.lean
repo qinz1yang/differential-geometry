@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
-public import DifferentialGeometry.Analysis.Sobolev.Mollification.Lp
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Lp
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
 public section

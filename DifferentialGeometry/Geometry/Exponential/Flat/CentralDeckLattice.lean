@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
-public import DifferentialGeometry.Analysis.LinearAlgebra.EuclideanDeck
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanDeck
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
-public import DifferentialGeometry.Geometry.Lorentz.Isometry
+public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Lorentz.Isometry
 
 @[expose] public section
 

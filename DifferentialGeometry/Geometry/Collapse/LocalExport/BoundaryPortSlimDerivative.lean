@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentre
-public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimDerivativeComparison
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 

@@ -1,9 +1,11 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductLengthEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.IntegralBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductBackground
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolution
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductSolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 
 public section
 
@@ -21,24 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
     {D : RealTimeInterval} {a b s u : ℝ}
-
-omit [SigmaCompactSpace M] in
-theorem map_energy_eq (c : ProductCurve M) (A : QuotientProductAtlas I M)
-    (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
-    {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    (t : ℝ) (ht : t ∈ J) :
-    letI := A.charts
-    letI := A.smoothManifold
-    c.map.energy (fun τ => quotientProductMetric A (g τ) lambda hlambda) t =
-      c.energy g lambda t := by
-  let _ := A.charts
-  let _ := A.smoothManifold
-  simp only [CurveMap.energy, CurveMap.integral, ProductCurve.energy, ProductCurve.integral]
-  apply intervalIntegral.integral_congr
-  intro x _
-  dsimp only
-  rw [c.map_curvatureSq_eq A g lambda hlambda hc hi x t ht,
-    c.map_speed_eq A g lambda hlambda hc x t ht]
 
 theorem length_energy_bounds
     (B : RicciBackground (I := I) (M := M) D a b)

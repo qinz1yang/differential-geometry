@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalClosedSolution
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IntervalLift
-public import DifferentialGeometry.Analysis.Calculus.Sequences.SplitLimit
+public import DifferentialGeometry.Analysis.Sequences.SplitLimit
 public import DifferentialGeometry.Geometry.Metric.Distance.Frontier
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi

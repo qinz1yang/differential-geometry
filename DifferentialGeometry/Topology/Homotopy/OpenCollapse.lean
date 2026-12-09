@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Maps.Proper.Basic
-public import DifferentialGeometry.Topology.Maps.Proper
+public import DifferentialGeometry.Topology.ProperMap.Proper
 
 @[expose] public section
 

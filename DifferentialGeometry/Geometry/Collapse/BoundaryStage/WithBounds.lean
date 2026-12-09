@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Chain
-public import DifferentialGeometry.Geometry.Fibration.StageChainRoughData
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainRoughData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
 
 @[expose] public section

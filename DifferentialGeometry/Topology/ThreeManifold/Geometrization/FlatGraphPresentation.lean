@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.EuclideanDeck
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanDeck
 public import DifferentialGeometry.Geometry.Exponential.Flat.InvariantAxisCoordinate
 public import DifferentialGeometry.Geometry.Exponential.Flat.PlaneFibre
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction

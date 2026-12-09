@@ -5,7 +5,7 @@ public import Mathlib.Basic.Real.Sign
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Neck.StandardCap.Distance
 public import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 import all Mathlib.Algebra.CharZero.Defs

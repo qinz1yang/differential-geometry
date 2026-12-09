@@ -9,8 +9,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.CompactFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MixedCurvatureBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.ChartJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.UniformMetricTimeBounds
-public import DifferentialGeometry.Geometry.Metric.CompactDoublePatchCurvature
-public import DifferentialGeometry.Geometry.Metric.MetricTruncationNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoublePatchCurvature
+public import DifferentialGeometry.Geometry.Neck.StandardCap.MetricTruncationNorm
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceCurvatureBounds
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 

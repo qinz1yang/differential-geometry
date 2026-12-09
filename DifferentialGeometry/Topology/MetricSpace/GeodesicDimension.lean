@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.FieldSimp
-public import DifferentialGeometry.Analysis.NormedSpace.OpenImageDimension
+public import DifferentialGeometry.Analysis.Normed.OpenImageDimension
 
 public section
 

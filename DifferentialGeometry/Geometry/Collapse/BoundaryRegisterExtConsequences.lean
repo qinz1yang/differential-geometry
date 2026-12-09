@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
 public import DifferentialGeometry.Analysis.Logic.Dite
-public import DifferentialGeometry.Geometry.Fibration.StageChainERow
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainERow
 
 public section
 

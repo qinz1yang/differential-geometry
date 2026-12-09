@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Operator.Laplacian.IntegratedNullity
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock.IntegratedNullity
 
 @[expose] public section
 

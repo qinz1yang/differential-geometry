@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Analysis.Calculus.SmoothMonotoneInterpolation
 public import DifferentialGeometry.Analysis.Calculus.RadialProfileDeriv
-public import DifferentialGeometry.Topology.Uniform.Tube
+public import DifferentialGeometry.Topology.UniformSpace.Tube
 public import DifferentialGeometry.Analysis.Normed.LinearMap
 public import DifferentialGeometry.Analysis.LinearAlgebra.Basic
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary

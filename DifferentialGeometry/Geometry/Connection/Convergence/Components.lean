@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Recurrence.TwoIndex
+public import DifferentialGeometry.Analysis.Estimates.TwoIndex
 public import DifferentialGeometry.Geometry.Connection.Convergence.IteratedTensorComparison
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 

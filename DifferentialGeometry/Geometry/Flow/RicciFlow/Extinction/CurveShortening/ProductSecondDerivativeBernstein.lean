@@ -1,8 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCurvatureBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolution
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductSolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SecondDerivativeBernstein
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 
 public section
 

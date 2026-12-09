@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-public import DifferentialGeometry.Geometry.Boundary.Collar.Flow
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Flow
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 
 public section

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffThreshold
-public import DifferentialGeometry.Topology.BicollarLocalSide
+public import DifferentialGeometry.Topology.Collar.Bicollar.BicollarLocalSide
 
 public section
 

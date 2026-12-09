@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseRegularity
 
 @[expose] public section
 

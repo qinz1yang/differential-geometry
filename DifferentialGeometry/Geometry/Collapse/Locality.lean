@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.SupportScaleComparison
-public import DifferentialGeometry.Geometry.Fibration.StageChainE
-public import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SupportScaleComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainE
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StagePlaneZeroBlock
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ZeroBlock
 public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 

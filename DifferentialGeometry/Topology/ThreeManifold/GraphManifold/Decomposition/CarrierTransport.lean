@@ -1,12 +1,12 @@
 module
 
-public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import DifferentialGeometry.Topology.RelativeInterior.RelativeInteriorRemoval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
 public import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback
 public import DifferentialGeometry.Geometry.Manifold.Diffeomorphism
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
 public import DifferentialGeometry.Topology.RelativeInterior
-public import DifferentialGeometry.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportPorts
 
 @[expose] public section

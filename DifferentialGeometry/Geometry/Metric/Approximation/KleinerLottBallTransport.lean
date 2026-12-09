@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff.KleinerLottTransport
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottTransport
 
 @[expose] public section
 

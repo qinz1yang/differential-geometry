@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
-public import DifferentialGeometry.Analysis.Calculus.Sequences.Basic
+public import DifferentialGeometry.Analysis.Sequences.Basic
 
 public section
 

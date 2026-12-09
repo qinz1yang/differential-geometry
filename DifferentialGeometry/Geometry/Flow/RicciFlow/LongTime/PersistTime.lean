@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.MetricFamilyContinuity
+public import DifferentialGeometry.Geometry.Metric.Family.MetricFamilyContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialJets
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 @[expose] public section
 

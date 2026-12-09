@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Connected.TwoComponentPartition
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
-public import DifferentialGeometry.Topology.ConvexFrontier
+public import DifferentialGeometry.Analysis.Convex.ConvexFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
 public import DifferentialGeometry.Topology.PlanarJordan.Innermost
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology

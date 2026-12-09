@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
-public import DifferentialGeometry.Geometry.Boundary.Corner
+public import DifferentialGeometry.Topology.Manifold.Corner.Corner
 
 @[expose] public section
 

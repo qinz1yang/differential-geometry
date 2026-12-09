@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 
 public section
 

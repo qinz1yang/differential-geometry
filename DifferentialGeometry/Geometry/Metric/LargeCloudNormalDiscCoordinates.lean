@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
-public import DifferentialGeometry.Topology.Manifold.NearestNormalDiscCoordinates
-public import DifferentialGeometry.Topology.Manifold.NearestNormalGraphConverse
+public import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestNormalDiscCoordinates
+public import DifferentialGeometry.Geometry.Metric.NearestPoint.ZeroSetNearestNormalGraphConverse
 
 public section
 

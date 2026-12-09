@@ -2,9 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.ClosedModelCusp
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
-public import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainCutChoice
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.CutCore
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdgeSublevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkRelations
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry

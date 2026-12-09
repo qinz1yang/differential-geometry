@@ -1,0 +1,94 @@
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroMeetingClauses
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology NNReal
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN LocalChartAtlas.instMetricC
+
+theorem zero_shell_inputs
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (hΛ : 0 ≤ Λ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
+    (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) {Λz : ℝ} (hΛz : 20 * Λz ≤ T)
+    {k : X} (hk : k ∈ P.zero.centres)
+    (hmeet : (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
+      ((P.zero.zero k hk).radial y)) ∩ ball p (ℓ * ρ p)).Nonempty) :
+    ∀ x ∈ ball p (ℓ * ρ p), (P.zero.zero k hk).radius / 10 ≤ dist k x ∧
+      dist k x ≤ 10 * (P.zero.zero k hk).radius ∧ Λz ≤ (P.zero.zero k hk).radius / ρ x := by
+  intro x hx
+  obtain ⟨-, -, h3, h4, h5⟩ :=
+    (zero_meeting_clauses P hΛ he hT p hℓ hsmall).2 k hk hmeet |>.1 x hx
+  exact ⟨h3, h4, by linarith⟩
+
+theorem slim_zero_shell_inputs
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
+    (hT : 1600 * (1000000 * Δ) ≤ T) {Λz : ℝ} (hΛz : 20 * Λz ≤ T) (i : X) {k : X}
+    (hk : k ∈ P.zero.centres)
+    (hmeet : (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
+      ((P.zero.zero k hk).radial y)) ∩ ball i (95 / 100 * (1000000 * Δ) * ρ i)).Nonempty) :
+    ∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i), (P.zero.zero k hk).radius / 10 ≤ dist k x ∧
+      dist k x ≤ 10 * (P.zero.zero k hk).radius ∧ Λz ≤ (P.zero.zero k hk).radius / ρ x := by
+  obtain ⟨hT0, hℓ, hsmall⟩ := zero_smallness hΔ hLΛ hT
+  exact zero_shell_inputs P hΛ he hT0 i hℓ hsmall hΛz hk hmeet
+
+theorem circle_zero_shell_inputs
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
+    (hT : 1600 * (1000000 * Δ) ≤ T) {Λz : ℝ} (hΛz : 20 * Λz ≤ T) (i : X) {k : X}
+    (hk : k ∈ P.zero.centres)
+    (hmeet : (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
+      ((P.zero.zero k hk).radial y)) ∩ ball i (10 * ρ i)).Nonempty) :
+    ∀ x ∈ ball i (10 * ρ i), (P.zero.zero k hk).radius / 10 ≤ dist k x ∧
+      dist k x ≤ 10 * (P.zero.zero k hk).radius ∧ Λz ≤ (P.zero.zero k hk).radius / ρ x := by
+  have hT0 : 0 < T := by nlinarith
+  have hsmall : 2 * (10 / T) + 2 * (10 * Λ) ≤ 1 / 40 := by
+    have hq : 10 / T ≤ 1 / 160000000 := by
+      rw [div_le_iff₀ hT0]
+      nlinarith
+    have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith
+    linarith
+  exact zero_shell_inputs P hΛ he hT0 i (by norm_num) hsmall hΛz hk hmeet
+
+theorem edge_zero_shell_inputs
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
+    (hT : 1600 * (1000000 * Δ) ≤ T) {Λz : ℝ} (hΛz : 20 * Λz ≤ T) (i : X) {k : X}
+    (hk : k ∈ P.zero.centres)
+    (hmeet : (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
+      ((P.zero.zero k hk).radial y)) ∩ ball i (20 * Δ * ρ i)).Nonempty) :
+    ∀ x ∈ ball i (20 * Δ * ρ i), (P.zero.zero k hk).radius / 10 ≤ dist k x ∧
+      dist k x ≤ 10 * (P.zero.zero k hk).radius ∧ Λz ≤ (P.zero.zero k hk).radius / ρ x := by
+  have hΔ0 : 0 < Δ := by linarith
+  have hT0 : 0 < T := by nlinarith
+  have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * Λ) ≤ 1 / 40 := by
+    have hq : 20 * Δ / T ≤ 1 / 80000000 := by
+      rw [div_le_iff₀ hT0]
+      nlinarith
+    have hΛ1 : 20 * Δ * Λ ≤ 1 / 5000000000 := by nlinarith
+    linarith
+  exact zero_shell_inputs P hΛ he hT0 i (by positivity) hsmall hΛz hk hmeet
+
+end DifferentialGeometry.Geometry.Collapse

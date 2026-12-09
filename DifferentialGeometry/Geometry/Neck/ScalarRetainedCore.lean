@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.ScalarCutCore
 public import DifferentialGeometry.Topology.Connected.CoverBySides
 public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
-public import DifferentialGeometry.Topology.RelativeOpenInterior
+public import DifferentialGeometry.Topology.RelativeInterior.RelativeOpenInterior
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
 
 @[expose] public section

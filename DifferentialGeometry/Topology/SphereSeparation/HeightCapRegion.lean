@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Group.BallSphere
 public import Mathlib.Topology.MetricSpace.ProperSpace.Real
 public import Mathlib.Tactic.Linarith
-public import DifferentialGeometry.Topology.FiberwiseHomeomorph
+public import DifferentialGeometry.Topology.Homeomorph.FiberwiseHomeomorph
 
 @[expose] public section
 

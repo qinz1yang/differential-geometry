@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCor
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreLevel
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
-public import DifferentialGeometry.Analysis.Calculus.BumpFunction.TwoCenter
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.TwoCenter
 public import DifferentialGeometry.Analysis.Calculus.CutoffExtension
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
 

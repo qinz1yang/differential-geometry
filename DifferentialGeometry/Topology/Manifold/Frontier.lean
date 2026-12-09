@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.UnitInterval
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 
 public section
 

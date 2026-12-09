@@ -5,7 +5,7 @@ Authors: Yuan Liao
 -/
 module
 
-public import DifferentialGeometry.Topology.ClosedBallImage
+public import DifferentialGeometry.Topology.ClosedBall.ClosedBallImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Act
 public import Mathlib.Topology.Order.LeftRight
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
-public import DifferentialGeometry.Topology.Order.Semicontinuity
+public import DifferentialGeometry.Topology.Semicontinuity.Semicontinuity
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.C
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.OfMetricDerivNorm
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import Mathlib.Order.CompletePartialOrder
 
 public section

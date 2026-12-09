@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
-public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Ring.Defs

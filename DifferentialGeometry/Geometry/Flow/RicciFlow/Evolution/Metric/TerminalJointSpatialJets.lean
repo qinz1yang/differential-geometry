@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.UniformCauchy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalTimeLipschitz
 public import DifferentialGeometry.Analysis.Calculus.UniformConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat

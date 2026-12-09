@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurabilit
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinTimeL2
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakCompactness
-public import DifferentialGeometry.Analysis.Integration.Bochner.WeightedBilinear
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.WeightedBilinear
 import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
 
 @[expose] public section

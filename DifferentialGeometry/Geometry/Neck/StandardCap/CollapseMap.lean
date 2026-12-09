@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Topology.MetricSpace.Lipschitz
-public import DifferentialGeometry.Geometry.Metric.CollapseProfile
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CollapseProfile
 public import DifferentialGeometry.Geometry.Neck.InsertionMetric
 public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
 import all Mathlib.Algebra.Group.Action.Pi

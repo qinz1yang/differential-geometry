@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Data.Finset.Max
-public import DifferentialGeometry.Topology.Cell.AttachmentEuler
+public import DifferentialGeometry.Topology.Attachment.AttachmentEuler
 public import DifferentialGeometry.Topology.Morse.InteriorCellAttachment
 public import DifferentialGeometry.Topology.Morse.InteriorSublevelDeformation
 import all Mathlib.Algebra.CharZero.Defs

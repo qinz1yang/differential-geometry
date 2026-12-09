@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Closure
 public import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
 public import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
-public import DifferentialGeometry.Geometry.Curvature.CurvatureRounding
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CurvatureRounding
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionRoundingTie
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities

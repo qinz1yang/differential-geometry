@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Ri
 public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.PuncturedCartan
 public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.PuncturedOverlap
 public import DifferentialGeometry.Topology.Covering.SimplyConnected
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat

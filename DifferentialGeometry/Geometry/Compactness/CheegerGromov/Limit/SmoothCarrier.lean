@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCompactness
-public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.ContDiffAtlas
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier.ContDiffAtlas
 
 public section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 public import DifferentialGeometry.Geometry.Metric.EuclideanChart
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi

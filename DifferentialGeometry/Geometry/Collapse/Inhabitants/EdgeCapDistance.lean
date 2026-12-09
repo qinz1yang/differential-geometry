@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapProduct
-public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Neck.StandardCap.Distance
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier.Metric
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 @[expose] public section

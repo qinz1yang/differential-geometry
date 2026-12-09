@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalT
 public import Mathlib.Topology.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.Submanifold.MeanCurvature
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

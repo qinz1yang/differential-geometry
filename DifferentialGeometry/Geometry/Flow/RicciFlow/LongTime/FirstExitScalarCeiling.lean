@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyDepthExtension
-public import DifferentialGeometry.Analysis.Calculus.Asymptotics
+public import DifferentialGeometry.Analysis.Asymptotics
 
 public section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.ChartConstantTangent
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-public import DifferentialGeometry.Geometry.LieDerivative.Tensor
+public import DifferentialGeometry.Geometry.TensorField.LieDerivative.Tensor
 
 @[expose] public section
 

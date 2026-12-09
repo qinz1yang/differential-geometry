@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
-public import DifferentialGeometry.Topology.GraphBandComplement
+public import DifferentialGeometry.Topology.GraphBand.GraphBandComplement
 public import DifferentialGeometry.Topology.Manifold.FiniteGraphBand
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarReturn
 

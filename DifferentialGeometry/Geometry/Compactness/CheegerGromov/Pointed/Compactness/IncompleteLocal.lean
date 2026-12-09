@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.LocalProperness
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricAgreement
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Restriction
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Extension
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Extension
 public import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
 
 public section

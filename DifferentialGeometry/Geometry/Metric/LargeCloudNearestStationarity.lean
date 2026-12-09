@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.LargeCloudNormalProjectorExamples
-public import DifferentialGeometry.Topology.Manifold.NearestPointStationarity
+public import DifferentialGeometry.Geometry.Metric.NearestPoint.ZeroSetNearestPointStationarity
 
 public section
 

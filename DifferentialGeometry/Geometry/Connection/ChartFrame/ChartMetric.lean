@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
-public import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
+public import DifferentialGeometry.Analysis.Matrix.Entrywise
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs

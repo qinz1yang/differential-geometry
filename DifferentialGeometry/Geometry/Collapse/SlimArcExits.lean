@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SlimArcEnds
-public import DifferentialGeometry.Geometry.Collapse.SmoothCompactOneDomainComponents
-public import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
-public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
+public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainComponents
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainSlimEndFace
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainSlimFullRow
 public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
 
 public section

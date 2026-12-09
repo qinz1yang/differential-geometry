@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCovering
 public import DifferentialGeometry.Analysis.Calculus.Potential
 public import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingCoframe
 public import DifferentialGeometry.Analysis.Calculus.UniformEllipticity
-public import DifferentialGeometry.Topology.Uniform.Periodic
+public import DifferentialGeometry.Topology.UniformSpace.TranslationInvariant
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
 @[expose] public section

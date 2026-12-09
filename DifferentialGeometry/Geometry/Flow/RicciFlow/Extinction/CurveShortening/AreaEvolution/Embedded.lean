@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.MinimizingDisk
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauExistence
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauExistence
 
 public section
 

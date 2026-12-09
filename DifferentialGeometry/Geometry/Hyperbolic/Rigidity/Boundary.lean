@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.Bou
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.FrameTensorDynamics
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.FrameTensorIsotropy
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.GeodesicErgodicity
-public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Rigidity.RecurrentBoundary
+public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity.RecurrentBoundary
 
 public section
 

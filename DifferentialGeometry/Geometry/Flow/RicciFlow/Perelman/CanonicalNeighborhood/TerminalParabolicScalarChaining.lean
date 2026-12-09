@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarComparison
-public import DifferentialGeometry.Analysis.Calculus.Sequences.Basic
+public import DifferentialGeometry.Analysis.Sequences.Basic
 public import DifferentialGeometry.Geometry.Metric.BallChain
 public import DifferentialGeometry.Analysis.ODE.RiccatiChaining
 public import DifferentialGeometry.Analysis.Pinching.Admissible

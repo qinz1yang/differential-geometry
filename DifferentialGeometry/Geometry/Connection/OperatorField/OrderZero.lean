@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSection
 public import DifferentialGeometry.Geometry.TensorField.RankZero
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.ContinuousLinearMap
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Defs
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Analysis.Normed.Module.Connected
-public import DifferentialGeometry.Topology.LocalConnectivity
+public import DifferentialGeometry.Topology.Simplex.LocalConnectivity
 public import DifferentialGeometry.Topology.Simplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
 

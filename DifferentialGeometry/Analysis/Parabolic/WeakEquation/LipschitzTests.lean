@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import DifferentialGeometry.Analysis.Integration.Lp.BoundedLinearPairing
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.LinearEquivApproximation
-public import DifferentialGeometry.Topology.LipschitzSupport
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzSupport
 public import Mathlib.RingTheory.Finiteness.Prod
 
 public section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.StabilityConformal
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalLinear
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalLocal
 public import DifferentialGeometry.Topology.Manifold.Orientation
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

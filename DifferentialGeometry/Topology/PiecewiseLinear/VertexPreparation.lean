@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedNestedAnnuli
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedVertexCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCores
-public import DifferentialGeometry.Topology.Metric.SeparationMargins
+public import DifferentialGeometry.Topology.MetricSpace.SeparationMargins
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskNeighborhoods
 
 public section

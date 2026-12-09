@@ -5,8 +5,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryLift
 public import DifferentialGeometry.Analysis.Complex.UnitCircle
-public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
-public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TubeLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryOuterSeam
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
@@ -65,9 +65,7 @@ import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
-
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
-
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 
 @[expose] public section

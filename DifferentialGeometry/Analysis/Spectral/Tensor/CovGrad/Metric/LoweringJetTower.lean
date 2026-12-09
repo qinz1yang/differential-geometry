@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHil
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Naturality
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.RankZeroInner
-public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basic
 
 @[expose] public section
 

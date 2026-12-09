@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.KernelMotion
 public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
-public import DifferentialGeometry.Topology.Metric.CompactUniformity
+public import DifferentialGeometry.Topology.MetricSpace.CompactUniformity
 
 public section
 

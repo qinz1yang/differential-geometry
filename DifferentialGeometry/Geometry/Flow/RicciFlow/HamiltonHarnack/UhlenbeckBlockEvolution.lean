@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.FiniteDimension
+public import DifferentialGeometry.Analysis.Calculus.FiniteDimensional.FiniteDimension
 public import DifferentialGeometry.Analysis.Calculus.Multilinear.AffineSlots
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.UhlenbeckTestJets
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricPullback

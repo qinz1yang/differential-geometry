@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
-public import DifferentialGeometry.Topology.GraphBandChart
+public import DifferentialGeometry.Topology.GraphBand.GraphBandChart
 
 @[expose] public section
 

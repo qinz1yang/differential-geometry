@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.Background
-public import DifferentialGeometry.Analysis.Calculus.Real.SumSquares
+public import DifferentialGeometry.Analysis.Real.SumSquares
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Einstein

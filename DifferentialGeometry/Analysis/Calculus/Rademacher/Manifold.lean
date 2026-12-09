@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Differentiation.Rademacher
-public import DifferentialGeometry.Geometry.Measure.ChartNull
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.ChartNull
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapCover
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapDirectedUnion
 public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapHomeomorph
-public import DifferentialGeometry.Topology.OpenCoverInduction
+public import DifferentialGeometry.Topology.OpenCover.OpenCoverInduction
 
 public section
 

@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCoreComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSupportLocallyFinite
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubdivisionTopology

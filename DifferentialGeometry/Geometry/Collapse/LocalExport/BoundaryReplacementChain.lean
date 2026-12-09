@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocal
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
 public import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementClosedApplications
-public import DifferentialGeometry.Geometry.Fibration.MarkerTubeExactness
+public import DifferentialGeometry.Geometry.Collapse.Fibration.MarkerTubeExactness
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section

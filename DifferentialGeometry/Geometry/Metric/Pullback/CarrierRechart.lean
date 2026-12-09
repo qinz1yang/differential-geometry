@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 public import DifferentialGeometry.Topology.Manifold.LinearRechart
-public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier.Metric
 public import DifferentialGeometry.Topology.Manifold.TransportedCarrier
 
 @[expose] public section

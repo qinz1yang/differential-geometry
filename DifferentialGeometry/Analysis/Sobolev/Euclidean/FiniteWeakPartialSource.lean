@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeFiniteSum
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
 public section

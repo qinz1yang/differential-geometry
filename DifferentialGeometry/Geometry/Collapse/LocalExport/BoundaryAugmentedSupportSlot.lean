@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSupport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.CollarSupportGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
-public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+public import DifferentialGeometry.Geometry.Collapse.Fibration.WholeSupportCount
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 
 @[expose] public section

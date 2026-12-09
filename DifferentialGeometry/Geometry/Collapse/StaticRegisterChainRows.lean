@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdpBlocks
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainNumbers
-public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeScaleBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 
 @[expose] public section

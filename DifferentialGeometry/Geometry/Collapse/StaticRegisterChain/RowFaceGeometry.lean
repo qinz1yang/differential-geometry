@@ -1,10 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
-public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeRimFibre
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeZeroFaceExplicit
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdgeZeroFaceExplicit
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunction
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimSmooth

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.IntrinsicTimeJetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckModel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ShrinkingCylinder
 public import Mathlib.Algebra.Module.Torsion.Prod
 public import DifferentialGeometry.Geometry.Neck.SpatialNeck
 public import DifferentialGeometry.Topology.Homotopy.LoopModel

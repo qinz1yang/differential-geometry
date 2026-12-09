@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
 public section

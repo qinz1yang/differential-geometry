@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.CircleDegree
 public import DifferentialGeometry.Topology.FundamentalGroup.Conjugacy
 public import DifferentialGeometry.Topology.FundamentalGroup.IntProdKernel
 public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
-public import DifferentialGeometry.Topology.Plane.Convex
+public import DifferentialGeometry.Topology.Connected.Convex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillings
 public import DifferentialGeometry.Topology.Homology.CirclePunctureSplitting

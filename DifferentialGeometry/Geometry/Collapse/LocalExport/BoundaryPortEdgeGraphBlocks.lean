@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraphModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
-public import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeGraphBlocks
 
 public section
 

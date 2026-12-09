@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
-public import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ZeroAdaptedPhysicalTest
 
 public section
 

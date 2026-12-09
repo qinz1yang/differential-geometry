@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
-public import DifferentialGeometry.Analysis.NormedSpace.FiniteSeminorm
+public import DifferentialGeometry.Analysis.Normed.FiniteSeminorm
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.HomFieldActionL2JetBound
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.IteratedZero

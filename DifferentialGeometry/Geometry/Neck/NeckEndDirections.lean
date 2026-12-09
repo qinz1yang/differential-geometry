@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
 public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
 public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
-public import DifferentialGeometry.Topology.DenseEmbedding
+public import DifferentialGeometry.Topology.Embedding.DenseEmbedding
 public import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
 
 public section

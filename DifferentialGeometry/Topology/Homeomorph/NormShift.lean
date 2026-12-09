@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 public import DifferentialGeometry.Topology.Diffeomorph.Perturbation
-public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
 
 public section
 

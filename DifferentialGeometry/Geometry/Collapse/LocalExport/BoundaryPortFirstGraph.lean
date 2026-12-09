@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphEdgeGroup
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTagsScalar
-public import DifferentialGeometry.Geometry.Fibration.FirstGraphPoint
+public import DifferentialGeometry.Geometry.Collapse.Fibration.FirstGraphPoint
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative

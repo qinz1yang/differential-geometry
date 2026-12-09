@@ -5,9 +5,9 @@ module
 
 public import DifferentialGeometry.Geometry.TensorField.Mixed.DualMultilinearTransition
 public import DifferentialGeometry.Geometry.TensorField.Mixed.Field
-public import DifferentialGeometry.Analysis.Multilinear.Mixed.Naturality
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Naturality
 public import DifferentialGeometry.Geometry.TensorField.Product.Bundle
-import all DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
+import all DifferentialGeometry.Geometry.TensorField.Mixed.Fiber
 
 @[expose] public section
 

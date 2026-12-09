@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Prod
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeClassical
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeClassical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensity
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification

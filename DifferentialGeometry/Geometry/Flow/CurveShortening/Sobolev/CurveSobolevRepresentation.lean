@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.WindowGluing
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.ReferenceSolutions
+import all DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.ReferenceSolutions
 
 public section
 

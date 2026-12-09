@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChain
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopRechart
-public import DifferentialGeometry.Geometry.Fibration.ReplacementExclusions
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ReplacementExclusions
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 
 @[expose] public section

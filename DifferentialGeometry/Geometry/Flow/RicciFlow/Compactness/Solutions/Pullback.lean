@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.SolutionFamilyPullback
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
@@ -40,11 +41,6 @@ variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-def SolutionFamily.pullback [T2Space M]
-    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N) :
-    SolutionFamily (I := I) (M := M) :=
-  { metric := fun t => Diffeomorph.pullbackMetricCross (S.metric t) Φ }
-
 omit [FiniteDimensional ℝ F] in
 private theorem pullback_cross_coeff_eq
     [T2Space M]
@@ -81,12 +77,6 @@ private theorem pullback_equation
   rw [hcoeff, hric]
   exact hS.equation t (Φ x)
     (mfderiv I J (Φ : M → N) x X) (mfderiv I J (Φ : M → N) x Y)
-
-theorem SolutionFamily.pullback_scalar
-    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N) (t : ℝ) (x : M) :
-    (SolutionFamily.pullback S Φ).scalar t x = S.scalar t (Φ x) := by
-  simp only [SolutionFamily.scalar, SolutionFamily.pullback]
-  exact metricScalar_cross (S.metric t) Φ x
 
 theorem IsSolutionOn.pullback {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D)

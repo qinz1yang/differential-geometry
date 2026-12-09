@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampFamilySatisfiability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.FamilyDependenceFrontier
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.FamilyDependenceFrontier
 public import DifferentialGeometry.Analysis.Order.Intervals
 
 @[expose] public section

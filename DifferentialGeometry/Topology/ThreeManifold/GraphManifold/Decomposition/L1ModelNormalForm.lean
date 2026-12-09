@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Analysis.Combinatorics.FinRotate
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
 public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
-public import DifferentialGeometry.Analysis.Calculus.Real.Elementary
+public import DifferentialGeometry.Analysis.Real.Elementary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1GluingSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelZone

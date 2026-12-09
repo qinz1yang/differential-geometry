@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTor
 public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
 public import DifferentialGeometry.Topology.Attachment.Defs
-public import DifferentialGeometry.Geometry.Manifold.Flow.AdditiveAction
+public import DifferentialGeometry.Topology.Diffeomorph.AdditiveAction
 public import DifferentialGeometry.Topology.Diffeomorph.Flow
 
 @[expose] public section

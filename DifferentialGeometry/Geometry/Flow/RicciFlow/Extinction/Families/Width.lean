@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ComponentFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ClassWidth
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.SurgeryWidthEvolution
 public import DifferentialGeometry.Analysis.ODE.Comparison.WeightedComparison
 public import DifferentialGeometry.Geometry.Measure.Area.EssentialFamily
 

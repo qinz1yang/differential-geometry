@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDomainFrontier
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
-public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+public import DifferentialGeometry.Geometry.Collapse.Fibration.OriginalSlabs
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelInputs
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreEquality
 public import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline

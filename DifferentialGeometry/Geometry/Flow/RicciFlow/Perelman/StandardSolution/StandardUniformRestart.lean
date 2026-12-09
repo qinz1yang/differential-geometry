@@ -18,10 +18,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.ChartJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl
-public import DifferentialGeometry.Geometry.Metric.CompactDoublePatchCurvature
-public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoublePatchCurvature
+public import DifferentialGeometry.Geometry.Neck.StandardCap.Distance
 public import DifferentialGeometry.Geometry.Metric.Gluing
-public import DifferentialGeometry.Geometry.Metric.MetricTruncationNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.MetricTruncationNorm
 public import DifferentialGeometry.Geometry.Metric.TerminalFamily
 
 @[expose] public section

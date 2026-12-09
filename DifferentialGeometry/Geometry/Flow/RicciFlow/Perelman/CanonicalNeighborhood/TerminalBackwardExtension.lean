@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.T
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalRegularity
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.SourceCapture
-public import DifferentialGeometry.Topology.MetricSpace.CompactClosure
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactClosure
 
 @[expose] public section
 

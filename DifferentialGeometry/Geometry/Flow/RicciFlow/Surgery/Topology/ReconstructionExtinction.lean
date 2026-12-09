@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Oriente
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHorizonExtinction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEvent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CanonicalClass
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.CanonicalClass
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionExistenceReduction
 
 @[expose] public section

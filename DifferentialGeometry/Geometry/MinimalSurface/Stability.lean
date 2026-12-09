@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalStability
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalCompetitorVariation
-public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
 @[expose] public section
 

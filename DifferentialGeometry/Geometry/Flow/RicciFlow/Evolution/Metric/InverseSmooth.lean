@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.Monoid
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
-public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.ScalarInverse
+public import DifferentialGeometry.Analysis.Matrix.ScalarInverse
 public import DifferentialGeometry.Analysis.Normed.FiniteSum
 
 @[expose] public section

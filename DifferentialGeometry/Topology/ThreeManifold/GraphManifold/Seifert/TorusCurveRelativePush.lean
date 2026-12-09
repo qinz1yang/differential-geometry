@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Planar.BigonJordan
 public import DifferentialGeometry.Analysis.Combinatorics.FiniteSet
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Prod
 public import DifferentialGeometry.Topology.Order.NhdsIoo
-public import DifferentialGeometry.Analysis.Calculus.Deriv.LocalSign
+public import DifferentialGeometry.Analysis.Calculus.Derivative.LocalSign
 
 @[expose] public section
 

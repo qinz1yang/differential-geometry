@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.BundleMultilinear
-public import DifferentialGeometry.Analysis.Multilinear.Mixed.Multilinear
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Multilinear
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-public import DifferentialGeometry.Topology.FiniteSubdivision
+public import DifferentialGeometry.Topology.Order.FiniteSubdivision
 
 public section
 

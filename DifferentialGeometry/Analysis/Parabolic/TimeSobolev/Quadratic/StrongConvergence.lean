@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
+public import DifferentialGeometry.Analysis.Calculus.Variation.EulerLagrange
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.WeakConvergence
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
 

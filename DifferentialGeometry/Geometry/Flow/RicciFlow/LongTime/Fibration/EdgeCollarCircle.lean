@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleTolerances
+public import DifferentialGeometry.Geometry.Collapse.Fibration.EdgeCollarCircleTolerances
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyCollarRatioParameters
 
 public section

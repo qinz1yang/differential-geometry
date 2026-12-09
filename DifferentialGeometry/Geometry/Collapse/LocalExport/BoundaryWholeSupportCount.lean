@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
-public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+public import DifferentialGeometry.Geometry.Collapse.Fibration.WholeSupportCount
 
 @[expose] public section
 

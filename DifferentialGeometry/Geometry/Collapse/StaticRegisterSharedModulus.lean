@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
 public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
-public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
-public import DifferentialGeometry.Geometry.Fibration.StageMeanShared
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageCloudBudgetInterior
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageMeanShared
 
 @[expose] public section
 

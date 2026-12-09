@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
-public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
 public section

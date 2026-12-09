@@ -26,7 +26,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSectionDecomposition
-public import DifferentialGeometry.Topology.RegularClosed
+public import DifferentialGeometry.Topology.Sets.RegularClosedDifference
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceRegion
@@ -39,7 +39,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarCone
-public import DifferentialGeometry.Topology.HeightRange
+public import DifferentialGeometry.Analysis.Convex.HeightRange
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
 

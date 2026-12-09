@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.ChartMeasure
-public import DifferentialGeometry.Geometry.Measure.Chart.GramOperator
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.GramOperator
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 public import DifferentialGeometry.Geometry.Metric.LocalChartDistance
 

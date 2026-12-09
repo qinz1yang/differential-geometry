@@ -6,10 +6,10 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCon
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageLocalSheet
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreConnected
 public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
-public import DifferentialGeometry.Geometry.Fibration.CircleGramExternal
-public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleGramExternal
+public import DifferentialGeometry.Geometry.Collapse.Fibration.OriginalSlabs
 public import DifferentialGeometry.Topology.Connected.LocallyConstant
-public import DifferentialGeometry.Topology.Proper.Embedding
+public import DifferentialGeometry.Topology.ProperMap.Embedding
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Spherical.TriangleArithmetic
+public import DifferentialGeometry.Topology.Algebra.Group.TriangleArithmetic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation

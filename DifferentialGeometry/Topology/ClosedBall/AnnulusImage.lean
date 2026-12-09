@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.UnitInterval
 public import DifferentialGeometry.Topology.ClosedBall.AnnulusHomeomorph
-public import DifferentialGeometry.Topology.OpenEmbeddingFrontier
+public import DifferentialGeometry.Topology.Embedding.OpenEmbeddingFrontier
 
 @[expose] public section
 

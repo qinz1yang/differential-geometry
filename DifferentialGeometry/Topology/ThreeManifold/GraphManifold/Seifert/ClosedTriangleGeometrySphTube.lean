@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryLift
-public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
-public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TubeLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ProductLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphMoebius
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPhase
 import DifferentialGeometry.Analysis.Complex.SmoothMul

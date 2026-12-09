@@ -11,11 +11,11 @@ public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutChoiceGeometry
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsE
 public import DifferentialGeometry.Geometry.Collapse.ClosedChainRowsGeometry
-public import DifferentialGeometry.Geometry.Fibration.GoodCutChoice
+public import DifferentialGeometry.Geometry.Collapse.Fibration.GoodCutChoice
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
-public import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainCutChoice
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.CutCore
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdgeSublevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
 
 @[expose] public section

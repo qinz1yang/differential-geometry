@@ -7,7 +7,7 @@ public import Mathlib.Topology.MetricSpace.Isometry
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import Mathlib.Algebra.Order.Ring.Star
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
-public import DifferentialGeometry.Topology.Metric.CompactUniformity
+public import DifferentialGeometry.Topology.MetricSpace.CompactUniformity
 
 public section
 

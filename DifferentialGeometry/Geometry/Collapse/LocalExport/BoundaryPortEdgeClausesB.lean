@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTransport
-public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StagePlaneFullMarker
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTableA
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClausesB
 public import DifferentialGeometry.Geometry.Metric.BlockMap

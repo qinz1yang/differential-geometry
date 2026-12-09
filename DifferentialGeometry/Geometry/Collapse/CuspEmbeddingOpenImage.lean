@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
-public import DifferentialGeometry.Topology.HalfSpaceInvarianceOfDomain
+public import DifferentialGeometry.Topology.Manifold.HalfSpaceInvarianceOfDomain
 public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomain
 public import DifferentialGeometry.Topology.Manifold.HalfLine

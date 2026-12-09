@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-public import DifferentialGeometry.Topology.LocallyUniformConvergence
+public import DifferentialGeometry.Topology.UniformConvergence.LocallyUniformConvergence
 
 public section
 

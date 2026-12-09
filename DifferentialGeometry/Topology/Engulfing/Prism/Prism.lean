@@ -4,7 +4,7 @@ public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Analysis.Convex.Segment
 public import DifferentialGeometry.Topology.Engulfing.Prism.Stretch
 public import DifferentialGeometry.Topology.Homeomorph.ExtensionByIdentity
-public import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.Insertion
+public import DifferentialGeometry.Topology.Semicontinuity.SemicontinuousInsertion.Insertion
 
 public section
 

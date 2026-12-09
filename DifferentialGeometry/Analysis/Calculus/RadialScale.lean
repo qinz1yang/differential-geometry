@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Norm
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
 
 @[expose] public section
 
