@@ -325,3 +325,26 @@ Unused structure parameters are removed (owner decision 2026-12-08); call sites 
 - `CrosscutExists.lean`, `exists_isCycleCrosscut`: the argument `v` of `IsCycleCrosscut` dropped
 - `OuterChain.lean`, `IsCycleCrosscut`: parameter `v` removed
 - `OuterChain.lean`, `exists_spliced_cycles`: the argument `v` of `IsCycleCrosscut` dropped
+
+### 2026-12 — `JoinedCrosscutOverlayRelabeling` without the index `w` (owner decision "该删的都删")
+
+`SourceJoining.lean`: the structure `JoinedCrosscutOverlayRelabeling` no longer takes the auxiliary relabelling
+`w : Q.CrosscutOverlayRelabeling J p s epsilon extra` as a parameter. No field read it, so its parameters are now those of the joined
+overlay its fields describe: `Q.JoinedCrosscutOverlayRelabeling J p s epsilon extra joins`. This mirrors
+`Q.CrosscutOverlayRelabeling J p s epsilon extra`. Statements whose conclusion or proof compares the joined graph with the old
+relabelled overlay take `w` as an explicit argument, so `∀ {w} (u : JoinedCrosscutOverlayRelabeling w joins), P u w` becomes
+`∀ (w) (u : Q.JoinedCrosscutOverlayRelabeling J p s epsilon extra joins), P u w`. The meaning is unchanged, since every `u` came with
+its `w` before and every pair `(w, u)` is quantified now. Conclusions are unchanged.
+- `JoinedCrosscutOverlayRelabeling`: parameter `w` removed; parameters `Q J p s epsilon extra joins`.
+- `CrosscutOverlayRelabeling.exists_joinedRelabeling` takes `(Q) (J p s epsilon extra joins)` instead of `(w) (joins)`.
+  Its proof never used `w`.
+- `w` is an explicit argument of these theorems. Their statements read `w` (the 7 listed in the 12-08 notice):
+  `graph_pointSet`, `oldVertices_subset_graph`, `old_edge_subset`, `oldGraph_isPlaneSubdivisionExtension`,
+  `oldTrace_isTwoConnected`, `graph_isTwoConnected_of_join`, `isSourceExtension`.
+- These theorems also take `w` explicitly, since their proofs go through the old overlay (`include w`): `graph_isDrawing`,
+  `source_isPlaneSubdivisionExtension`, `graph_pointSet_subset`, `graph_isConnected_diff_of_join`, `joins_subset_graph`,
+  `joinTrace_pointSet`, `exists_join_trace`, `graph_edge_subset`.
+- `JoinedLocalGridSourceExtensionData.joinedRelabeling` has type
+  `oldOverlay.cover.JoinedCrosscutOverlayRelabeling r.crosscutData.crosscut p s epsilon [] joins`; its uses pass
+  `oldOverlay.relabeling` as `w`.
+Original copyright, license headers, NOTICE and attribution are unchanged.

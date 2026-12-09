@@ -6,6 +6,9 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): the structure parameter `w` of
+`JoinedCrosscutOverlayRelabeling` was removed and passed separately where a statement reads it; the statements so changed are
+listed in this package's MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.Schoenflies.OverlayExtension
@@ -241,8 +244,8 @@ theorem joinEnds_subset_joinedCrosscutOverlay
 /-! ### Fresh relabelling and the wild outer graph -/
 
 /-- Fresh abstract edge names for the joined inner overlay. -/
-structure JoinedCrosscutOverlayRelabeling
-    (w : Q.CrosscutOverlayRelabeling J p s epsilon extra) (joins : List Piece) where
+structure JoinedCrosscutOverlayRelabeling (Q : SourceNonboundarySegmentCover P) (J : Piece) (p : Plane)
+    (s epsilon : ℝ) (extra : List Plane) (joins : List Piece) where
   name : Piece → γ
   name_inj : InjOn name E(Q.joinedCrosscutOverlay J p s epsilon extra joins)
   name_fresh : ∀ R ∈ E(Q.joinedCrosscutOverlay J p s epsilon extra joins),
@@ -250,8 +253,9 @@ structure JoinedCrosscutOverlayRelabeling
 
 /-- An infinite cell-name type supplies fresh names for the joined overlay. -/
 theorem CrosscutOverlayRelabeling.exists_joinedRelabeling [Infinite γ]
-    (w : Q.CrosscutOverlayRelabeling J p s epsilon extra) (joins : List Piece) :
-    Nonempty (JoinedCrosscutOverlayRelabeling w joins) := by
+    (Q : SourceNonboundarySegmentCover P) (J : Piece) (p : Plane) (s epsilon : ℝ)
+    (extra : List Plane) (joins : List Piece) :
+    Nonempty (Q.JoinedCrosscutOverlayRelabeling J p s epsilon extra joins) := by
   obtain ⟨name, hname, hfresh⟩ := exists_finiteGraph_edgeRelabeling_avoiding γ
     (Q.joinedCrosscutOverlay J p s epsilon extra joins) P.str.cells P.str.finite_cells
   exact ⟨⟨name, hname, hfresh⟩⟩
@@ -259,11 +263,11 @@ theorem CrosscutOverlayRelabeling.exists_joinedRelabeling [Infinite γ]
 namespace JoinedCrosscutOverlayRelabeling
 
 variable {joins : List Piece}
-  {w : Q.CrosscutOverlayRelabeling J p s epsilon extra}
-  (u : JoinedCrosscutOverlayRelabeling w joins)
+  (w : Q.CrosscutOverlayRelabeling J p s epsilon extra)
+  (u : Q.JoinedCrosscutOverlayRelabeling J p s epsilon extra joins)
 
 /-- The unchanged mapped wild outer graph. -/
-abbrev outerGraph (_u : JoinedCrosscutOverlayRelabeling w joins) :
+abbrev outerGraph (_u : Q.JoinedCrosscutOverlayRelabeling J p s epsilon extra joins) :
     _root_.Graph Plane γ := P.str.outerGraph.map P.src.pos
 
 /-- The freshly relabelled joined inner overlay. -/
@@ -355,6 +359,7 @@ theorem inner_pointSet :
     _ = _root_.Graph.pointSet (Q.joinedCrosscutOverlay J p s epsilon extra joins)
         segmentDrawing := _root_.Graph.pointSet_relabelEdges u.name_inj
 
+include w in
 /-- The joined inner overlay remains plane when every joining segment lies in the open source
 domain. -/
 theorem graph_isDrawing (hs : 0 < s) (hJ : J.Nondeg)
@@ -463,7 +468,7 @@ theorem old_edge_subset (hs : 0 < s) (hJ : J.Nondeg)
       rw [_root_.Graph.edgeArc, hw] at hze
       exact hze
     have hef : e = f :=
-      (u.graph_isDrawing hs hJ hJgeom hwindow hjoins hjoinsOpen).unique_edge_at
+      (u.graph_isDrawing w hs hJ hJgeom hwindow hjoins hjoinsOpen).unique_edge_at
         heNew hf hznot hzeNew hzf
     subst f
     have hu := u.drawing_of_outer heAbstract
@@ -542,14 +547,14 @@ theorem oldGraph_isPlaneSubdivisionExtension (hs : 0 < s) (hJ : J.Nondeg)
     IsPlaneSubdivisionExtension w.graph w.drawing u.graph u.drawing where
   finite := u.graph_finite
   oldIsDrawing := w.graph_isDrawing hs hJ hJgeom hwindow
-  isDrawing := u.graph_isDrawing hs hJ hJgeom hwindow hjoins hjoinsOpen
-  vertexSet_subset := u.oldVertices_subset_graph hs hJ hjoins
+  isDrawing := u.graph_isDrawing w hs hJ hJgeom hwindow hjoins hjoinsOpen
+  vertexSet_subset := u.oldVertices_subset_graph w hs hJ hjoins
   pointSet_subset := by
-    rw [u.graph_pointSet]
+    rw [u.graph_pointSet w]
     exact subset_union_left
   edge_subset := by
     intro e he f hf hmeet
-    exact u.old_edge_subset hs hJ hJgeom hwindow hjoins hjoinsOpen he hf hmeet
+    exact u.old_edge_subset w hs hJ hJgeom hwindow hjoins hjoinsOpen he hf hmeet
 
 /-- The exact trace of the old mixed carrier remains 2-connected in the joined graph. -/
 theorem oldTrace_isTwoConnected (hs : 0 < s) (hJ : J.Nondeg)
@@ -560,7 +565,7 @@ theorem oldTrace_isTwoConnected (hs : 0 < s) (hJ : J.Nondeg)
     (htwo : w.graph.IsTwoConnected) :
     (_root_.Graph.traceGraph u.graph u.drawing
       (_root_.Graph.pointSet w.graph w.drawing)).IsTwoConnected :=
-  (u.oldGraph_isPlaneSubdivisionExtension hs hJ hJgeom hwindow hjoins hjoinsOpen)
+  (u.oldGraph_isPlaneSubdivisionExtension w hs hJ hJgeom hwindow hjoins hjoinsOpen)
     |>.trace_isTwoConnected htwo
 
 /-- Every endpoint of a joining segment is a vertex of the joined mixed graph. -/
@@ -573,10 +578,11 @@ theorem joinEnds_subset_graph (hs : 0 < s) (hJ : J.Nondeg)
     rw [_root_.Graph.vertexSet_relabelEdges]
     exact Q.joinEnds_subset_joinedCrosscutOverlay hs hJ hjoins hx)
 
+include w in
 /-- The complete polygonal joining carrier lies in the joined mixed graph. -/
 theorem joins_subset_graph :
     cover joins ⊆ _root_.Graph.pointSet u.graph u.drawing := by
-  rw [u.graph_pointSet]
+  rw [u.graph_pointSet w]
   exact subset_union_right
 
 /-- A joined mixed edge meeting the polygonal joining carrier away from mixed vertices is
@@ -616,6 +622,7 @@ theorem graph_join_subset (hs : 0 < s) (hJ : J.Nondeg)
     rw [graph, _root_.Graph.vertexSet_union]
     exact Or.inr (by rwa [_root_.Graph.vertexSet_relabelEdges])
 
+include w in
 /-- The trace supported on the polygonal joining carrier occupies that carrier exactly. -/
 theorem joinTrace_pointSet (hs : 0 < s) (hJ : J.Nondeg)
     (hJgeom : SourceCrosscutGeometry P J)
@@ -625,11 +632,12 @@ theorem joinTrace_pointSet (hs : 0 < s) (hJ : J.Nondeg)
     _root_.Graph.pointSet
       (_root_.Graph.traceGraph u.graph u.drawing (cover joins)) u.drawing = cover joins :=
   _root_.Graph.pointSet_traceGraph_eq
-    (u.graph_isDrawing hs hJ hJgeom hwindow hjoins hjoinsOpen)
-    _ u.joins_subset_graph (by
+    (u.graph_isDrawing w hs hJ hJgeom hwindow hjoins hjoinsOpen)
+    _ (u.joins_subset_graph w) (by
       intro f hf hmeet
       exact u.graph_join_subset hs hJ hjoins hjoinsOpen hf hmeet)
 
+include w in
 /-- An arc presented by the joining pieces is the exact carrier of a path in the joined mixed
 graph. -/
 theorem exists_join_trace (hs : 0 < s) (hJ : J.Nondeg)
@@ -646,7 +654,7 @@ theorem exists_join_trace (hs : 0 < s) (hJ : J.Nondeg)
   have : u.graph.Finite := u.graph_finite
   have : T.Finite := _root_.Graph.Finite.of_le hTle
   have hpoint : _root_.Graph.pointSet T u.drawing = cover joins :=
-    u.joinTrace_pointSet hs hJ hJgeom hwindow hjoins hjoinsOpen
+    u.joinTrace_pointSet w hs hJ hJgeom hwindow hjoins hjoinsOpen
   have hxGraph : x ∈ V(u.graph) := u.joinEnds_subset_graph hs hJ hjoins hxEnd
   have hyGraph : y ∈ V(u.graph) := u.joinEnds_subset_graph hs hJ hjoins hyEnd
   have hxT : x ∈ V(T) := by
@@ -656,12 +664,12 @@ theorem exists_join_trace (hs : 0 < s) (hJ : J.Nondeg)
     rw [_root_.Graph.traceGraph_vertexSet]
     exact ⟨hyGraph, hArc.right_mem⟩
   have hTconn : T.Connected := _root_.Graph.connected_of_isPreconnected_pointSet
-    ((u.graph_isDrawing hs hJ hJgeom hwindow hjoins hjoinsOpen).mono hTle)
+    ((u.graph_isDrawing w hs hJ hJgeom hwindow hjoins hjoinsOpen).mono hTle)
     (hpoint.symm ▸ hArc.isArc.isConnected.isPreconnected) ⟨x, hxT⟩
   obtain ⟨D, hD⟩ := (hTconn.reaches hxT hyT).exists_isPath
   have hDGraph : u.graph.IsPath x D y := hD.mono hTle
   have hPathArc : IsArcBetween (_root_.Graph.edgesCover u.drawing D) x y :=
-    (u.graph_isDrawing hs hJ hJgeom hwindow hjoins hjoinsOpen).path_isArcBetween
+    (u.graph_isDrawing w hs hJ hJgeom hwindow hjoins hjoinsOpen).path_isArcBetween
       hDGraph (hDGraph.ne_nil hxy)
   have hcoverSub : _root_.Graph.edgesCover u.drawing D ⊆ cover joins := by
     rw [← hpoint]
@@ -683,13 +691,13 @@ theorem graph_isTwoConnected_of_join (hs : 0 < s) (hJ : J.Nondeg)
     (hArc : IsArcBetween (cover joins) x y) :
     u.graph.IsTwoConnected := by
   obtain ⟨D, hD, hcover⟩ :=
-    u.exists_join_trace hs hJ hJgeom hwindow hjoins hjoinsOpen
+    u.exists_join_trace w hs hJ hJgeom hwindow hjoins hjoinsOpen
       hxy hxEnd hyEnd hArc
   let T := _root_.Graph.traceGraph u.graph u.drawing
     (_root_.Graph.pointSet w.graph w.drawing)
   let C := u.graph.pathGraphOf x D
   have hT2 : T.IsTwoConnected :=
-    u.oldTrace_isTwoConnected hs hJ hJgeom hwindow hjoins hjoinsOpen hOldTwo
+    u.oldTrace_isTwoConnected w hs hJ hJgeom hwindow hjoins hjoinsOpen hOldTwo
   have hxGraph : x ∈ V(u.graph) := u.joinEnds_subset_graph hs hJ hjoins hxEnd
   have hyGraph : y ∈ V(u.graph) := u.joinEnds_subset_graph hs hJ hjoins hyEnd
   have hxT : x ∈ V(T) := by
@@ -710,18 +718,19 @@ theorem graph_isTwoConnected_of_join (hs : 0 < s) (hJ : J.Nondeg)
   rw [_root_.Graph.vertexSet_union]
   have hzPoint : z ∈ _root_.Graph.pointSet u.graph u.drawing :=
     _root_.Graph.vertexSet_subset_pointSet hz
-  rw [u.graph_pointSet] at hzPoint
+  rw [u.graph_pointSet w] at hzPoint
   rcases hzPoint with hzOld | hzJoin
   · exact Or.inl (by
       rw [_root_.Graph.traceGraph_vertexSet]
       exact ⟨hz, hzOld⟩)
   · exact Or.inr (by
       rw [_root_.Graph.pathGraphOf_vertexSet]
-      apply (u.graph_isDrawing hs hJ hJgeom hwindow hjoins hjoinsOpen)
+      apply (u.graph_isDrawing w hs hJ hJgeom hwindow hjoins hjoinsOpen)
         |>.mem_walkVertices_of_mem_edgesCover_walk hD.isWalk hz
       rw [hcover]
       exact hzJoin)
 
+include w in
 /-- The joined graph remains a plane subdivision extension of the complete old source drawing. -/
 theorem source_isPlaneSubdivisionExtension (hs : 0 < s) (hJ : J.Nondeg)
     (hJgeom : SourceCrosscutGeometry P J)
@@ -730,15 +739,16 @@ theorem source_isPlaneSubdivisionExtension (hs : 0 < s) (hJ : J.Nondeg)
     (hjoinsOpen : cover joins ⊆ srcDom \ srcOuter) :
     IsPlaneSubdivisionExtension P.src.graph P.src.drawing u.graph u.drawing :=
   (w.source_isPlaneSubdivisionExtension hs hJ hJgeom hwindow).trans
-    (u.oldGraph_isPlaneSubdivisionExtension hs hJ hJgeom hwindow hjoins hjoinsOpen)
+    (u.oldGraph_isPlaneSubdivisionExtension w hs hJ hJgeom hwindow hjoins hjoinsOpen)
 
+include w in
 /-- The joined graph stays in the closed source domain. -/
 theorem graph_pointSet_subset (hs : 0 < s)
     (hJgeom : SourceCrosscutGeometry P J)
     (hwindow : Plane.closedSquare p s ⊆ srcDom \ srcOuter)
     (hjoinsOpen : cover joins ⊆ srcDom \ srcOuter) :
     _root_.Graph.pointSet u.graph u.drawing ⊆ srcDom := by
-  rw [u.graph_pointSet]
+  rw [u.graph_pointSet w]
   exact Set.union_subset (w.graph_pointSet_subset hs hJgeom hwindow)
     (hjoinsOpen.trans sdiff_subset)
 
@@ -803,6 +813,7 @@ theorem graph_edge_dichotomy (hs : 0 < s) (hJ : J.Nondeg)
     · obtain ⟨A, hA, hRA⟩ := hJoin
       exact hjoinsOpen (mem_cover_iff.2 ⟨A, hA, hRA hxSeg⟩)
 
+include w in
 /-- A joined edge meeting an old source cell away from joined vertices is absorbed by that old
 source edge. -/
 theorem graph_edge_subset (hs : 0 < s) (hJ : J.Nondeg)
@@ -817,12 +828,13 @@ theorem graph_edge_subset (hs : 0 < s) (hJ : J.Nondeg)
   obtain ⟨z, hzf, hzCell, hznot⟩ := hmeet
   obtain ⟨a, b, hab⟩ := P.str.skel.exists_isLink_of_mem_edgeSet he
   have heSrc : e ∈ E(P.src.graph) := by rwa [P.src.edgeSet_graph]
-  apply (u.source_isPlaneSubdivisionExtension hs hJ hJgeom hwindow hjoins hjoinsOpen).edge_subset
+  apply (u.source_isPlaneSubdivisionExtension w hs hJ hJgeom hwindow hjoins hjoinsOpen).edge_subset
     heSrc hf
   refine ⟨z, hzf, ?_, hznot⟩
   rw [P.src.cell_edge hab] at hzCell
   exact hzCell.1
 
+include w in
 /-- A join running from the open crosscut to the old nonboundary source carrier makes the
 joined carrier connected after deletion of the wild outer curve. -/
 theorem graph_isConnected_diff_of_join (hs : 0 < s)
@@ -868,7 +880,7 @@ theorem graph_isConnected_diff_of_join (hs : 0 < s)
       Set.mem_sdiff, Set.mem_sdiff]
     constructor
     · rintro ⟨hzGraph, hzNotOuter⟩
-      rw [u.graph_pointSet, w.graph_pointSet] at hzGraph
+      rw [u.graph_pointSet w, w.graph_pointSet] at hzGraph
       rcases hzGraph with hzOld | hzJoin
       · rcases hzOld with hzOuter | hzRest
         · exact (hzNotOuter hzOuter).elim
@@ -884,18 +896,18 @@ theorem graph_isConnected_diff_of_join (hs : 0 < s)
     · rintro (⟨⟨⟨hzSource, hzNotOuter⟩ | ⟨hzJ, hzNotOuter⟩⟩ | hzK⟩ | hzJoin)
       · refine ⟨?_, hzNotOuter⟩
         rw [P.skeletonSet_eq_sourceNonboundaryGraph_union] at hzSource
-        rw [u.graph_pointSet, w.graph_pointSet]
+        rw [u.graph_pointSet w, w.graph_pointSet]
         rcases hzSource with hzCore | hzOuter
         · exact Or.inl (Or.inr (Or.inl (Or.inl hzCore)))
         · exact Or.inl (Or.inl hzOuter)
       · exact ⟨by
-          rw [u.graph_pointSet, w.graph_pointSet]
+          rw [u.graph_pointSet w, w.graph_pointSet]
           exact Or.inl (Or.inr (Or.inl (Or.inr hzJ))), hzNotOuter⟩
       · exact ⟨by
-          rw [u.graph_pointSet, w.graph_pointSet]
+          rw [u.graph_pointSet w, w.graph_pointSet]
           exact Or.inl (Or.inr (Or.inr (by
             simpa only [Kset, localGrid_eq, pieceListGraph_pointSet] using hzK))), hKmiss hzK⟩
-      · exact ⟨by rw [u.graph_pointSet]; exact Or.inr hzJoin,
+      · exact ⟨by rw [u.graph_pointSet w]; exact Or.inr hzJoin,
           (hjoinsOpen hzJoin).2⟩
   have hA1K : A.1 ∈ Kset := by
     apply _root_.Graph.edgeArc_subset_pointSet hA
@@ -931,19 +943,19 @@ theorem isSourceExtension (hs : 0 < s) (hJ : J.Nondeg)
       (_root_.Graph.pointSet u.graph u.drawing \ srcOuter)) :
     IsSourceExtension P.src srcOuter srcDom u.graph u.drawing where
   finite := u.graph_finite
-  isDrawing := u.graph_isDrawing hs hJ hJgeom hwindow hjoins hjoinsOpen
-  isTwoConnected := u.graph_isTwoConnected_of_join hs hJ hJgeom hwindow
+  isDrawing := u.graph_isDrawing w hs hJ hJgeom hwindow hjoins hjoinsOpen
+  isTwoConnected := u.graph_isTwoConnected_of_join w hs hJ hJgeom hwindow
     hjoins hjoinsOpen hOldTwo hxy hxEnd hyEnd hxOld hyOld hArc
   vertexSet_subset :=
-    (u.source_isPlaneSubdivisionExtension hs hJ hJgeom hwindow hjoins hjoinsOpen)
+    (u.source_isPlaneSubdivisionExtension w hs hJ hJgeom hwindow hjoins hjoinsOpen)
       |>.vertexSet_subset
   skeletonSet_subset :=
-    (u.source_isPlaneSubdivisionExtension hs hJ hJgeom hwindow hjoins hjoinsOpen)
+    (u.source_isPlaneSubdivisionExtension w hs hJ hJgeom hwindow hjoins hjoinsOpen)
       |>.pointSet_subset
   edge_subset := by
     intro e he f hf hmeet
-    exact u.graph_edge_subset hs hJ hJgeom hwindow hjoins hjoinsOpen he hf hmeet
-  pointSet_subset := u.graph_pointSet_subset hs hJgeom hwindow hjoinsOpen
+    exact u.graph_edge_subset w hs hJ hJgeom hwindow hjoins hjoinsOpen he hf hmeet
+  pointSet_subset := u.graph_pointSet_subset w hs hJgeom hwindow hjoinsOpen
   edge_dichotomy := by
     intro e he
     exact u.graph_edge_dichotomy hs hJ hJgeom hwindow hjoins hjoinsOpen he
@@ -960,8 +972,7 @@ structure JoinedLocalGridSourceExtensionData
   oldOverlay : RefinedCrosscutOverlayData r p s epsilon
   joins : List Piece
   joinedRelabeling :
-    SourceNonboundarySegmentCover.JoinedCrosscutOverlayRelabeling
-      oldOverlay.relabeling joins
+    oldOverlay.cover.JoinedCrosscutOverlayRelabeling r.crosscutData.crosscut p s epsilon [] joins
   isSourceExtension :
     IsSourceExtension r.subdivision.pair.src srcOuter srcDom
       joinedRelabeling.graph joinedRelabeling.drawing
@@ -1028,7 +1039,8 @@ theorem RefinedCrosscutOverlayData.exists_joinedLocalGridSourceExtensionData
   have hyEnd : y ∈ endSet joins := by
     rw [← hlast]
     exact hlastEnd
-  obtain ⟨u⟩ := o.relabeling.exists_joinedRelabeling joins
+  obtain ⟨u⟩ := SourceNonboundarySegmentCover.CrosscutOverlayRelabeling.exists_joinedRelabeling
+    o.cover r.crosscutData.crosscut p s epsilon [] joins
   have hxOld : x ∈ _root_.Graph.pointSet o.relabeling.graph o.relabeling.drawing := by
     rw [o.relabeling.graph_pointSet]
     exact Or.inr (Or.inl (Or.inr
@@ -1040,18 +1052,18 @@ theorem RefinedCrosscutOverlayData.exists_joinedLocalGridSourceExtensionData
     rwa [r.subdivision.pair.src_nonboundary_eq] at hsource
   have hconnected : IsConnected
       (_root_.Graph.pointSet u.graph u.drawing \ srcOuter) :=
-    u.graph_isConnected_diff_of_join hs r.geometry hwindow hsource'
+    u.graph_isConnected_diff_of_join o.relabeling hs r.geometry hwindow hsource'
       hjoinsOpen hA r.crosscutData.grid_subset hxJ hySource hjoinArc
   exact ⟨{
     oldOverlay := o
     joins := joins
     joinedRelabeling := u
     isSourceExtension :=
-      u.isSourceExtension hs r.crosscutData.nondeg r.geometry hwindow
+      u.isSourceExtension o.relabeling hs r.crosscutData.nondeg r.geometry hwindow
         hjoins hjoinsOpen o.isTwoConnected hxy hxEnd hyEnd hxOld hyOld
         hjoinArc hconnected
     localGrid_subset := o.localGrid_subset.trans (by
-      rw [u.graph_pointSet]
+      rw [u.graph_pointSet o.relabeling]
       exact subset_union_left)
   }⟩
 
