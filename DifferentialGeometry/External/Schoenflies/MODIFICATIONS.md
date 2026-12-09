@@ -322,8 +322,10 @@ Statements whose meaning changes: none. Original copyright, license headers, NOT
 ### 2026-12-08 — structure parameters that no field uses (rc7)
 
 Unused structure parameters are removed (owner decision 2026-12-08); call sites drop the argument. No statement changes meaning.
+- `CrosscutEncloses.lean`, `CrosscutEnclosesOff`: the argument `v` of `IsCycleCrosscut` dropped
 - `CrosscutExists.lean`, `exists_isCycleCrosscut`: the argument `v` of `IsCycleCrosscut` dropped
 - `OuterChain.lean`, `IsCycleCrosscut`: parameter `v` removed
+- `OuterChain.lean`, `CrosscutExists`: the argument `v` of `IsCycleCrosscut` dropped
 - `OuterChain.lean`, `exists_spliced_cycles`: the argument `v` of `IsCycleCrosscut` dropped
 
 ### 2026-12 — `JoinedCrosscutOverlayRelabeling` without the index `w` (owner decision "该删的都删")
