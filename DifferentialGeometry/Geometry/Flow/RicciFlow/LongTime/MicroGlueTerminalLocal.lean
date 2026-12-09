@@ -349,11 +349,11 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_local
       H.EventSlabsPinched phi →
       Perelman.PhiAlmostNonnegative G.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
       (∀ (w : ((H).stage (Fin.last (H).eventCount)).Carrier),
-        riemannianEDistOf ((G).flow.metric (t)) (y) w < ENNReal.ofReal (ρ) →
+        riemannianEDistOf (G.flow.metric (t)) (y) w < ENNReal.ofReal (ρ) →
         ∀ b : ℝ, 0 < b → b ≤ ρ →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
             riemannianVolumeMeasure ThreeModel ((H).stage (Fin.last (H).eventCount)).Carrier
-              ((G).flow.metric (t)) (riemannianBallOf ((G).flow.metric (t)) w b)) →
+              (G.flow.metric (t)) (riemannianBallOf (G.flow.metric (t)) w b)) →
       Λ ≤ ρ * Real.sqrt (G.flow.scalar t y) →
       ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θ →
       ∀ z ∈ riemannianBallOf (G.flow.metric t) y (A / Real.sqrt (G.flow.scalar t y)),

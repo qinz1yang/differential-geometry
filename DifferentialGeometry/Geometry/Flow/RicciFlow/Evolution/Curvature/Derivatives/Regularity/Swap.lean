@@ -163,7 +163,7 @@ theorem exists_tail_curvature_component_time_derivative_tower
               (x : M), x ∈ u -> ∀ m : Fin 4 -> Idx,
             HasDerivWithinAt
               (fun s : Real => frameComp0S (I := I)
-                ((S).rm04 s)
+                (S.rm04 s)
                 frame x m)
               (baseDt (t : Real) x m)
               (RealTimeInterval.closedOpen t0 omega hT0Omega).carrier (t : Real)) ∧
@@ -172,7 +172,7 @@ theorem exists_tail_curvature_component_time_derivative_tower
               (x : M), x ∈ u -> ∀ i a p : Idx,
             HasDerivWithinAt
               (fun s : Real => christoffelSymbolInFrame
-                ((S).connection s)
+                (S.connection s)
                 frame hframe1 x i a p)
               (chrDt (t : Real) x i a p)
               (RealTimeInterval.closedOpen t0 omega hT0Omega).carrier (t : Real)) ∧
@@ -180,19 +180,19 @@ theorem exists_tail_curvature_component_time_derivative_tower
               (RealTimeInterval.closedOpen t0 omega hT0Omega))
               (x : M), x ∈ u ->
               (∀ i j : Idx,
-                ((S).metric
+                (S.metric
                     (t : Real)).inner x (frame i x) (frame j x) =
                   if i = j then (1 : Real) else 0) ->
               ∀ i j p : Idx,
                 chrDt (t : Real) x i j p =
                   -ricciCovDerivCompInFrame (I := I)
-                      (S)
+                      S
                       frame (t : Real) x i j p
                   -ricciCovDerivCompInFrame (I := I)
-                      (S)
+                      S
                       frame (t : Real) x j i p
                   +ricciCovDerivCompInFrame (I := I)
-                      (S)
+                      S
                       frame (t : Real) x p i j) ∧
           ∀ (k : Nat) (m : Fin (4 + k) -> Idx),
             FixedBaseExtDerivTimeDerivativeOnRegular (I := I)
@@ -201,20 +201,20 @@ theorem exists_tail_curvature_component_time_derivative_tower
               (fun s x =>
                 iteratedRmComp (I := I) frame
                   (fun r y => christoffelSymbolInFrame
-                    ((S).connection r)
+                    (S.connection r)
                     frame hframe1 y)
                   (fun r => frameComp0S (I := I)
-                    ((S).rm04 r)
+                    (S.rm04 r)
                     frame)
                   k s x m)
               (fun t x =>
                 iteratedRmCompDt (I := I) frame
                   (fun r y => christoffelSymbolInFrame
-                    ((S).connection r)
+                    (S.connection r)
                     frame hframe1 y)
                   chrDt
                   (fun r => frameComp0S (I := I)
-                    ((S).rm04 r)
+                    (S.rm04 r)
                     frame)
                   baseDt k t x m) := by
   classical
@@ -388,7 +388,7 @@ theorem towerDataAt
         horthU y hy a' b'
     have hid := hchrId tt y hy horth i j p
     simp only [Sab, tt] at hid
-    have hSid : ((S) : SolutionFamily (I := I) (M := M)) = S := by
+    have hSid : (S : SolutionFamily (I := I) (M := M)) = S := by
       cases S
       rfl
     rw [hSid] at hid

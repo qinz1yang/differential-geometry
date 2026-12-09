@@ -120,7 +120,7 @@ theorem eventually_orientedWitness_of_strict_standard_witness
       (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos)
       (standardCapWindow D))).scalar 0 z₀)⁻¹)
       0 ⊆ (RealTimeInterval.closed (-b) μ hbμ).regular := by
-    rw [scalar_timeRestrict, hRs]
+    rw [hRs]
     intro u hu
     exact ⟨by linarith only [hu.1, hwb], hu.2.trans_lt hμ⟩
   have hTn : ∀ n, T n ∈ (RealTimeInterval.closed 0 (T' n) (hT' n)).carrier :=

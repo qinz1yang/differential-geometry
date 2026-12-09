@@ -38,7 +38,7 @@ theorem exists_solution_of_coherent_closed_strips
     ∃ G : SolutionFamily (I := I) (M := M),
       IsSolutionOn G (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
       (∀ n, ∀ t ∈ Icc (-depth n) 0, G.metric t = (S n).metric t) ∧
-      (∀ n, IsSolutionOn (G) (RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le))) ∧
+      (∀ n, IsSolutionOn G (RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le))) ∧
       G.metric 0 = (S 0).metric 0 := by
   classical
   have hcover (t : ℝ) : ∃ n : ℕ, -depth n < t := by
@@ -55,7 +55,7 @@ theorem exists_solution_of_coherent_closed_strips
       (le_max_left (index t) n) hi).symm.trans
         (metric_eq_on_earlier_strip depth hmono S hnext
           (le_max_right (index t) n) ht)
-  have hrestr (n : ℕ) : IsSolutionOn (G) (RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le)) :=
+  have hrestr (n : ℕ) : IsSolutionOn G (RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le)) :=
     IsSolutionOn.congr_metric (g := (S n).metric) (h := G.metric)
       (hS n) (fun t ht => (hmatch n t ht).symm)
   refine ⟨G,?_,hmatch,hrestr,hmatch 0 0 ⟨neg_nonpos.mpr (hdepth 0).le,le_rfl⟩⟩
@@ -83,7 +83,7 @@ theorem exists_complete_solution_of_coherent_closed_strips
     ∃ G : SolutionFamily (I := I) (M := M),
       IsSolutionOn G (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
       (∀ n, ∀ t ∈ Icc (-depth n) 0, G.metric t = (S n).metric t) ∧
-      (∀ n, IsSolutionOn (G) (RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le))) ∧
+      (∀ n, IsSolutionOn G (RealTimeInterval.closed (-depth n) 0 (neg_nonpos.mpr (hdepth n).le))) ∧
       G.metric 0 = (S 0).metric 0 ∧
       ∀ t ≤ 0, RiemannianMetricComplete (G.metric t) := by
   obtain ⟨G,hG,hmatch,hrestr,hzero⟩ :=

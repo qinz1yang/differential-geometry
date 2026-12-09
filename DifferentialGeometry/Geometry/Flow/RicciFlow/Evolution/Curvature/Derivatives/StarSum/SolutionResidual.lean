@@ -210,13 +210,13 @@ theorem resStarSolution
     (hu : IsOpen u)
     (hdim : ∀ y : M, Module.finrank Real (TangentSpace I y) = 3)
     (horthU : ∀ y : M, y ∈ u -> ∀ i j : Fin 3,
-      ((S).metric
+      (S.metric
           (t : Real)).inner y (frame i y) (frame j y) =
         if i = j then (1 : Real) else 0) :
     ∃ T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + k),
       StarSum2 (I := I)
-          (S) (RealTimeInterval.closedOpen t0 omega hT0Omega)
+          S (RealTimeInterval.closedOpen t0 omega hT0Omega)
           (t : Real) k T ∧
       ∃ C : Real, C = resStarCost k ∧ 0 ≤ C ∧
         (∀ (y : M) (hy : y ∈ u) (I0 : Fin (4 + k) -> Fin 3),
@@ -224,14 +224,14 @@ theorem resStarSolution
             (fun r : Real =>
               tensor0SComponent (I := I)
                 (nablaKRm04Field (I := I)
-                  (S)
+                  S
                   r k y)
                 (fun i => frame i y) I0)
             (tensor0SComponent (I := I)
               (metricTrace0S2TensorInBasis (I := I) (hframe.toBasisAt hy)
                   (identityInvMetric (Idx := Fin 3))
                   (nablaKRm04Field (I := I)
-                    (S)
+                    S
                     (t : Real) (k + 2) y) + T y)
               (fun i => frame i y) I0)
             (RealTimeInterval.closedOpen t0 omega hT0Omega).carrier (t : Real)) ∧
@@ -239,10 +239,10 @@ theorem resStarSolution
           |T y (fun p => frame (m p) y)| ≤
             C * ∑ j ∈ Finset.range (k + 1),
               Real.sqrt (stNormSq (I := I)
-                (S)
+                S
                 (t : Real) j y (hframe.toBasisAt hy)) *
               Real.sqrt (stNormSq (I := I)
-                (S)
+                S
                 (t : Real) (k - j) y (hframe.toBasisAt hy))) := by
   classical
   let D' := RealTimeInterval.closedOpen t0 omega hT0Omega

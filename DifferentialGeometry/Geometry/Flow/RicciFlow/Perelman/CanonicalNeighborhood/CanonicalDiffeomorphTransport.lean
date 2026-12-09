@@ -114,10 +114,10 @@ theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
     exact Eventually.of_forall (fun _ => ⟨fun _ ht => ht.2, fun _ ht => ht.2⟩)
   · intro A hA order delta hdelta
     let D := RealTimeInterval.closed (-A - 1) 0 (by linarith only [hA])
-    have hwin : IsSolutionOn (S) D :=
+    have hwin : IsSolutionOn S D :=
       isSolutionOn_timeRestrict hS (fun _ ht => ht.2) (fun _ ht => ht.2)
     have hc := eventually_metricComparisonOn_of_diffeomorph_tendsto
-      (S) hwin (a := -A - 1) (c := -A) (b := 0)
+      S hwin (a := -A - 1) (c := -A) (b := 0)
       (by linarith only []) (neg_neg_of_pos hA) rfl (Subset.rfl) Y hY hY₀ τ hτ
       (uniqueDiffOn_Icc (neg_neg_of_pos hA)) (Subset.rfl) hUcompact order hdelta
     filter_upwards [hc] with n hn

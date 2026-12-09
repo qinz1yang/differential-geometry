@@ -91,7 +91,7 @@ theorem isSolutionOn_cast
     (hS : IsSolutionOn (I := I) S D)
     (hcarrier : D.carrier = D'.carrier)
     (hregular : D.regular = D'.regular) :
-    IsSolutionOn (I := I) (S) D' where
+    IsSolutionOn (I := I) S D' where
   smoothMetric := by
     refine ⟨?_, ?_, ?_, ?_⟩
     · intro x X Y

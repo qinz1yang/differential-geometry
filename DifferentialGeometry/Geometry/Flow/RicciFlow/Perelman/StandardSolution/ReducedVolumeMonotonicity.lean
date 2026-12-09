@@ -140,13 +140,6 @@ theorem redVolume_anti_Ico_of_base_eq
     redVolume_congr_base (I := I) (M := M) S S' hbase T x tau₁] at h
   exact h
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)]
-  [ConnectedSpace M] in
-set_option backward.isDefEq.respectTransparency false in
-theorem redVolume_standard_eq
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (tau : ℝ) :
-    DifferentialGeometry.RicciFlow.redVolume S T x tau = redVolume S T x tau := rfl
-
 theorem redVolume_anti_of_rm_Ico_of_base_eq
     {D' : RealTimeInterval}
     (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := I) (M := M))
@@ -169,8 +162,8 @@ theorem redVolume_anti_of_rm_Ico_of_base_eq
     exact ⟨K, fun t ht z => by rw [hbase]; exact hK t ht z⟩
   have h := DifferentialGeometry.RicciFlow.redVolume_anti_of_rm (I := I) (M := M)
     (D := D') S' hS' T hg' x hRm' htau₁ h12 hslab
-  rw [redVolume_standard_eq (I := I) (M := M) S' T x tau₂,
-    redVolume_standard_eq (I := I) (M := M) S' T x tau₁] at h
+  rw [redVolume_eq_upstream (I := I) (M := M) S' T x tau₂,
+    redVolume_eq_upstream (I := I) (M := M) S' T x tau₁] at h
   rw [redVolume_congr_base (I := I) (M := M) S S' hbase T x tau₂,
     redVolume_congr_base (I := I) (M := M) S S' hbase T x tau₁] at h
   exact h

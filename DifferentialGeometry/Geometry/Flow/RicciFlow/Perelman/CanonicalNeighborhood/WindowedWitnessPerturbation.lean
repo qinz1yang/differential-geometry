@@ -92,7 +92,7 @@ private theorem pullback_tower_chart_eq {D : RealTimeInterval}
     {τ : ℝ} (hτ : τ ∈ Icc c b) {z : ThreeSpace} (hz : z ∈ (extChartAt Topology.Manifold.ThreeSpaceModel p).target) :
     (iteratedDerivWithin q (fun s => metricTensorField
       ((solutionOnPullback (solutionOnRestrictOpen
-        (X)
+        X
         ⟨Phi '' (U : Set N), image_opens_isOpen Phi hU⟩)
         (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi hU)).metric s)
         ((extChartAt Topology.Manifold.ThreeSpaceModel p).symm z)) (Icc c b) τ)
@@ -103,7 +103,7 @@ private theorem pullback_tower_chart_eq {D : RealTimeInterval}
   let D' := RealTimeInterval.closed a b (hac.trans hcb).le
   let W : TopologicalSpace.Opens M := ⟨Phi '' (U : Set N), image_opens_isOpen Phi hU⟩
   let e := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi hU
-  let T := solutionOnPullback (solutionOnRestrictOpen (X) W) e
+  let T := solutionOnPullback (solutionOnRestrictOpen X W) e
   have hT : IsSolutionOn T D' := isSolutionOn_pullback _ (isSolutionOn_restrictOpen _
     (isSolutionOn_timeRestrict (D' := D') hX hslab hreg) W) e
   obtain ⟨C, hC0, hC⟩ := exists_closedWindow_metric_time_fields T hT hac hcb
@@ -185,7 +185,7 @@ theorem uniform_pullback_time_tower_chart_jets_of_metric_convergence {D : RealTi
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel W.isOpen)
   let e := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi hU
   let T (X : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) :=
-    solutionOnPullback (solutionOnRestrictOpen (X) W) e
+    solutionOnPullback (solutionOnRestrictOpen X W) e
   have hT (X : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (hX : IsSolutionOn X D) : IsSolutionOn (T X) D' :=
     isSolutionOn_pullback _ (isSolutionOn_restrictOpen _
       (isSolutionOn_timeRestrict (D' := D') hX hslab hreg) W) e

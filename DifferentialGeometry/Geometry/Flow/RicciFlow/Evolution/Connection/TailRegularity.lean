@@ -42,12 +42,12 @@ theorem tailChristoffel
     (hu : IsOpen u) :
     ∃ hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u,
       ChristoffelEvolutionEquationInFrameOn (I := I)
-        (S) (RealTimeInterval.closedOpen t₀ omega ht₀ω)
+        S (RealTimeInterval.closedOpen t₀ omega ht₀ω)
         (localFrameInv (E := E) (I := I)
-          (S) frame hframe)
+          S frame hframe)
         frame hframe1
         (fun (t : Real) (x : M) (d a b : Idx) => ricciCovDerivCompInFrame (I := I)
-          (S)
+          S
           frame t x d a b) := by
   classical
   let hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u :=
@@ -124,20 +124,20 @@ theorem tailChristoffelRegularized
     ∃ hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u,
       MetricFrameSpacetimeRegularityInFrameOnLocal
           (I := I)
-          (S) (RealTimeInterval.closedOpen t0 omega hT0Omega)
+          S (RealTimeInterval.closedOpen t0 omega hT0Omega)
           (localFrameInv (E := E) (I := I)
-            (S) frame hframe)
+            S frame hframe)
           (localFrameInvDt (E := E) (I := I)
-            (S) (RealTimeInterval.closedOpen t0 omega hT0Omega) frame hframe)
+            S (RealTimeInterval.closedOpen t0 omega hT0Omega) frame hframe)
           frame u ∧
         ChristoffelEvolutionEquationInFrameOn (I := I)
-          (S) (RealTimeInterval.closedOpen t0 omega hT0Omega)
+          S (RealTimeInterval.closedOpen t0 omega hT0Omega)
           (localFrameInv (E := E) (I := I)
-            (S) frame hframe)
+            S frame hframe)
           frame hframe1
           (fun (t : Real) (x : M) (d a b : Idx) =>
             ricciCovDerivCompInFrame (I := I)
-              (S)
+              S
               frame t x d a b) := by
   obtain ⟨hframe1, hchr⟩ :=
     tailChristoffel (I := I) (Idx := Idx) hS hAlphaT0 hT0Omega frame hframe hu
@@ -159,7 +159,7 @@ theorem tailChrOrtho
     (t : RealTimeInterval.RegularTime
       (RealTimeInterval.closedOpen t₀ omega ht₀ω))
     (horth : ∀ y : M, y ∈ u -> ∀ i j : Idx,
-      ((S).metric
+      (S.metric
           (t : Real)).inner y (frame i y) (frame j y) =
         if i = j then (1 : Real) else 0) :
     ∃ hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u,
@@ -168,20 +168,20 @@ theorem tailChrOrtho
           HasDerivWithinAt
             (fun s : Real =>
               DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-                ((S).connection s)
+                (S.connection s)
                 frame hframe1 y i j k)
             (chrDt (t : Real) y i j k)
             (RealTimeInterval.closedOpen t₀ omega ht₀ω).carrier (t : Real)) ∧
         (∀ y : M, y ∈ u -> ∀ i j k : Idx,
           chrDt (t : Real) y i j k =
             -ricciCovDerivCompInFrame (I := I)
-                (S)
+                S
                 frame (t : Real) y i j k
             -ricciCovDerivCompInFrame (I := I)
-                (S)
+                S
                 frame (t : Real) y j i k
             +ricciCovDerivCompInFrame (I := I)
-                (S)
+                S
                 frame (t : Real) y k i j) := by
   classical
   let D' := RealTimeInterval.closedOpen t₀ omega ht₀ω

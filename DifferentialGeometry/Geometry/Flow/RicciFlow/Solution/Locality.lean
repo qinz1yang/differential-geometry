@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem isSolutionOn_of_locally
     {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (hloc : ∀ t ∈ D.carrier, ∃ a b : ℝ, ∃ ht : t ∈ Set.Ioo a b,
-      IsSolutionOn (S) (RealTimeInterval.openInterval a b t ht)) :
+      IsSolutionOn S (RealTimeInterval.openInterval a b t ht)) :
     IsSolutionOn S D where
   smoothMetric := by
     refine ⟨?_, ?_, ?_, ?_⟩
@@ -87,7 +87,7 @@ theorem isSolutionOn_ancient_of_open_interval_restrictions
     {T : ℝ} (S : SolutionFamily (I := I) (M := M))
     (hloc : ∀ a b t : ℝ, ∀ ht : t ∈ Set.Ioo a b,
       Set.Ioo a b ⊆ Set.Iio T →
-      IsSolutionOn (S) (RealTimeInterval.openInterval a b t ht)) :
+      IsSolutionOn S (RealTimeInterval.openInterval a b t ht)) :
     IsSolutionOn S (RealTimeInterval.ancient T) := by
   apply isSolutionOn_of_locally (S := S)
   intro t ht
@@ -114,7 +114,7 @@ theorem isSolutionOn_of_local_time_restrictions
     {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (hloc : ∀ t ∈ D.carrier, ∃ U : Set ℝ, IsOpen U ∧ t ∈ U ∧
       ∃ D' : RealTimeInterval, D.carrier ∩ U ⊆ D'.carrier ∧
-        D.regular ∩ U ⊆ D'.regular ∧ IsSolutionOn (S) D') :
+        D.regular ∩ U ⊆ D'.regular ∧ IsSolutionOn S D') :
     IsSolutionOn S D where
   smoothMetric := by
     refine ⟨?_, ?_, ?_, ?_⟩
@@ -181,7 +181,7 @@ theorem isSolutionOn_of_local_time_restrictions
 theorem isSolutionOn_of_closed_backward_windows
     {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     {T : ℝ} (hcarrier : D.carrier ⊆ Iic T)
-    (hwin : ∀ n : ℕ, IsSolutionOn (S) (RealTimeInterval.closed (T - ((n + 1 : ℕ) : ℝ)) T (sub_le_self _ (Nat.cast_nonneg _)))) :
+    (hwin : ∀ n : ℕ, IsSolutionOn S (RealTimeInterval.closed (T - ((n + 1 : ℕ) : ℝ)) T (sub_le_self _ (Nat.cast_nonneg _)))) :
     IsSolutionOn S D := by
   have hregular : D.regular ⊆ Iio T := by
     simpa only [interior_Iic] using

@@ -55,15 +55,11 @@ section Upstream
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem scalar_timeRestrict (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) :
-    (S).scalar = S.scalar := rfl
-
 def WindowedModelWitness.timeRestrict {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S D x t)
     (D' : RealTimeInterval) (htime : t ∈ D'.carrier)
     (hwindow : Set.Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ D'.carrier) :
-    WindowedModelWitness eps kappa (S) D' x t where
+    WindowedModelWitness eps kappa S D' x t where
   eps_pos := W.eps_pos
   eps_lt_one := W.eps_lt_one
   time_mem := htime
@@ -80,7 +76,7 @@ def WindowedModelWitness.timeRestrict {S : SolutionFamily (I := Topology.Manifol
 
 def WindowedModelWitness.ofTimeRestrict {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {eps kappa : ℝ} {x : M} {t : ℝ} {D' : RealTimeInterval}
-    (W : WindowedModelWitness eps kappa (S) D' x t)
+    (W : WindowedModelWitness eps kappa S D' x t)
     (hsub : D'.carrier ⊆ D.carrier) :
     WindowedModelWitness eps kappa S D x t where
   eps_pos := W.eps_pos
@@ -221,21 +217,21 @@ theorem orientedWitness_timeRestrict {S : SolutionFamily (I := Topology.Manifold
     (D' : RealTimeInterval) (htime : t ∈ D'.carrier)
     (hwindow : Set.Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ D'.carrier)
     (h : OrientedWitness S D o eps kappa x t) :
-    OrientedWitness (S) D' o eps kappa x t :=
+    OrientedWitness S D' o eps kappa x t :=
   h.elim fun W hW => ⟨W.timeRestrict D' htime hwindow, hW⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem orientedWitness_of_timeRestrict {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {o : TangentOrientationSection M} {eps kappa : ℝ} {x : M} {t : ℝ}
     {D' : RealTimeInterval} (hsub : D'.carrier ⊆ D.carrier)
-    (h : OrientedWitness (S) D' o eps kappa x t) :
+    (h : OrientedWitness S D' o eps kappa x t) :
     OrientedWitness S D o eps kappa x t :=
   h.elim fun W hW => ⟨W.ofTimeRestrict hsub, hW⟩
 
 theorem spatiallyKappaNoncollapsed_timeRestrict {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {D' : RealTimeInterval} {kappa rho : ℝ} (hsub : D'.carrier ⊆ D.carrier)
     (h : Perelman.SpatiallyKappaNoncollapsedBelowScale S D kappa rho) :
-    Perelman.SpatiallyKappaNoncollapsedBelowScale (S) D' kappa rho := by
+    Perelman.SpatiallyKappaNoncollapsedBelowScale S D' kappa rho := by
   refine ⟨h.1, ?_⟩
   intro t B hradius
   exact h.2 ⟨(t : ℝ), hsub t.2⟩ ⟨B.center, B.radius, B.radius_pos⟩ hradius
@@ -244,7 +240,7 @@ theorem parabolicallyKappaNoncollapsedBelowScale_timeRestrict
     {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {D' : RealTimeInterval} {kappa rho : ℝ} (hsub : D'.carrier ⊆ D.carrier)
     (h : ParabolicallyKappaNoncollapsedBelowScale S D kappa rho) :
-    ParabolicallyKappaNoncollapsedBelowScale (S) D' kappa rho := by
+    ParabolicallyKappaNoncollapsedBelowScale S D' kappa rho := by
   refine ⟨h.1, fun t B hradius hB => ?_⟩
   exact h.2 ⟨(t : ℝ), hsub t.2⟩ ⟨B.center, B.radius, B.radius_pos⟩ hradius
     ⟨hB.1.trans hsub, hB.2⟩

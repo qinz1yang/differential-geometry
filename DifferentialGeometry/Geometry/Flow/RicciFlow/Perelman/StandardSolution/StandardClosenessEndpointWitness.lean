@@ -118,7 +118,7 @@ theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
       (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos)
       (standardCapWindow D))).scalar 0
         z₀)⁻¹ := by
-    rw [scalar_timeRestrict, hRs]
+    rw [hRs]
     linarith only [hwb]
   have hTn : ∀ n, T n ∈ (RealTimeInterval.closed 0 (T n) (hT0 n)).carrier :=
     fun n => show T n ∈ Icc 0 (T n) from ⟨hT0 n, le_rfl⟩

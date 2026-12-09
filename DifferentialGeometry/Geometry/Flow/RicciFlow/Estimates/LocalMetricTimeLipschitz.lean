@@ -84,10 +84,10 @@ theorem exists_metricDerivNorm_time_lipschitz_of_curvature_bound_on_open
     (neg_nonpos.mpr (mul_nonneg zero_le_two (hT.le.trans hTT.le)))
   let S₂ : SolutionFamily (I := I) (M := M) := { metric := g }
   let D₁ := RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr (hT.le.trans hTT.le))
-  have hS₁ : IsSolutionOn (S₂) D₁ :=
+  have hS₁ : IsSolutionOn S₂ D₁ :=
     isSolutionOn_timeRestrict hS (fun v hv => ⟨by linarith [hv.1], hv.2⟩)
       (fun v hv => ⟨by linarith [hv.1], hv.2⟩)
-  have hSU : IsSolutionOn (solutionOnRestrictOpen (S₂) U) _ :=
+  have hSU : IsSolutionOn (solutionOnRestrictOpen S₂ U) _ :=
     isSolutionOn_restrictOpen _ hS₁ U
   have hjets : ∀ m ≤ p, ∀ s ∈ Icc (-T) 0, ∀ y : U,
       curvDerivNorm m ((g s).restrictOpen U) y ≤ B m := by

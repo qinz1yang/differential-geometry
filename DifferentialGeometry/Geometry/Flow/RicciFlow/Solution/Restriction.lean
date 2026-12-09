@@ -29,7 +29,7 @@ theorem isSolutionOn_timeRestrict
     (hS : IsSolutionOn (I := I) S D)
     (hcar : D'.carrier ⊆ D.carrier)
     (hreg : D'.regular ⊆ D.regular) :
-    IsSolutionOn (I := I) (S) D' where
+    IsSolutionOn (I := I) S D' where
   smoothMetric := by
     refine ⟨?_, ?_, ?_, ?_⟩
     · intro x X Y
@@ -90,7 +90,7 @@ theorem isSolutionOn_tailRestrict
     (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω))
     (hαt₀ : alpha < t₀) (ht₀ω : t₀ < omega) :
     IsSolutionOn (I := I)
-      (S) (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t₀ omega ht₀ω) := by
+      S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t₀ omega ht₀ω) := by
   apply isSolutionOn_timeRestrict (I := I) hS
   · intro t ht
     exact ⟨le_of_lt (lt_of_lt_of_le hαt₀ ht.1), ht.2⟩
@@ -109,12 +109,12 @@ theorem tailFrameTimeRegularity
     (hframe : IsLocalFrameOn I E n frame u) :
     MetricFrameTimeRegularityInFrameOnLocal
       (I := I)
-      (S) (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t₀ omega ht₀ω)
+      S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t₀ omega ht₀ω)
       (localFrameInv (I := I)
-        (S)
+        S
         frame hframe)
       (localFrameInvDt (I := I)
-        (S) (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t₀ omega ht₀ω)
+        S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t₀ omega ht₀ω)
         frame hframe)
       frame u := by
   apply localFrameTimeRegularity (I := I)

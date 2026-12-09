@@ -35,17 +35,6 @@ variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
-    [BoundarylessManifold I M]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)] in
-theorem nablaKRm04Field_cast
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) :
-    nablaKRm04Field (I := I) (S) t k = nablaKRm04Field (I := I) S t k := by
-  induction k with
-  | zero => simp only [nablaKRm04Field_zero]
-  | succ k ih =>
-      simp only [nablaKRm04Field_succ]
-
 def curvatureScaleSolution
     (S : SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K) :

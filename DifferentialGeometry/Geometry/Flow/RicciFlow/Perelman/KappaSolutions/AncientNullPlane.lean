@@ -657,12 +657,12 @@ private theorem least_eigenvalue_pos_at_terminal_inner
   have hreg : Ioo 0 T ⊆ D.regular := by
     rw [hregular]
     exact fun _ ht => ht.2
-  have hclosed : IsSolutionOn (S) (RealTimeInterval.closed 0 T hT.le) :=
+  have hclosed : IsSolutionOn S (RealTimeInterval.closed 0 T hT.le) :=
     isSolutionOn_timeRestrict hS hslab hreg
   have hu : ContinuousOn (fun p : ℝ × M => u p.1 p.2)
       (Icc 0 T ×ˢ (univ : Set M)) :=
     (continuousOn_leastCurvatureOperatorEigenvalueAt_rm04 hT
-      (S) hclosed
+      S hclosed
       (fun y => (VectorBundle.finrank_eq ℝ E (TangentSpace I) y).trans hdim)).const_mul 2
   have hunonneg : ∀ t ∈ Icc 0 T, ∀ y, 0 ≤ u t y := by
     intro t ht y

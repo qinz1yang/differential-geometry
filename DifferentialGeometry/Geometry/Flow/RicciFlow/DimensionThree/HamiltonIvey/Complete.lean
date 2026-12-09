@@ -562,10 +562,10 @@ private theorem continuousOn_least_curvature_eigenvalue_on_slab
       ⟨metricRm04At (S.metric t) O,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) O⟩) (Icc 0 T) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  have hclosed : IsSolutionOn (S) (RealTimeInterval.closed 0 T hT.le) :=
+  have hclosed : IsSolutionOn S (RealTimeInterval.closed 0 T hT.le) :=
     isSolutionOn_timeRestrict hS hslab hregular
   exact continuousOn_leastCurvatureOperatorEigenvalueAt_time hT
-    (S) hclosed
+    S hclosed
     (fun x => (VectorBundle.finrank_eq ℝ E (TangentSpace I) x).trans hdim) O
 
 theorem hamilton_ivey_inequality_of_complete

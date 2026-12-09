@@ -31,7 +31,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {D' : RealTimeInterval}
 
 def StrongNeck.timeRestrict {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t)
-    (hD : D.carrier ⊆ D'.carrier) : StrongNeck (S) D' eps x t where
+    (hD : D.carrier ⊆ D'.carrier) : StrongNeck S D' eps x t where
   eps_pos := nk.eps_pos
   eps_small := nk.eps_small
   Q_pos := nk.Q_pos
@@ -44,13 +44,13 @@ def StrongNeck.timeRestrict {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D e
   comparison := nk.comparison
 
 def LocalNeck.timeRestrict {eps : ℝ} {x : M} {t : ℝ} {U : Set M} (L : LocalNeck S D eps x t U)
-    (hD : D.carrier ⊆ D'.carrier) : LocalNeck (S) D' eps x t U where
+    (hD : D.carrier ⊆ D'.carrier) : LocalNeck S D' eps x t U where
   strong := L.strong.timeRestrict hD
   region_eq := L.region_eq
   boundary_eq := L.boundary_eq
 
 def OrderedNeckChain.timeRestrict {eps t : ℝ} {V : Set M} (c : OrderedNeckChain S D eps t V)
-    (hD : D.carrier ⊆ D'.carrier) : OrderedNeckChain (S) D' eps t V where
+    (hD : D.carrier ⊆ D'.carrier) : OrderedNeckChain S D' eps t V where
   count := c.count
   count_pos := c.count_pos
   centers := c.centers
@@ -63,7 +63,7 @@ def OrderedNeckChain.timeRestrict {eps t : ℝ} {V : Set M} (c : OrderedNeckChai
   transition_increasing := c.transition_increasing
 
 def LocalCap.timeRestrict {eps : ℝ} {x : M} {t : ℝ} {U : Set M} (C : LocalCap S D eps x t U)
-    (hD : D.carrier ⊆ D'.carrier) : LocalCap (S) D' eps x t U where
+    (hD : D.carrier ⊆ D'.carrier) : LocalCap S D' eps x t U where
   core := C.core
   core_inside := C.core_inside
   center_inside := C.center_inside
@@ -84,7 +84,7 @@ def LocalCap.timeRestrict {eps : ℝ} {x : M} {t : ℝ} {U : Set M} (C : LocalCa
 
 def CanonicalAlternative.timeRestrict {eps C : ℝ} {x : M} {t : ℝ} {U : Set M}
     (A : CanonicalAlternative S D eps C x t U) (hD : D.carrier ⊆ D'.carrier) :
-    CanonicalAlternative (S) D' eps C x t U := by
+    CanonicalAlternative S D' eps C x t U := by
   cases A with
   | neck data => exact CanonicalAlternative.neck (data.timeRestrict hD)
   | cap data deep => exact CanonicalAlternative.cap (data.timeRestrict hD) deep
@@ -99,7 +99,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 
 def CanonicalWitness.timeRestrict {eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : CanonicalWitness S D eps C1 C2 x t) (hD : D.carrier ⊆ D'.carrier) :
-    CanonicalWitness (S) D' eps C1 C2 x t where
+    CanonicalWitness S D' eps C1 C2 x t where
   Q_pos := W.Q_pos
   time_mem := hD W.time_mem
   eps_pos := W.eps_pos

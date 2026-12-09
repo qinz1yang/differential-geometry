@@ -630,7 +630,7 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
         field_simp
         ring
       dsimp only [S'', SI]
-      rw [scalar_timeRestrict, parabolicSolution_scalar]
+      rw [parabolicSolution_scalar]
       simp only [htime]
     rw [hsc]
     calc r⁻¹ ^ 2 = 1 / r ^ 2 := by rw [inv_pow, one_div]

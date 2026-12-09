@@ -22,15 +22,6 @@ section Flow
 
 variable [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
 
-omit [I.Boundaryless] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)]
-  [BoundarylessManifold I M] in
-private theorem curvature_normSq_timeRestrict
-    (S : SolutionFamily (I := I) (M := M))
-    (k : ℕ) (t : ℝ) (x : M) :
-    nablaKRm04NormSqIntrinsic (I := I) (S) k t x =
-      nablaKRm04NormSqIntrinsic (I := I) S k t x := by
-  simp only [nablaKRm04NormSqIntrinsic, nablaKRm_eq_iterCov]
-
 theorem shi_bound_on_sliding_regular_window
     {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b tau K R t : ℝ} (hab : a < b) (htau : 0 < tau) (hK : 0 < K) (hR : 0 < R)
@@ -64,7 +55,7 @@ theorem shi_bound_on_sliding_regular_window
       nablaKRm04NormSqIntrinsic (I := I) F k s x =
         nablaKRm04NormSqIntrinsic (I := I) S k (s + (t - tau)) x := by
     dsimp only [F]
-    rw [nablaKRm04NormSqIntrinsic_timeShiftSolution, curvature_normSq_timeRestrict]
+    rw [nablaKRm04NormSqIntrinsic_timeShiftSolution]
   have hball' : IsCompact {y : M | riemannianEDistOf (I := I) (F.metric 0) p y ≤
       ENNReal.ofReal (R / Real.sqrt K)} := by simpa only [hmetric] using hball
   have hcurv' : ∀ s ∈ Set.Icc (0 : ℝ) tau, ∀ y : M,

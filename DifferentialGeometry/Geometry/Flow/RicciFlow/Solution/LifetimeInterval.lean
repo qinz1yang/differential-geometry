@@ -136,8 +136,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem isSolutionOn_lifetime_restrict {T T' : ℝ≥0∞} (hT : 0 < T) (hT' : 0 < T')
     (h : T ≤ T') (S : SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S (lifetimeInterval T' hT')) :
-    IsSolutionOn (S) (lifetimeInterval T hT) ∧
-      (S).metric = S.metric := by
+    IsSolutionOn S (lifetimeInterval T hT) ∧
+      S.metric = S.metric := by
   exact ⟨isSolutionOn_timeRestrict hS (lifetimeInterval_carrier_mono hT hT' h)
     (lifetimeInterval_regular_mono hT hT' h), rfl⟩
 
@@ -157,7 +157,7 @@ theorem initial_metric_derivative_lifetime (T : ℝ≥0∞) (hT : 0 < T)
     intro t ht
     exact (mem_lifetimeInterval_regular T hT t).mpr
       ⟨ht.1, (ENNReal.ofReal_le_ofReal ht.2.le).trans_lt hbT⟩
-  exact initial_metric_derivative hb (S)
+  exact initial_metric_derivative hb S
     (isSolutionOn_timeRestrict hS hcar hreg) x v w
 
 end LifetimeSolution

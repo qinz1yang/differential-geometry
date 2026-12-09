@@ -1023,11 +1023,11 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late
       H.EventSlabsPinched phi →
       Perelman.PhiAlmostNonnegative G.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
       (∀ (w : ((H).stage (Fin.last (H).eventCount)).Carrier),
-        riemannianEDistOf ((G).flow.metric (t)) (y) w < ENNReal.ofReal (ρ) →
+        riemannianEDistOf (G.flow.metric (t)) (y) w < ENNReal.ofReal (ρ) →
         ∀ b : ℝ, 0 < b → b ≤ ρ →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
             riemannianVolumeMeasure ThreeModel ((H).stage (Fin.last (H).eventCount)).Carrier
-              ((G).flow.metric (t)) (riemannianBallOf ((G).flow.metric (t)) w b)) →
+              (G.flow.metric (t)) (riemannianBallOf (G.flow.metric (t)) w b)) →
       Λ ≤ ρ * Real.sqrt (G.flow.scalar t y) →
       (¬ ∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ Fin.last H.eventCount)
         (A : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
@@ -1542,11 +1542,11 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late
       H.EventSlabsPinched phi →
       Perelman.PhiAlmostNonnegative S.flow (Icc (H.time (Fin.last H.eventCount)) t) phi →
       (∀ (w : ((H).stage (Fin.last (H).eventCount)).Carrier),
-        riemannianEDistOf ((S).flow.metric (t)) (y) w < ENNReal.ofReal (ρ) →
+        riemannianEDistOf (S.flow.metric (t)) (y) w < ENNReal.ofReal (ρ) →
         ∀ b : ℝ, 0 < b → b ≤ ρ →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
             riemannianVolumeMeasure ThreeModel ((H).stage (Fin.last (H).eventCount)).Carrier
-              ((S).flow.metric (t)) (riemannianBallOf ((S).flow.metric (t)) w b)) →
+              (S.flow.metric (t)) (riemannianBallOf (S.flow.metric (t)) w b)) →
       Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
       (¬ ∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ Fin.last H.eventCount)
         (A : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)

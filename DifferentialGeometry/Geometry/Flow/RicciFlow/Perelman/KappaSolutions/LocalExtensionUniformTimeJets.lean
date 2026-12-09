@@ -183,7 +183,7 @@ private theorem uniform_metric_time_jets_on_compact_closedWindow
   exact uniform_ordinary_metric_jets_on_compact_time_of_closed_interval
     (fun n => (S n))
     (fun n => isSolutionOn_timeRestrict (D' := D') (hS n) (hslab n) (hregular n))
-    (S₀) (isSolutionOn_timeRestrict (D' := D') hS₀ hslab₀ hregular₀)
+    S₀ (isSolutionOn_timeRestrict (D' := D') hS₀ hslab₀ hregular₀)
     hac hcb rfl Subset.rfl hJ hJb p hU hUt hgram hK hKU r q slots
 
 end

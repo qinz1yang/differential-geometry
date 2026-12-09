@@ -94,7 +94,7 @@ private theorem high_curvature_model_threshold_of_connected
     · exact mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2 a) hA.le
   have hscalar : L.scalar (A*(t-a)) x = A⁻¹*S.scalar t x := by
     dsimp only [L,P]
-    rw [scalar_timeRestrict,parabolicSolution_scalar]
+    rw [parabolicSolution_scalar]
     simp only [hnormtime]
   have hthreshold : r⁻¹^2 ≤ L.scalar (A*(t-a)) x := by
     rw [hscalar]

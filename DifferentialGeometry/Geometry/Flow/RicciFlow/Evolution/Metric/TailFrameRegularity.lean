@@ -45,11 +45,11 @@ theorem tailFrameSpaceRegularity
     (hu : IsOpen u) :
     MetricFrameSpacetimeRegularityInFrameOnLocal
       (I := I)
-      (S) (RealTimeInterval.closedOpen t0 omega hT0Omega)
+      S (RealTimeInterval.closedOpen t0 omega hT0Omega)
       (localFrameInv (E := E) (I := I)
-        (S) frame hframe)
+        S frame hframe)
       (localFrameInvDt (E := E) (I := I)
-        (S) (RealTimeInterval.closedOpen t0 omega hT0Omega) frame hframe)
+        S (RealTimeInterval.closedOpen t0 omega hT0Omega) frame hframe)
       frame u := by
   let D' := RealTimeInterval.closedOpen t0 omega hT0Omega
   let S' := S
@@ -142,15 +142,15 @@ theorem tailCoordFrameRegularity
     (x₀ : M) :
     MetricFrameSpacetimeRegularityInFrameOnLocal
       (I := I)
-      (S) (RealTimeInterval.closedOpen t0 omega hT0Omega)
+      S (RealTimeInterval.closedOpen t0 omega hT0Omega)
       (coordInv (I := I)
-        (S) x₀)
+        S x₀)
       (coordInvDt (I := I)
-        (S) (RealTimeInterval.closedOpen t0 omega hT0Omega) x₀)
+        S (RealTimeInterval.closedOpen t0 omega hT0Omega) x₀)
       (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀)
       (DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x₀) := by
   have hS' : IsSolutionOn (I := I)
-      (S) (RealTimeInterval.closedOpen t0 omega hT0Omega) :=
+      S (RealTimeInterval.closedOpen t0 omega hT0Omega) :=
     isSolutionOn_tailRestrict (I := I) hS hAlphaT0 hT0Omega
   exact
     (tailFrameSpaceRegularity (I := I) hS hAlphaT0 hT0Omega

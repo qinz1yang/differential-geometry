@@ -45,7 +45,7 @@ private theorem rm04_chart_contMDiffAt_of_solution
   have hreg : D'.regular ⊆ D.regular := by
     intro s hs
     exact hab ⟨hac.trans hs.1, hs.2⟩
-  have hS' : IsSolutionOn (S) D' := isSolutionOn_timeRestrict hS hcar hreg
+  have hS' : IsSolutionOn S D' := isSolutionOn_timeRestrict hS hcar hreg
   exact coordRmSmoothInf (I := I) hS' x ⟨t, hct, htb⟩ x
     (self_mem_chartLeviCivitaGoodSet (I := I) x) K
 
