@@ -177,8 +177,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.not_endChartTipSide
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop) :
-    ¬ (∀ᶠ i in Filter.atTop, ∀ (_ : ray.point (d i) ∈ H.subend (tailIndex g H))
-        (E : EndChart g H (ray.point (d i))), ∀ x : W,
+    ¬ (∀ᶠ i in Filter.atTop, ∀ (E : EndChart g H (ray.point (d i))), ∀ x : W,
         E.cross.tube.height x ≤ 1 / 2 →
           dist x (ray.point (d i)) ≤
             transverseShortcutConstant W / Real.sqrt (metricScalarAt g (ray.point (d i)))) := by
@@ -189,7 +188,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.not_endChartTipSide
       (hlarge.eventually_ge_atTop (max 1 ((transverseShortcutConstant W / (3 / 4)) ^ 2 + 1)))).and
       (eventually_mem_tail g H ray d hd hzero)).exists
   obtain ⟨hxle, _hyeq, hdist⟩ := hpair (endChart g H (ray.point (d i)) hgood)
-  have hle := hbound hgood (endChart g H (ray.point (d i)) hgood)
+  have hle := hbound (endChart g H (ray.point (d i)) hgood)
     (ray.point ((1 - 3 / 4) * d i)) hxle
   have hdpos : 0 < d i := (hd i).1
   have hs_pos : 0 < metricScalarAt g (ray.point (d i)) := by
